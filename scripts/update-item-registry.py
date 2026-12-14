@@ -8,6 +8,7 @@ This is a reference catalogue, not proof of crafting reachability.
 from data_sources import build_root, pob_revision, Accounting
 import concurrent.futures
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -437,6 +438,70 @@ for name in files['Uniques']:
             'implicitCount': implicit_count, 'modifiers': effects,
             'metadata': list(metadata.values()),
         }
+
+# Provisional fallback for new-patch uniques present in RePoE but not yet added
+# to PoB's hand-maintained Uniques/*.lua. Tagged provisional so the UI displays
+# an explicit stipulation and PoB takes over automatically once updated.
+pob_unique_names = {u['name'] for u in uniques.values()}
+missing_unique_names = sorted(name for name in unique_art if name not in pob_unique_names)
+provisional_count = 0
+if missing_unique_names:
+    poe2db_uniques_html = fetch('https://poe2db.tw/us/Unique_item')
+    poe2db_cards = {}
+    card_pattern = re.compile(
+        r'<span class="uniqueName">([^<]+)</span>\s*<span class="uniqueTypeLine">([^<]+)</span></a></div>(.*?)(?=<div class="d-flex border-top|$)',
+        re.S,
+    )
+    for match in card_pattern.finditer(poe2db_uniques_html):
+        card_name = html.unescape(match[1]).strip()
+        card_base = html.unescape(match[2]).strip()
+        body = match[3]
+        if card_name in poe2db_cards:
+            continue
+        def clean_mod_div(raw_html):
+            text = re.sub(r'<br\s*/?>', '\n', raw_html)
+            text = re.sub(r'<span class="ndash">[^<]*</span>', '-', text)
+            text = html.unescape(re.sub(r'<[^>]+>', '', text))
+            kept = []
+            for ln in text.splitlines():
+                ln = re.sub(r'[ \t]+', ' ', ln).strip()
+                if not ln or re.search(r'\[[+-]?\d+\]', ln):
+                    continue
+                kept.append(mod_text(ln.replace('—', '-').replace('–', '-')))
+            return '\n'.join(kept).strip()
+        implicits = [clean_mod_div(m) for m in re.findall(r'<div class="implicitMod">(.*?)</div>', body, re.S)]
+        implicits = [m for m in implicits if m]
+        explicits = [clean_mod_div(m) for m in re.findall(r'<div class="explicitMod">(.*?)</div>', body, re.S)]
+        explicits = [m for m in explicits if m]
+        if implicits or explicits:
+            poe2db_cards[card_name] = {'baseName': card_base, 'implicits': implicits, 'explicits': explicits}
+
+    for item_name in missing_unique_names:
+        card = poe2db_cards.get(item_name)
+        if not card:
+            continue
+        base_name = card['baseName']
+        art_options = unique_art[item_name]
+        art = next((a for a in art_options if base_name.lower() in a['visual_identity'].get('dds_file', '').lower()), art_options[0])
+        image = art['visual_identity'].get('dds_file', '')
+        candidates = by_name.get(base_name, [])
+        resolved_class = item_class(candidates[0]['item_class']) if candidates else item_class(art['item_class'])
+        item_slug = 'unique-' + slug(item_name) + '-' + slug(base_name)
+        if item_slug in uniques:
+            continue
+        effects = [{'text': line, 'variants': []} for line in card['implicits'] + card['explicits']]
+        accounting.add('provisionalUnique', item_name, 'imported', output=item_slug, source='poe2db')
+        uniques[item_slug] = {
+            'slug': item_slug, 'kind': 'unique', 'name': item_name, 'baseName': base_name,
+            'baseSlug': 'base-' + slug(base_name) if 'base-' + slug(base_name) in bases else None,
+            'itemClass': resolved_class,
+            'image': REPOE + image.replace('.dds', '.webp') if image else '',
+            'variants': [{'id': 0, 'name': 'Current'}], 'complex': False,
+            'implicitCount': len(card['implicits']), 'modifiers': effects,
+            'metadata': [],
+            'provisional': {'source': 'poe2db'},
+        }
+        provisional_count += 1
 
 # Recipe edges are reviewed separately; base name similarity is never evidence
 # that a particular unique can be upgraded to a form.

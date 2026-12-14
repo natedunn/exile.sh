@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "items-1-0-r2",
+  "targetPatch": "1.0.0",
+  "features": [
+    "items"
+  ],
+  "candidateFingerprint": "d0f269ba60a42e64598d002988b833b4ea789a7e7af33ec9a0824881d5b1a272",
+  "reviewFingerprint": "8a67c1c800175e974dbc5872a1bcac360abe188a8151ac03da6846e1cdb39473",
+  "recordPath": "data/releases/items-1-0-r2.json",
+  "recordSha256": "a491c15c3232d4f726d259e6dcf53696224d1a92b036ef4be51dd26655abd1a1"
+}
