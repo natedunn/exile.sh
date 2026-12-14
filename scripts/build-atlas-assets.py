@@ -16,8 +16,7 @@ from repoe_tree import clean, layout
 ROOT = build_root(__file__)
 DEST = ROOT / "public/atlas-trees/v2"
 BASE = "https://repoe-fork.github.io/poe2/"
-ART_COMMIT = "90c1873011d9ae53beb49419067e75e0b7ce2353"
-ART_BASE = f"https://raw.githubusercontent.com/juddisjudd/atlas.exilecompass.com/{ART_COMMIT}/static/icons/"
+ART_BASE = "https://cdn.poe2db.tw/image/"
 raw = (ROOT / "shared/fixtures/atlas/Atlas.json").read_bytes()
 data = json.loads(raw)
 choices = json.loads((ROOT / "shared/fixtures/atlas/options.json").read_text())
@@ -46,9 +45,10 @@ source = {"url": BASE + "passive_skill_trees/Atlas.json", "exportVersion": sourc
           "sha256": hashlib.sha256(raw).hexdigest(), "artworkOwner": "Grinding Gear Games", "artworkMirror": ART_BASE}
 paths = {node["icon"] for node in nodes.values() if node["icon"]}
 def download(icon):
-    url = ART_BASE + urllib.parse.quote(icon.split("/")[-1].replace(".dds", ".webp"))
+    url = ART_BASE + urllib.parse.quote(icon.replace(".dds", ".webp"))
+    req = urllib.request.Request(url, headers={"User-Agent": "exile.sh atlas reference"})
     try:
-        content = urllib.request.urlopen(url, timeout=30).read()
+        content = urllib.request.urlopen(req, timeout=30).read()
     except urllib.error.HTTPError as error:
         if error.code != 404: raise
         print("Missing artwork:", icon)

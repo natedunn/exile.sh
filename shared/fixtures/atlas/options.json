@@ -1,9 +1,9 @@
 {
   "source": {
     "url": "https://poe2db.tw/us/Atlas_passive_skill",
-    "retrievedAt": "2026-09-13",
-    "atlasSha256": "7148fa1989e273adfba30fdb5d3fb878a647158d79b4dddfdf4d08ea40632ebd",
-    "note": "Game option text, grouped by choice. Internal hidden stats are omitted. Public patch mapping remains unverified. Game data belongs to Grinding Gear Games."
+    "retrievedAt": "2026-12-14",
+    "atlasSha256": "16e28874e4bbe3b46a130966bee257de4d716cfdafe226b77bd3173dcb1d0d9c",
+    "note": "PoE2 1.0 Atlas passive choice text, grouped by choice. Internal hidden stats are omitted. Game data belongs to Grinding Gear Games."
   },
   "nodes": {
     "182": {
@@ -30,6 +30,17 @@
         "Desert"
       ]
     },
+    "717": {
+      "name": "Grass Mastery",
+      "sourceStats": {
+        "dummy_display_grass_mastery_choice": 1
+      },
+      "options": [
+        "12% chance Basic Currencies are upgraded to Greater Currencies",
+        "6% chance Greater Currencies are upgraded to Perfect Currencies",
+        "20% increased Effectiveness of Monsters"
+      ]
+    },
     "965": {
       "name": "Balance of Power",
       "sourceStats": {
@@ -42,40 +53,27 @@
         "Any Faction"
       ]
     },
-    "1828": {
-      "name": "Legendary Duels",
+    "1242": {
+      "name": "Well-equipped Opponents",
       "sourceStats": {
-        "dummy_display_rogue_exile_unique_selector": 100
+        "dummy_display_rogue_exile_attribute_selector": 100,
+        "dummy_display_rogue_exile_attribute_selector_rarity_increase": 20
       },
       "options": [
-        "Weapons",
-        "Armour",
-        "Jewellery"
+        "Strength",
+        "Dexterity",
+        "Intelligence"
       ]
     },
-    "4434": {
-      "name": "The Chosen Path",
+    "2427": {
+      "name": "Water Mastery",
       "sourceStats": {
-        "dummy_display_content_chances_selector": 100
+        "dummy_display_water_mastery_choice": 1
       },
       "options": [
-        "Essences",
-        "Rogue Exiles",
-        "Summoning Circles",
-        "Shrines",
-        "Strongboxes",
-        "Azmeri Spirits"
-      ]
-    },
-    "4728": {
-      "name": "Unseen Rivers",
-      "sourceStats": {
-        "dummy_display_azmeri_spirit_type_selector": 100
-      },
-      "options": [
-        "Primal Spirits",
-        "Wild Spirits",
-        "Vivid Spirits"
+        "Chests contain 20% increased Currency",
+        "Chests contain 20% increased Jewellery",
+        "60% increased Gold found"
       ]
     },
     "4871": {
@@ -90,47 +88,40 @@
         "Signet Wombgifts"
       ]
     },
-    "5085": {
-      "name": "History of the Faridun",
+    "5401": {
+      "name": "Forest Mastery",
       "sourceStats": {
-        "dummy_display_faridun_city_biome_selector": 1
+        "dummy_display_forest_mastery_choice": 1
       },
       "options": [
-        "Desert",
-        "Mountain"
+        "60% increased chance to find Uncut Gems",
+        "60% increased chance to find Lineage Supports",
+        "18% increased Rare Monsters"
       ]
     },
-    "6670": {
-      "name": "Overlord's Influence",
+    "6151": {
+      "name": "Atziri's Assets",
       "sourceStats": {
-        "dummy_display_powerful_map_boss_added_content": 1
+        "dummy_display_incursion_atziri_bonus_drop": 1
       },
       "options": [
-        "1 additional Strongboxes",
-        "1 additional Shrines",
-        "1 additional Azmeri Spirits"
+        "Vaal Unique Item",
+        "Medallion",
+        "Temple Currency",
+        "20% chance of an extra Atziri Unique"
       ]
     },
-    "7116": {
-      "name": "Divined Blessing",
+    "8652": {
+      "name": "Craftsman's Creed",
       "sourceStats": {
-        "dummy_display_shrine_type_selector": 100
+        "dummy_display_strongbox_attribute_replacements": 1,
+        "map_strongbox_blacksmith_armourer_basic_quantity_+%": 20
       },
       "options": [
-        "Seeking Shrines",
-        "Enlightening Shrines",
-        "Gloom Shrines"
-      ]
-    },
-    "9648": {
-      "name": "Swamp Mastery",
-      "sourceStats": {
-        "dummy_display_swamp_mastery_choice": 1
-      },
-      "options": [
-        "25% chance Chaos Orbs drop as Exalted Orbs",
-        "10% chance Exalted Orbs drop as Chaos Orbs",
-        "6% increased Pack Size"
+        "Strength",
+        "Dexterity",
+        "Intelligence",
+        "No additional Prefix Modifiers"
       ]
     },
     "12090": {
@@ -143,60 +134,24 @@
         "25% increased chance of Expedition Encounters"
       ]
     },
-    "12447": {
-      "name": "Water Mastery",
+    "14472": {
+      "name": "Fabled Showdown",
       "sourceStats": {
-        "dummy_display_water_mastery_choice": 1
+        "dummy_display_shrine_boss_interaction": 1
       },
       "options": [
-        "Chests contain 15% increased Currency",
-        "Chests contain 15% increased Jewellery",
-        "50% increased Gold found"
+        "25% chance Shrine Buffs are reapplied when entering the Boss arena",
+        "25% chance Shrine Buffs are instead applied to the Boss when activated, granting an additional reward"
       ]
     },
-    "12759": {
-      "name": "Desert Mastery",
+    "16758": {
+      "name": "The Journey Ahead",
       "sourceStats": {
-        "dummy_display_desert_mastery_choice": 1
+        "dummy_atlas_pack_size_selector": 1
       },
       "options": [
-        "15% chance base Regal Orbs drop as Alchemy Orbs",
-        "15% chance Alchemy Orbs drop as base Regal Orbs",
-        "15% increased Effectiveness of Monsters"
-      ]
-    },
-    "13881": {
-      "name": "Evolving Throngs",
-      "sourceStats": {
-        "dummy_display_magic_pack_difficulty_selector": 1
-      },
-      "options": [
-        "Magic Monster Packs have 15% chance to have an additional Modifier",
-        "10% increased Magic Pack Size"
-      ]
-    },
-    "14242": {
-      "name": "Corrupted Lattices",
-      "sourceStats": {
-        "dummy_display_essence_corruption_selector": 1
-      },
-      "options": [
-        "Corrupting Essence Monsters cannot immediately release them and will always change their Essences",
-        "Corrupted Essence Monsters have 25% chance to be Duplicated when released",
-        "Corrupting Essence Monsters Corrupts them an additional time",
-        "When Corrupting Rare Essence Monsters immediately releases them they are instead immediately killed"
-      ]
-    },
-    "15634": {
-      "name": "Craftsman's Creed",
-      "sourceStats": {
-        "dummy_display_strongbox_attribute_replacements": 1
-      },
-      "options": [
-        "Strength",
-        "Dexterity",
-        "Intelligence",
-        "No additional Prefix Modifiers"
+        "10% increased Pack Size",
+        "25% increased Effectiveness of Monsters in your Maps"
       ]
     },
     "20223": {
@@ -210,16 +165,6 @@
         "Revived monsters from Rituals have 20% increased Toughness\nand 10% increased Damage for each time they have been Revived\nRevived monsters from Rituals have 50% reduced penalty to Tribute granted"
       ]
     },
-    "20680": {
-      "name": "On the Wind",
-      "sourceStats": {
-        "dummy_display_azmeri_spirit_speed_selector": 1
-      },
-      "options": [
-        "Azmeri Spirits have 50% increased Movement Speed",
-        "Azmeri Spirits no longer dematerialise when there are no players nearby"
-      ]
-    },
     "21420": {
       "name": "Recurring Nightmares",
       "sourceStats": {
@@ -228,21 +173,6 @@
       "options": [
         "Maps within the Delirium Fog have +30% additional Deliriousness",
         "Delirium Fog spreads to +4 additional Maps"
-      ]
-    },
-    "21939": {
-      "name": "Crystalline Patterns",
-      "sourceStats": {
-        "dummy_display_essence_selector": 100
-      },
-      "options": [
-        "Greater Essence of Battle and Perfect Essence of Battle",
-        "Greater Essence of Sorcery and Perfect Essence of Sorcery",
-        "Greater/Perfect Essence of Haste and Greater/Perfect Essence of Alacrity",
-        "Greater Essence of the Infinite and Perfect Essence of the Infinite",
-        "Greater Essence of Seeking and Perfect Essence of Seeking",
-        "Greater Essence of Opulence and Perfect Essence of Opulence",
-        "Greater Essence of Command and Perfect Essence of Command"
       ]
     },
     "24620": {
@@ -266,37 +196,62 @@
         "Lineage Supports"
       ]
     },
-    "26766": {
-      "name": "Nemesis Rising",
+    "26531": {
+      "name": "Sacred Sap",
       "sourceStats": {
-        "dummy_display_rare_monster_difficulty_selector": 1
+        "dummy_display_azmeri_spirit_empowerment_selector": 1
       },
       "options": [
-        "15% increased Effectiveness of Rare Monsters in your Maps",
-        "Rare Monsters have 30% increased chance of Monster Modifiers",
-        "Rare Monster Packs in your Maps have a 50% increased chance to have an Additional Rare Monster",
-        "10% increased Rarity of Items Dropped by Rare Monsters"
+        "25% increased chance for Azmeri Spirits in your Maps to be Sacred Spirits",
+        "Monsters Possessed by Sacred Spirits have 20% reduced chance to Release Spirits on death\nWhen a Monster is Possessed by a Sacred Spirit it is also Possessed by another random Spirit",
+        "50% increased Azmeri Spirit empowerment when defeating Spirit-Influenced Monsters"
       ]
     },
-    "26856": {
-      "name": "Grass Mastery",
+    "26988": {
+      "name": "Crystalline Patterns",
       "sourceStats": {
-        "dummy_display_grass_mastery_choice": 1
+        "dummy_display_essence_selector": 150
       },
       "options": [
-        "10% chance Basic Currencies are upgraded to Greater Currencies",
-        "5% chance Greater Currencies are upgraded to Perfect Currencies",
-        "15% increased Effectiveness of Monsters"
+        "Greater Essence of Battle and Perfect Essence of Battle",
+        "Greater Essence of Sorcery and Perfect Essence of Sorcery",
+        "Greater/Perfect Essence of Haste and Greater/Perfect Essence of Alacrity",
+        "Greater Essence of the Infinite and Perfect Essence of the Infinite",
+        "Greater Essence of Seeking and Perfect Essence of Seeking",
+        "Greater Essence of Opulence and Perfect Essence of Opulence",
+        "Greater Essence of Command and Perfect Essence of Command"
       ]
     },
-    "31008": {
-      "name": "Blood on the Stones",
+    "30270": {
+      "name": "History of the Faridun",
       "sourceStats": {
-        "dummy_display_stone_circle_difficulty_selector": 1
+        "dummy_display_faridun_city_biome_selector": 1
       },
       "options": [
-        "Summoning Circle Bosses are Powerful",
-        "Summoning Circle Runes are guarded by 2 Packs of Random Monsters"
+        "Desert",
+        "Mountain"
+      ]
+    },
+    "32649": {
+      "name": "Overlord's Domain",
+      "sourceStats": {
+        "dummy_display_powerful_map_boss_added_content": 1
+      },
+      "options": [
+        "1 additional Essences",
+        "A Summoning Circle\nReactivation Runes",
+        "1 additional Rogue Exiles"
+      ]
+    },
+    "35272": {
+      "name": "Gift of the Cleansed",
+      "sourceStats": {
+        "dummy_display_cleansed_multichoice": 1
+      },
+      "options": [
+        "100% increased chance of Shrines\n50% increased Effect of Buffs granted by Shrines\n25% chance for Shrines to have an additional Effect",
+        "100% increased chance of Summoning Circles\nSummoning Circle Bosses have 25% chance to have an additional Monster Modifier\nSummoning Circle Bosses with additional Monster Modifiers have a 5% chance to\ndrop a Fracturing Orb",
+        "100% increased chance of Azmeri Spirits\n100% increased chance for Azmeri Spirits to be Sacred Spirits\n50% increased Azmeri Spirit empowerment when defeating Spirit-Influenced Monsters"
       ]
     },
     "35469": {
@@ -310,51 +265,38 @@
         "Abysses have a 20% chance to contain an additional Abyss"
       ]
     },
-    "36463": {
-      "name": "Overlord's Domain",
+    "35678": {
+      "name": "Divined Blessing",
+      "sourceStats": {
+        "dummy_display_shrine_type_selector": 100
+      },
+      "options": [
+        "15% increased Rarity of Items Dropped by Shrine Worshippers\nSeeking Shrines",
+        "15% increased Experience from Shrine Worshippers\nEnlightening Shrines",
+        "Hits against Shrine Worshippers Gain 15% of Damage as Extra Chaos Damage\nGloom Shrines"
+      ]
+    },
+    "36527": {
+      "name": "Overlord's Influence",
       "sourceStats": {
         "dummy_display_powerful_map_boss_added_content": 1
       },
       "options": [
-        "1 additional Essences",
-        "A Summoning Circle",
-        "1 additional Rogue Exiles"
+        "1 additional Strongboxes",
+        "1 additional Shrines",
+        "1 additional Azmeri Spirits"
       ]
     },
-    "36733": {
-      "name": "Fabled Showdown",
+    "39487": {
+      "name": "Unseen Rivers",
       "sourceStats": {
-        "dummy_display_shrine_boss_interaction": 1
+        "dummy_display_azmeri_spirit_type_selector": 100,
+        "dummy_display_azmeri_spirit_type_selector_rarity_increase": 1500
       },
       "options": [
-        "25% chance Shrine Buffs are reapplied when entering the Boss arena",
-        "25% chance Shrine Buffs are instead applied to the Boss when activated, granting an additional reward"
-      ]
-    },
-    "38492": {
-      "name": "Essence Dowsing",
-      "sourceStats": {
-        "dummy_display_essence_selector": 100
-      },
-      "options": [
-        "Greater Essence of the Body and Perfect Essence of the Body",
-        "Greater Essence of the Mind and Perfect Essence of the Mind",
-        "Greater Essence of Enhancement and Perfect Essence of Enhancement",
-        "Greater Essence of Abrasion and Perfect Essence of Abrasion",
-        "Greater/Perfect Essence of Flames and Greater/Perfect Essence of Insulation",
-        "Greater/Perfect Essence of Ice and Greater/Perfect Essence of Thawing",
-        "Greater/Perfect Essence of Electricity and Greater/Perfect Essence of Grounding",
-        "Greater Essence of Ruin and Perfect Essence of Ruin"
-      ]
-    },
-    "38896": {
-      "name": "History of the Vaal",
-      "sourceStats": {
-        "dummy_display_vaal_city_biome_selector": 1
-      },
-      "options": [
-        "Forest",
-        "Water"
+        "Primal Spirits",
+        "Wild Spirits",
+        "Vivid Spirits"
       ]
     },
     "39561": {
@@ -370,26 +312,15 @@
         "Sapping"
       ]
     },
-    "41868": {
-      "name": "Well-equipped Opponents",
-      "sourceStats": {
-        "dummy_display_rogue_exile_attribute_selector": 100
-      },
-      "options": [
-        "Strength",
-        "Dexterity",
-        "Intelligence"
-      ]
-    },
-    "42564": {
+    "39795": {
       "name": "Mountain Mastery",
       "sourceStats": {
         "dummy_display_mountain_mastery_choice": 1
       },
       "options": [
-        "50% increased Quantity of Tablets found",
-        "50% increased Quantity of Runes found",
-        "6% increased Rarity of Items found"
+        "60% increased Quantity of Tablets found",
+        "60% increased Quantity of Runes found",
+        "8% increased Rarity of Items found"
       ]
     },
     "42673": {
@@ -403,15 +334,48 @@
         "Adds a single Runic Modifier (no change)"
       ]
     },
-    "46664": {
-      "name": "Sacred Sap",
+    "45387": {
+      "name": "Corrupted Lattices",
       "sourceStats": {
-        "dummy_display_azmeri_spirit_empowerment_selector": 1
+        "dummy_display_essence_corruption_selector": 1
       },
       "options": [
-        "25% increased chance for Azmeri Spirits in your Maps to be Sacred Spirits",
-        "When a Monster is Possessed by a Sacred Spirit it is also Possessed by another random Spirit",
-        "50% increased Azmeri Spirit empowerment when defeating Spirit-Influenced Monsters"
+        "Corrupting Essences cannot immediately release the Monster and will always change their Essences",
+        "Monsters Released from Corrupted Essences have 25% chance to be Duplicated",
+        "Corrupting Essences Corrupts them an additional time",
+        "When Corrupting Essences would release Rare Monsters they are instead immediately killed"
+      ]
+    },
+    "45795": {
+      "name": "On the Wind",
+      "sourceStats": {
+        "dummy_display_azmeri_spirit_speed_selector": 1
+      },
+      "options": [
+        "Azmeri Spirits have 50% increased Movement Speed",
+        "Azmeri Spirits no longer dematerialise when there are no players nearby"
+      ]
+    },
+    "45829": {
+      "name": "History of the Precursors",
+      "sourceStats": {
+        "dummy_display_city_precursor_history_multichoice": 1
+      },
+      "options": [
+        "An additional Tablet may be used\n25% reduced effect of Explicit Modifiers on Tablets",
+        "Defeat 5 Powerful Map Bosses to cause the Citadel Boss to reach their Pinnacle of Power",
+        "Every second map completed gathers a Fragment of Precursor Power within the Citadel\nDefeating Citadel Bosses adds a League or Content modifier to a surrounding non-City Area for each Fragment of Precursor Power gathered"
+      ]
+    },
+    "49430": {
+      "name": "Swamp Mastery",
+      "sourceStats": {
+        "dummy_display_swamp_mastery_choice": 1
+      },
+      "options": [
+        "30% chance Chaos Orbs drop as Exalted Orbs",
+        "15% chance Exalted Orbs drop as Chaos Orbs",
+        "8% increased Pack Size"
       ]
     },
     "51877": {
@@ -425,15 +389,14 @@
         "1% increased Quantity of Items dropped by Monsters per Runic Modifier"
       ]
     },
-    "52589": {
-      "name": "Forest Mastery",
+    "52474": {
+      "name": "Evolving Throngs",
       "sourceStats": {
-        "dummy_display_forest_mastery_choice": 1
+        "dummy_display_magic_pack_difficulty_selector": 1
       },
       "options": [
-        "50% increased chance to find Uncut Gems",
-        "50% increased chance to find Lineage Supports",
-        "15% increased Rare Monsters"
+        "Magic Monster Packs have 25% chance to have an additional Modifier",
+        "30% increased Magic Pack Size"
       ]
     },
     "52933": {
@@ -444,6 +407,51 @@
       "options": [
         "Remnant",
         "Explosive"
+      ]
+    },
+    "54111": {
+      "name": "Desert Mastery",
+      "sourceStats": {
+        "dummy_display_desert_mastery_choice": 1
+      },
+      "options": [
+        "20% chance base Regal Orbs drop as Alchemy Orbs",
+        "20% chance Alchemy Orbs drop as base Regal Orbs",
+        "10% increased Effectiveness of Monsters"
+      ]
+    },
+    "54245": {
+      "name": "History of the Ezomytes",
+      "sourceStats": {
+        "dummy_display_ezomyte_city_biome_selector": 1
+      },
+      "options": [
+        "Grass",
+        "Swamp"
+      ]
+    },
+    "54341": {
+      "name": "Blood on the Stones",
+      "sourceStats": {
+        "dummy_display_stone_circle_difficulty_selector": 1
+      },
+      "options": [
+        "Summoning Circle Bosses are Powerful",
+        "Summoning Circle Runes are guarded by 2 Packs of Random Monsters"
+      ]
+    },
+    "55675": {
+      "name": "The Chosen Path",
+      "sourceStats": {
+        "dummy_display_content_chances_selector": 300
+      },
+      "options": [
+        "Strongboxes",
+        "Shrines",
+        "Azmeri Spirits",
+        "Rogue Exiles",
+        "Essences",
+        "Summoning Circles"
       ]
     },
     "57514": {
@@ -457,25 +465,31 @@
         "Breaches have 15% increased Pack Size"
       ]
     },
-    "57779": {
-      "name": "History of the Ezomytes",
+    "62587": {
+      "name": "Heart of Corruption",
       "sourceStats": {
-        "dummy_display_ezomyte_city_biome_selector": 1
+        "dummy_display_corrupted_multichoice": 1
       },
       "options": [
-        "Grass",
-        "Swamp"
+        "100% increased chance of Rogue Exiles\nRogue Exiles are Corrupted",
+        "100% increased chance of Essences\nEssence Monsters in Corruption Areas have an additional Essence",
+        "100% increased chance of Strongboxes\nStrongboxes are Rare, Corrupted and have maximum Modifiers\nStrongboxes have 2% increased Item Quantity per Modifier"
       ]
     },
-    "60086": {
-      "name": "The Journey Ahead",
+    "63810": {
+      "name": "Essence Dowsing",
       "sourceStats": {
-        "dummy_atlas_pack_size_selector": 1
+        "dummy_display_essence_selector": 150
       },
       "options": [
-        "6% increased Pack Size",
-        "15% increased Effectiveness of Monsters in your Maps",
-        "10% increased Rarity of Items found in Maps"
+        "Greater Essence of the Body and Perfect Essence of the Body",
+        "Greater Essence of the Mind and Perfect Essence of the Mind",
+        "Greater Essence of Enhancement and Perfect Essence of Enhancement",
+        "Greater Essence of Abrasion and Perfect Essence of Abrasion",
+        "Greater/Perfect Essence of Flames and Greater/Perfect Essence of Insulation",
+        "Greater/Perfect Essence of Ice and Greater/Perfect Essence of Thawing",
+        "Greater/Perfect Essence of Electricity and Greater/Perfect Essence of Grounding",
+        "Greater Essence of Ruin and Perfect Essence of Ruin"
       ]
     },
     "63846": {
@@ -486,6 +500,39 @@
       "options": [
         "Consume an additional Breachstone to add Modifiers to all revealed Maps",
         "Add a Modifier to one revealed Map"
+      ]
+    },
+    "64253": {
+      "name": "Legendary Duels",
+      "sourceStats": {
+        "dummy_display_rogue_exile_unique_selector": 200
+      },
+      "options": [
+        "Weapons",
+        "Armour",
+        "Jewellery"
+      ]
+    },
+    "64675": {
+      "name": "History of the Vaal",
+      "sourceStats": {
+        "dummy_display_vaal_city_biome_selector": 1
+      },
+      "options": [
+        "Forest",
+        "Water"
+      ]
+    },
+    "64838": {
+      "name": "Nemesis Rising",
+      "sourceStats": {
+        "dummy_display_rare_monster_difficulty_selector": 1
+      },
+      "options": [
+        "25% increased Effectiveness of Rare Monsters in your Maps",
+        "Rare Monsters have 50% increased chance of Monster Modifiers",
+        "Rare Monster Packs in your Maps have a 75% increased chance to have an Additional Rare Monster",
+        "15% increased Rarity of Items Dropped by Rare Monsters"
       ]
     }
   }

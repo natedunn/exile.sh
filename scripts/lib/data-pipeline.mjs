@@ -968,22 +968,15 @@ export function draftCapturePlan({
         ? "shared/fixtures/atlas/Atlas.json"
         : "shared/fixtures/genesis/BrequelTree.json"
     const data = readJson(join(baseline, rawPath))
-    const mirror =
-      feature === "atlas"
-        ? `https://raw.githubusercontent.com/juddisjudd/atlas.exilecompass.com/${readFileSync(join(projectRoot, "scripts/build-atlas-assets.py"), "utf8").match(/ART_COMMIT = "([a-f0-9]+)"/)[1]}/static/icons/`
-        : "https://cdn.poe2db.tw/image/"
+    const mirror = "https://cdn.poe2db.tw/image/"
     for (const entry of Object.values(data.passives))
       if (entry.icon?.endsWith(".dds"))
         add(
           mirror +
-            (feature === "atlas"
-              ? encodeURIComponent(
-                  entry.icon
-                    .split("/")
-                    .at(-1)
-                    .replace(/\.dds$/, ".webp")
-                )
-              : entry.icon.replace(/\.dds$/, ".webp")),
+            encodeURIComponent(entry.icon.replace(/\.dds$/, ".webp")).replace(
+              /%2F/g,
+              "/"
+            ),
           feature,
           { provider: "artwork", allowMissing: feature === "atlas" }
         )

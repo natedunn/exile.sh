@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "atlas-1-0-r1",
+  "targetPatch": "1.0.0",
+  "features": [
+    "atlas"
+  ],
+  "candidateFingerprint": "b7c70f07ed1f89e55835148d9667a351e4eafd4f17457a5b224973621634eb4a",
+  "reviewFingerprint": "945494f841858823114ea39ee706836133c38e63e07e2cb6f520bc17eb49ed78",
+  "recordPath": "data/releases/atlas-1-0-r1.json",
+  "recordSha256": "9a13fd25a9a1dd4004a62732661589e36d5c02af4367fb5af573cf179a33d982"
+}

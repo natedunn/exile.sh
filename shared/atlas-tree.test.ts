@@ -5,7 +5,6 @@ import {
 } from "./data-test-files"
 import type snapshotType1 from "../public/atlas-trees/v2/tree.json"
 import type snapshotType2 from "../public/atlas-trees/v2/art.json"
-import type snapshotType3 from "../public/atlas-trees/v1/tree.json"
 import { createHash } from "node:crypto"
 import { describe, expect, it } from "vitest"
 
@@ -18,17 +17,14 @@ const tree = readDataJson<typeof snapshotType1>(
 const art = readDataJson<typeof snapshotType2>(
   "../public/atlas-trees/v2/art.json"
 )
-const previous = readDataJson<typeof snapshotType3>(
-  "../public/atlas-trees/v1/tree.json"
-)
 
 describe("Atlas snapshot", () => {
-  it("adds choices without changing geometry, stats, or connections", () => {
-    expect(tree.edges).toEqual(previous.edges)
-    expect(tree.nodes.map(({ options: _options, ...node }) => node)).toEqual(
-      previous.nodes
+  it("attaches curated choice options cleanly without game markup", () => {
+    const choiceCount = Object.keys(choices.nodes).length
+    expect(choiceCount).toBeGreaterThanOrEqual(40)
+    expect(tree.nodes.filter((node) => node.options?.length)).toHaveLength(
+      choiceCount
     )
-    expect(tree.nodes.filter((node) => node.options?.length)).toHaveLength(43)
     for (const [id, choice] of Object.entries(choices.nodes)) {
       const node = tree.nodes.find((candidate) => candidate.id === id)!
       expect(node.options).toEqual(choice.options)
@@ -36,16 +32,6 @@ describe("Atlas snapshot", () => {
         node.options?.every((option) => option.trim() && !option.includes("["))
       ).toBe(true)
     }
-    expect(tree.nodes.find((node) => node.id === "38896")?.options).toEqual([
-      "Forest",
-      "Water",
-    ])
-    expect(tree.nodes.find((node) => node.id === "57514")?.options?.[1]).toBe(
-      "Breaches have 20% reduced Pack Size\n20% increased Effectiveness of Breach Monsters"
-    )
-    expect(tree.nodes.find((node) => node.id === "21939")?.options).not.toEqual(
-      tree.nodes.find((node) => node.id === "38492")?.options
-    )
   })
   it("retains every non-decorative source node and valid connections", () => {
     const expected = Object.values(source.passives)

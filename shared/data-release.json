@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "releaseId": "equipment-1-0-r1",
+  "releaseId": "atlas-1-0-r1",
   "prefixes": {
     "/gems/v1/": "/data-releases/gems-augments-economy-1-0-r1/gems/v1/",
     "/gems/effects-v1/": "/data-releases/gems-augments-economy-1-0-r1/gems/effects-v1/",
@@ -13,7 +13,8 @@
     "/class-art/": "/data-releases/trees-1-0-r1/class-art/",
     "/augments/v1/": "/data-releases/gems-augments-economy-1-0-r1/augments/v1/",
     "/items/v1/": "/data-releases/items-1-0-r1/items/v1/",
-    "/equipment/": "/data-releases/equipment-1-0-r1/equipment/"
+    "/equipment/": "/data-releases/equipment-1-0-r1/equipment/",
+    "/atlas-trees/v2/": "/data-releases/atlas-1-0-r1/atlas-trees/v2/"
   },
   "releases": {
     "gems": "gems-augments-economy-1-0-r1",
@@ -21,6 +22,7 @@
     "augments": "gems-augments-economy-1-0-r1",
     "economy": "gems-augments-economy-1-0-r1",
     "items": "items-1-0-r1",
-    "equipment": "equipment-1-0-r1"
+    "equipment": "equipment-1-0-r1",
+    "atlas": "atlas-1-0-r1"
   }
 }
