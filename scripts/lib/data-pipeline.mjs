@@ -940,6 +940,7 @@ export function draftCapturePlan({
       pages.add(`https://poe2db.tw/us/${page}`)
     for (const url of pages)
       add(url, "items", { provider: "poe2db", allowMissing: true })
+    add("https://poe2db.tw/us/Unique_item", "items", { provider: "poe2db" })
   }
   if (features.includes("gems")) {
     add(

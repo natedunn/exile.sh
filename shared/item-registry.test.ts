@@ -355,4 +355,18 @@ describe("item registry", () => {
     }
     expect(coverage).toBeGreaterThan(200)
   })
+
+  it("tags PoE2DB fallback uniques as provisional with clean modifier text", () => {
+    const provisional = Object.values(catalogue.items).filter(
+      (item): item is UniqueReference =>
+        item.kind === "unique" && item.provisional?.source === "poe2db"
+    )
+    for (const unique of provisional) {
+      expect(unique.modifiers.length, unique.name).toBeGreaterThan(0)
+      for (const mod of unique.modifiers) {
+        expect(mod.text, unique.name).not.toMatch(/<[a-z/]/i)
+        expect(mod.text.trim(), unique.name).not.toBe("")
+      }
+    }
+  })
 })

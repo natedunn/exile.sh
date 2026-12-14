@@ -27,6 +27,8 @@ export type UniqueReference = {
   implicitCount: number
   modifiers: { text: string; variants: number[] }[]
   metadata: string[]
+  /** Present when sourced from PoE2DB while PoB's hand-maintained unique table lags. */
+  provisional?: { source: "poe2db" }
   runeforging?: {
     source: string
     sourceVersion: string

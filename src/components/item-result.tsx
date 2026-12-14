@@ -117,6 +117,9 @@ export function ItemResult({
               {item.kind === "base" && item.form !== "original" && (
                 <Badge variant="outline">{item.form}</Badge>
               )}
+              {item.kind === "unique" && item.provisional && (
+                <Badge variant="outline">Early 1.0</Badge>
+              )}
             </span>
             <span className="truncate text-xs text-ink-muted">
               {item.kind === "unique"

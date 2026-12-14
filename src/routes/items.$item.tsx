@@ -234,6 +234,21 @@ function ItemDetailPage() {
               ledger beside a few modifier lines left most of the page
               empty, so the ledger's groups sit side by side instead. */}
           <div className="-mx-[var(--shell-gutter)] min-w-0 border-b border-rule-strong">
+            {item.kind === "unique" && item.provisional && (
+              <div className="border-b border-rule px-[var(--shell-gutter)] py-3">
+                <Note>
+                  Early 1.0 unique data sourced from{" "}
+                  <a
+                    href="https://poe2db.tw/us/Unique_item"
+                    className="text-brand underline"
+                  >
+                    PoE2DB
+                  </a>{" "}
+                  while Path of Building catches up. Roll ranges and variants
+                  will be verified once Path of Building adds this item.
+                </Note>
+              </div>
+            )}
             {item.kind === "unique" ? (
               <UniqueModifiers
                 item={item}
