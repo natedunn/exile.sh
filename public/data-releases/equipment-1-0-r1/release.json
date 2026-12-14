@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "equipment-1-0-r1",
+  "targetPatch": "1.0.0",
+  "features": [
+    "equipment"
+  ],
+  "candidateFingerprint": "f38ffec0ac9a15ae4c66706e03d4e9f8e60a449ff3bef17ee35757f957123bfc",
+  "reviewFingerprint": "a4f0f1fd86a3a69bfe330fec7c44f31a74f4a0654e5890e2abb2f103781e4b4f",
+  "recordPath": "data/releases/equipment-1-0-r1.json",
+  "recordSha256": "dae9fab8a5e8975cdd3f9da2d6d05feabeab368cb7affa386bb762e205c98cc4"
+}

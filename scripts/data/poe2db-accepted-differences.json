@@ -40,6 +40,7 @@
       "Jiquani's Soul Core of Thundering",
       "Passion of Aldur",
       "Rune of Acrobatics",
+      "Rune of Liberation",
       "Rune of Vitality",
       "Thrud's Might"
     ],
@@ -89,9 +90,6 @@
       "Quivers",
       "Rings",
       "Sceptres",
-      "Shields_str",
-      "Shields_str_dex",
-      "Shields_str_int",
       "Spears",
       "Staves",
       "Talismans",
@@ -104,6 +102,7 @@
     "side": "poe2db-only",
     "mods": [
       "AlloyAccuracyAttackSpeedHybrid1",
+      "AlloyAccuracyCritChanceHybrid1",
       "AlloyAilmentMagnitude1",
       "AlloyArchonDuration1",
       "AlloyAttackAreaOfEffect1",
@@ -221,5 +220,53 @@
     "reason": "PoeDB lists the life flask modifier \"Grants (x)% of Life Recovery to Minions\" on its Mana Flask page. Mana flasks recover mana, and the modifier's spawn weights admit only life flasks.",
     "evidence": "RePoE mods.min.json: the FlaskHealsOthers modifiers spawn on life_flask, which no mana flask base carries.",
     "reviewed": "2026-10-02"
+  },
+  {
+    "pages": [
+      "Bows",
+      "Claws",
+      "Crossbows",
+      "Daggers",
+      "Flails",
+      "One_Hand_Axes",
+      "One_Hand_Maces",
+      "One_Hand_Swords",
+      "Quarterstaves",
+      "Sceptres",
+      "Spears",
+      "Staves",
+      "Talismans",
+      "Two_Hand_Axes",
+      "Two_Hand_Maces",
+      "Two_Hand_Swords",
+      "Wands"
+    ],
+    "pool": "destruction",
+    "side": "poe2db-only",
+    "mods": [
+      "DestructionInfluenceCriticalModifierEffect",
+      "DestructionInfluenceSpeedModifierEffect"
+    ],
+    "reason": "In RePoE 1.0.0.2.8 mods.min.json, both modifiers have spawn weight 0 on destruction and default, so our importer truthfully treats them as unrollable while PoeDB still lists 0-weight entries on its Destruction tab.",
+    "evidence": "RePoE 1.0.0.2.8 mods.min.json: spawn_weights is [{\"tag\": \"destruction\", \"weight\": 0}, {\"tag\": \"default\", \"weight\": 0}].",
+    "reviewed": "2026-12-14"
+  },
+  {
+    "pages": ["One_Hand_Maces", "Talismans", "Two_Hand_Maces"],
+    "pool": "normal",
+    "side": "ours-only",
+    "mods": ["of Roaring|45|WarcriesExertAnAdditionalAttack|"],
+    "reason": "Same modifier, different wording: RePoE translates \"Warcries Exert an additional Attack\" with no number, PoeDB writes \"Warcries Exert 1 additional Attacks\".",
+    "evidence": "modifiers.json: of Roaring level 45 WarcriesExertAnAdditionalAttack text vs PoeDB normal pool with \"1\".",
+    "reviewed": "2026-12-14"
+  },
+  {
+    "pages": ["One_Hand_Maces", "Talismans", "Two_Hand_Maces"],
+    "pool": "normal",
+    "side": "poe2db-only",
+    "mods": ["of Roaring|45|WarcriesExertAnAdditionalAttack|1"],
+    "reason": "The PoeDB side of the WarcriesExertAnAdditionalAttack wording difference above, written \"Warcries Exert 1 additional Attacks\".",
+    "evidence": "Pairs with the ours-only normal entry for One_Hand_Maces, Talismans, and Two_Hand_Maces.",
+    "reviewed": "2026-12-14"
   }
 ]
