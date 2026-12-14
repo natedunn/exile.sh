@@ -7,7 +7,8 @@ versions only add names the newer ones no longer carry. Run with Pillow and
 zstandard, then `bun run format`.
 """
 from data_sources import build_root, pob_revision, tree_versions
-import hashlib, io, json, pathlib, struct, urllib.request
+from tree_loader import load_tree_data, crop_webp_sprites
+import hashlib, io, json, pathlib, re, struct, urllib.request
 from PIL import Image
 import zstandard
 ROOT = build_root(__file__)
@@ -25,8 +26,50 @@ portraits = {}
 def version_key(version):
     return tuple(int(part) for part in version.split("_"))
 versions = sorted((p.stem for p in (ROOT / "public/pob-trees/v4").glob("*.json")), key=version_key, reverse=True)
+def save_emblem(image):
+    output = io.BytesIO()
+    image.save(output, format="WEBP", quality=85, method=6)
+    content = output.getvalue()
+    file_name = hashlib.sha256(content).hexdigest()[:24] + ".webp"
+    (dest / file_name).write_bytes(content)
+    return "/class-art/" + file_name
+
+def record_emblem(name, image):
+    cx, cy, size = PORTRAIT_CROP
+    half = int(image.width * size / 2)
+    centre = (int(image.width * cx), int(image.height * cy))
+    portrait = image.crop((centre[0] - half, centre[1] - half, centre[0] + half, centre[1] + half))
+    portrait.thumbnail((PORTRAIT, PORTRAIT), Image.LANCZOS)
+    portraits[name] = save_emblem(portrait)
+    image.thumbnail((SIZE, SIZE), Image.LANCZOS)
+    art[name] = save_emblem(image)
+
 for version in sorted(tree_versions(versions), key=version_key, reverse=True):
-    data = json.load(urllib.request.urlopen(SOURCE + version + "/tree.json"))
+    data = load_tree_data(SOURCE, version)
+    # PoB 1.0+ WebP background sprite sheets
+    if data.get("spriteCoords"):
+        by_key = {}
+        for cls in data.get("classes", []):
+            cname = cls.get("name")
+            if cname and cname not in art:
+                by_key[f"class{cname}:Class0"] = cname
+            for asc in cls.get("ascendancies", []):
+                aname = asc.get("name")
+                bg = asc.get("background") or {}
+                if aname and bg.get("image") and aname not in art:
+                    by_key[bg["image"]] = aname
+        extracted = 0
+        for file, entries in data["spriteCoords"].items():
+            if not file.startswith("background-") or not isinstance(entries, dict):
+                continue
+            wanted = {k: rect for k, rect in entries.items() if k in by_key}
+            if not wanted:
+                continue
+            for key, image in crop_webp_sprites(SOURCE, version, file, wanted):
+                record_emblem(by_key[key], image)
+                extracted += 1
+        if extracted:
+            print(version, extracted, flush=True)
     for file, entries in data.get("ddsCoords", {}).items():
         if not file.startswith("ascendancy-background_1500_"):
             continue

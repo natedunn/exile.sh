@@ -4,6 +4,35 @@ import { plainExcerpt } from "./news"
 import type { NewsItem } from "./news"
 
 export const PATCH_FORUM = "https://www.pathofexile.com/forum/view-forum/2212"
+export const PATCH_COMMUNITY_LIST =
+  "https://pathofexile2.com/internal-api/community/posts?tags%5B%5D=patch-notes"
+export const PATCH_THREAD_ID = /^(?:\d{1,12}|community-\d{1,12})$/
+
+export function isCommunityPatchId(threadId: string) {
+  return threadId.startsWith("community-")
+}
+
+export function communityPostNumericId(threadId: string) {
+  return threadId.slice("community-".length)
+}
+
+export function patchThreadIdFromNewsId(id: string) {
+  return id.startsWith("forum-") ? id.slice("forum-".length) : id
+}
+
+export function patchNewsId(threadId: string) {
+  return isCommunityPatchId(threadId) ? threadId : `forum-${threadId}`
+}
+
+export function patchOfficialUrl(threadId: string) {
+  return isCommunityPatchId(threadId)
+    ? `https://pathofexile2.com/community/post/${communityPostNumericId(threadId)}`
+    : `https://www.pathofexile.com/forum/view-thread/${threadId}`
+}
+
+export function patchCommunityPostApiUrl(threadId: string) {
+  return `https://pathofexile2.com/internal-api/community/posts/${communityPostNumericId(threadId)}`
+}
 
 export function parsePatchForum(html: string): NewsItem[] {
   const document = parseDocument(html)
@@ -240,5 +269,161 @@ export function parsePatchPost(html: string, originalUrl: string) {
   }
   const body = content.children.map(render).join("")
   if (!body.trim()) throw new Error("Empty patch post")
+  return { title, html: body }
+}
+
+type CommunityTag = { id?: unknown }
+type CommunityPostSummary = {
+  id?: unknown
+  title?: unknown
+  createTime?: unknown
+  author?: { staff?: unknown } | null
+  tags?: CommunityTag[] | null
+  content?: ProseMirrorNode | null
+}
+type ProseMirrorMark = {
+  type?: unknown
+  attrs?: Record<string, unknown> | null
+}
+type ProseMirrorNode = {
+  type?: unknown
+  text?: unknown
+  attrs?: Record<string, unknown> | null
+  marks?: ProseMirrorMark[] | null
+  content?: ProseMirrorNode[] | null
+}
+
+function isOfficialPatchCommunityPost(post: CommunityPostSummary) {
+  return (
+    typeof post.id === "number" &&
+    Number.isInteger(post.id) &&
+    post.id > 0 &&
+    typeof post.title === "string" &&
+    post.title.trim().length > 0 &&
+    post.author?.staff === true &&
+    Array.isArray(post.tags) &&
+    post.tags.some((tag) => tag.id === "patch-notes")
+  )
+}
+
+export function parseCommunityPatchList(rawJson: string): NewsItem[] {
+  const payload = JSON.parse(rawJson) as { data?: CommunityPostSummary[] }
+  if (!Array.isArray(payload.data))
+    throw new Error("Invalid community patch notes response")
+  const items = payload.data.flatMap((post) => {
+    if (!isOfficialPatchCommunityPost(post)) return []
+    const date =
+      typeof post.createTime === "string" ? Date.parse(post.createTime) : NaN
+    if (!Number.isFinite(date)) return []
+    const id = `community-${post.id}`
+    return [
+      {
+        id,
+        title: String(post.title).replace(/\s+/g, " ").trim(),
+        excerpt:
+          "Read the full patch notes on the official Path of Exile 2 community site.",
+        date,
+        url: patchOfficialUrl(id),
+        kind: "patch" as const,
+      },
+    ]
+  })
+  if (!items.length)
+    throw new Error("No official patch notes found in community response")
+  return [...new Map(items.map((item) => [item.id, item])).values()].sort(
+    (a, b) => b.date - a.date
+  )
+}
+
+function safeHref(raw: unknown, originalUrl: string): string | null {
+  if (typeof raw !== "string" || !raw.trim()) return null
+  try {
+    const url = new URL(raw, originalUrl)
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return raw.startsWith("#") ? `#patch-${raw.slice(1)}` : url.href
+    }
+  } catch {
+    return null
+  }
+  return null
+}
+
+export function parseCommunityPatchPost(rawJson: string, originalUrl: string) {
+  const payload = JSON.parse(rawJson) as { data?: CommunityPostSummary }
+  const post = payload.data
+  if (!post || !isOfficialPatchCommunityPost(post) || !post.content)
+    throw new Error("Official community patch post not found")
+  const title = String(post.title).replace(/\s+/g, " ").trim()
+
+  function plainText(node: ProseMirrorNode): string {
+    if (node.type === "text" && typeof node.text === "string") return node.text
+    return (node.content ?? []).map(plainText).join("")
+  }
+
+  function renderNode(node: ProseMirrorNode): string {
+    if (node.type === "text") {
+      let out = escapeHtml(typeof node.text === "string" ? node.text : "")
+      for (const mark of node.marks ?? []) {
+        if (mark.type === "bold") out = `<strong>${out}</strong>`
+        else if (mark.type === "italic") out = `<em>${out}</em>`
+        else if (mark.type === "underline") out = `<u>${out}</u>`
+        else if (mark.type === "strike") out = `<s>${out}</s>`
+        else if (mark.type === "code") out = `<code>${out}</code>`
+        else if (mark.type === "link") {
+          const href = safeHref(mark.attrs?.href, originalUrl)
+          if (href) out = `<a href="${escapeHtml(href)}">${out}</a>`
+        }
+      }
+      return out
+    }
+    const children = (node.content ?? []).map(renderNode).join("")
+    switch (node.type) {
+      case "doc":
+        return children
+      case "paragraph":
+        return children.trim() ? `<p>${children}</p>` : ""
+      case "heading": {
+        if (plainText(node).trim() === title) return ""
+        const rawLevel = Number(node.attrs?.level ?? 2)
+        const level = Math.min(6, Math.max(2, Number.isFinite(rawLevel) ? rawLevel : 2))
+        return `<h${level}>${children}</h${level}>`
+      }
+      case "bulletList":
+        return `<ul>${children}</ul>`
+      case "orderedList": {
+        const start = node.attrs?.start
+        const attr =
+          typeof start === "number" && Number.isInteger(start) && start > 1
+            ? ` start="${start}"`
+            : ""
+        return `<ol${attr}>${children}</ol>`
+      }
+      case "listItem":
+        return `<li>${children}</li>`
+      case "blockquote":
+        return `<blockquote>${children}</blockquote>`
+      case "codeBlock":
+        return `<pre><code>${children}</code></pre>`
+      case "hardBreak":
+        return "<br>"
+      case "horizontalRule":
+        return "<hr>"
+      case "spoiler":
+        return children.trim() ? `<div>${children}</div>` : ""
+      case "table":
+        return `<table><tbody>${children}</tbody></table>`
+      case "tableRow":
+        return `<tr>${children}</tr>`
+      case "tableHeader":
+        return `<th>${children}</th>`
+      case "tableCell":
+        return `<td>${children}</td>`
+      default:
+        return children
+    }
+  }
+
+  const body = renderNode(post.content)
+  if (!body.trim()) throw new Error("Empty community patch post")
   return { title, html: body }
 }

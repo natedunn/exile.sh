@@ -7,6 +7,7 @@ import type { TreeData } from "./tree-render-model"
 import { TreeExplorer, AscendancyTree } from "../src/components/passive-tree"
 import type { TreePanelOptions } from "../src/components/passive-tree"
 import { dataReleaseKey, dataAssetUrl } from "./data-assets"
+import ascendancyTrees from "./generated/ascendancy-trees.json"
 
 function render(options: TreePanelOptions = {}) {
   const client = new QueryClient({
@@ -90,13 +91,12 @@ it.each([1, 2] as const)(
     )
     for (const useBaseIds of [true, false]) {
       const ids = pair.map((node) => (useBaseIds ? node.baseId! : node.id))
+      const abyssal = ascendancyTrees["0_5"].find(
+        (entry) => entry.value === "Abyssal Lich"
+      )!
       const client = new QueryClient()
       client.setQueryData(
-        [
-          dataReleaseKey,
-          "ascendancy-tree-v1",
-          dataAssetUrl("/pob-trees/ascendancies-v1/0_5/abyssal-lich.json"),
-        ],
+        [dataReleaseKey, "ascendancy-tree-v1", dataAssetUrl(abyssal.data)],
         tree
       )
       const html = renderToStaticMarkup(

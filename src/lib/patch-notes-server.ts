@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
 import { ConvexHttpClient } from "convex/browser"
 import { api } from "@convex/api"
+import { PATCH_THREAD_ID, patchOfficialUrl } from "../../shared/forum-news"
 import type { NewsItem } from "../../shared/news"
 
 // Visitors only read saved data. Scheduled Convex actions own forum requests.
@@ -19,9 +20,9 @@ export const getPatchNotes = createServerFn({ method: "GET" }).handler(
 )
 
 export const getPatchPost = createServerFn({ method: "GET" })
-  .validator(z.object({ threadId: z.string().regex(/^\d{1,12}$/) }))
+  .validator(z.object({ threadId: z.string().regex(PATCH_THREAD_ID) }))
   .handler(async ({ data }) => {
-    const url = `https://www.pathofexile.com/forum/view-thread/${data.threadId}`
+    const url = patchOfficialUrl(data.threadId)
     try {
       const post = await new ConvexHttpClient(
         import.meta.env.VITE_CONVEX_URL

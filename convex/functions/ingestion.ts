@@ -7,9 +7,9 @@ import { privateAction } from "../lib/crpc"
 import { createStoreCaller } from "./generated/store.runtime"
 import { createIngestionCaller } from "./generated/ingestion.runtime"
 import {
+  ACTIVE_LEAGUES,
   DAY,
   HOUR,
-  LEAGUES,
   exchangeSchema,
   priceMarkets,
   retryDelay,
@@ -157,7 +157,7 @@ export const ingest = privateAction
           if (keys.has(key)) throw new Error("Duplicate market in source hour")
           keys.add(key)
         }
-        const leagues = LEAGUES.map((league) => {
+        const leagues = ACTIVE_LEAGUES.map((league) => {
           const markets = feed.markets.filter((m) => m.league === league)
           return {
             league,
@@ -239,4 +239,80 @@ export const ingest = privateAction
       )
       return { status: "error", hour, message }
     }
+  })
+
+// Bounded, idempotent per-league replay for hours already marked complete
+// (e.g. recovering new-league launch hours from archived raw feeds without
+// resetting the global cursor or modifying other leagues).
+export const replayLeagues = privateAction
+  .input(
+    z.object({
+      fromHour: z.number().int(),
+      toHour: z.number().int(),
+      leagues: z.array(z.enum(ACTIVE_LEAGUES)).min(1),
+    })
+  )
+  .action(async ({ ctx, input }) => {
+    const latestComplete = Math.floor(Date.now() / 1000 / HOUR) * HOUR - HOUR
+    const earliest = latestComplete - 8 * DAY
+    if (
+      input.fromHour % HOUR !== 0 ||
+      input.toHour % HOUR !== 0 ||
+      input.fromHour > input.toHour ||
+      input.toHour > latestComplete ||
+      input.fromHour < earliest
+    )
+      throw new Error("Replay range outside bounded retention window")
+    const hoursCount = (input.toHour - input.fromHour) / HOUR + 1
+    if (hoursCount > 48)
+      throw new Error("Replay batch exceeds 48-hour safety bound")
+
+    const store = createStoreCaller(ctx)
+    const targetLeagues = [...new Set(input.leagues)]
+    let replayed = 0
+    let fromArchive = 0
+    let fromUpstream = 0
+
+    for (let hour = input.fromHour; hour <= input.toHour; hour += HOUR) {
+      const existing = await store.imported({ hour })
+      let raw: Uint8Array
+      if (existing?.archive) {
+        const blob = await ctx.storage.get(existing.archive as Id<"_storage">)
+        if (!blob) throw new Error(`Archive missing for hour ${hour}`)
+        raw = gunzipSync(Buffer.from(await blob.arrayBuffer()))
+        fromArchive += 1
+      } else {
+        const response = await fetch(
+          `https://web.poecdn.com/api/currency-exchange/poe2/${hour}`,
+          {
+            headers: {
+              "User-Agent": `exile.sh/0.1.0 (contact: ${process.env.GGG_CONTACT ?? "hello@natedunn.net"})`,
+            },
+            signal: AbortSignal.timeout(30_000),
+          }
+        )
+        if (response.status !== 200)
+          throw new Error(`GGG HTTP ${response.status} during replay ${hour}`)
+        raw = await boundedBody(response)
+        fromUpstream += 1
+      }
+      const feed = exchangeSchema.parse(
+        JSON.parse(Buffer.from(raw).toString("utf8"))
+      )
+      for (const league of targetLeagues) {
+        const markets = feed.markets.filter((m) => m.league === league)
+        const prices = priceMarkets(markets)
+        const pairs = toPairs(markets)
+        for (let i = 0; i < prices.length; i += 80) {
+          await store.writeLeagueChunk({
+            hour,
+            league,
+            prices: prices.slice(i, i + 80),
+          })
+        }
+        await store.publishLeagueSnapshot({ hour, league, prices, pairs })
+      }
+      replayed += 1
+    }
+    return { status: "complete", replayed, fromArchive, fromUpstream }
   })

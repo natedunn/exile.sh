@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "gems-augments-economy-1-0-r1",
+  "targetPatch": "1.0.0",
+  "features": [
+    "gems",
+    "augments",
+    "economy"
+  ],
+  "candidateFingerprint": "75c58e1644da9cf357dc6d0a820d5e7e5b72ccc2c81f3381236e7068ee08630c",
+  "reviewFingerprint": "d158c0bae897b33202af0ef73358ee0e2d2c1a1c15524ec03d2133ac4701b7ad",
+  "recordPath": "data/releases/gems-augments-economy-1-0-r1.json",
+  "recordSha256": "8a5d37192d4cd013aee1b07953ac0273d08d46bcc50ea2bc2dcb38054ec9cc3e"
+}

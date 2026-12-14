@@ -1,11 +1,22 @@
 {
-  "revision": "ce566eac45ea8a86477f513c7ee65a1ebe60014e",
+  "revision": "3d6df1a6600976d50131baa5698e606f31e51db5",
   "aliases": {
+    "command: {0} ": [
+      "CommandSquireLeapSlamPlayer",
+      "CommandSquireShieldWallPlayer",
+      "CommandSquireWarcryPlayer"
+    ],
     "compose requiem": [
       "CrossbowRequiemAmmoPlayer"
     ],
     "fire spell on melee hit": [
       "MetaCastFireSpellOnHitPlayer"
+    ],
+    "grasp of darkness": [
+      "EngulfedInDarknessFromHitWithChaosSkillsPlayer"
+    ],
+    "honourbound": [
+      "HonourboundBladeEmpowermentPlayer"
     ],
     "load armour piercing rounds": [
       "ArmourPiercingBoltsAmmoPlayer"
@@ -16,11 +27,14 @@
     "load fragmentation rounds": [
       "FragmentationRoundsAmmoPlayer"
     ],
-    "load galvanic shards": [
-      "GalvanicShardsAmmoPlayer"
+    "load galvanic rounds": [
+      "GalvanicRoundsAmmoPlayer"
     ],
     "load glacial bolt": [
       "GlacialBoltAmmoPlayer"
+    ],
+    "load graven stakes": [
+      "GravenStakesAmmoPlayer"
     ],
     "load hailstorm rounds": [
       "HailstormRoundsAmmoPlayer"
@@ -43,14 +57,20 @@
     "load rapid shot": [
       "RapidShotAmmoPlayer"
     ],
-    "load shockburst rounds": [
-      "ShockburstRoundsAmmoPlayer"
+    "load shockburst shards": [
+      "ShockburstShardsAmmoPlayer"
     ],
     "load siege cascade": [
       "SiegeCascadeAmmoPlayer"
     ],
     "load stormblast bolts": [
       "StormblastBoltsAmmoPlayer"
+    ],
+    "moonbeam": [
+      "TriggeredMoonbeamFromPowerChargePlayer"
+    ],
+    "poison pustule": [
+      "TriggeredToxicPustuleOnPoisonPlayer"
     ],
     "skeletal arsonist minion": [
       "SummonSkeletalArsonistsPlayer"
@@ -78,6 +98,12 @@
     ],
     "spectre: {0} ": [
       "SummonSpectrePlayer"
+    ],
+    "spirits of ngamahu": [
+      "SummonSpiritOfNgamahuPlayer"
+    ],
+    "summon demon magus": [
+      "DemonMagusPlayer"
     ]
   }
 }

@@ -13,14 +13,12 @@ for (const [version, ids] of Object.entries(unseen.versions)) {
       revision: string
       nodes: { id: string; ascendancy: string; name: string }[]
     }
-    const revisions = unseen as typeof unseen & {
-      revisions?: Record<string, string>
-    }
-    expect(tree.revision).toBe(
-      revisions.revisions?.[version] ?? unseen.revision
-    )
+    const revisions: Record<string, string | undefined> = unseen.revisions
+    expect(tree.revision).toBe(revisions[version] ?? unseen.revision)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(ids.length).toBe(version === "0_4" || version === "0_5" ? 176 : 0)
+    expect(ids.length).toBe(
+      version === "0_4" || version === "0_5" || version === "1_0" ? 176 : 0
+    )
     for (const id of ids) {
       expect(tree.nodes.find((node) => node.id === id)?.ascendancy).toBe("")
     }

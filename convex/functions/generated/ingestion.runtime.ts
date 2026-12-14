@@ -16,6 +16,7 @@ import type { OrmTriggerContext } from 'kitcn/orm';
 
 const procedureRegistry = {
   "ingest": ["action", typedProcedureResolver(createGeneratedFunctionReference<"action", "internal", typeof generatedInternal["ingestion"]["ingest"]>("ingestion:ingest"), () => (require("../ingestion") as Record<string, unknown>)["ingest"])],
+  "replayLeagues": ["action", typedProcedureResolver(createGeneratedFunctionReference<"action", "internal", typeof generatedInternal["ingestion"]["replayLeagues"]>("ingestion:replayLeagues"), () => (require("../ingestion") as Record<string, unknown>)["replayLeagues"])],
 } as const;
 
   const handlerRegistry = procedureRegistry;

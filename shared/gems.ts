@@ -167,15 +167,22 @@ export type SavedSkillGroup =
 
 /** Explicit flags take precedence; only generated sources have authoritative slots. */
 function skillWeaponSets(group: SavedSkillGroup) {
-  let slotSets: [boolean, boolean] | undefined
+  let slotSets: [boolean, boolean, boolean | undefined] | undefined
   if (
     /^Item:[^:]+:.+$/.test(group.source ?? "") ||
     group.source === "Default Attack"
   ) {
-    if (/^Weapon [12] Swap$/.test(group.slot)) slotSets = [false, true]
-    else if (/^Weapon [12]$/.test(group.slot)) slotSets = [true, false]
+    if (/^Weapon [12] Set 3$/.test(group.slot)) slotSets = [false, false, true]
+    else if (/^Weapon [12] Swap$/.test(group.slot))
+      slotSets = [false, true, undefined]
+    else if (/^Weapon [12]$/.test(group.slot))
+      slotSets = [true, false, undefined]
   }
-  return [group.set1 ?? slotSets?.[0], group.set2 ?? slotSets?.[1]] as const
+  return [
+    group.set1 ?? slotSets?.[0],
+    group.set2 ?? slotSets?.[1],
+    group.set3 ?? slotSets?.[2],
+  ] as const
 }
 
 // PoB serializes an unset numeric selection as "nil" in some exports.
@@ -191,17 +198,24 @@ export function skillGroupLabels(group: SavedSkillGroup) {
   else if (group.source === "Default Attack") labels.push("Default attack")
   else if (group.source) labels.push(`Source: ${group.source}`)
 
-  const [set1, set2] = skillWeaponSets(group)
+  const [set1, set2, set3] = skillWeaponSets(group)
   if (set1 !== undefined && set2 !== undefined) {
+    const active = [
+      ...(set1 ? ["I"] : []),
+      ...(set2 ? ["II"] : []),
+      ...(set3 ? ["III"] : []),
+    ]
     const weaponSet =
-      set1 && set2
-        ? "Weapon sets I & II"
-        : set1
-          ? "Weapon set I"
-          : set2
-            ? "Weapon set II"
-            : "Unavailable in either weapon set"
-    if (labels.length && (set1 || set2)) labels[0] += ` in ${weaponSet}`
+      active.length === 0
+        ? set3 === false
+          ? "Unavailable in any weapon set"
+          : "Unavailable in either weapon set"
+        : active.length === 1
+          ? `Weapon set ${active[0]}`
+          : active.length === 2
+            ? `Weapon sets ${active[0]} & ${active[1]}`
+            : `Weapon sets ${active[0]}, ${active[1]} & ${active[2]}`
+    if (labels.length && active.length > 0) labels[0] += ` in ${weaponSet}`
     else labels.push(weaponSet)
   }
   if (!group.enabled) labels.push("Disabled")

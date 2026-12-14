@@ -65,4 +65,20 @@ test("persists notes across reads, throttles imports, and keeps last good conten
   expect(
     await t.mutation(internal.patchStore.acquire, { threadId, token: "c" })
   ).toBe(true)
+
+  const communityId = "community-683"
+  await t.mutation(internal.patchStore.discover, {
+    items: [
+      {
+        threadId: communityId,
+        title: "Content Update 1.0.0",
+        publishedAt: now + 10_000,
+      },
+    ],
+  })
+  const latest = await t.query(api.patchStore.latest.functionRef, {})
+  expect(latest.items.map((entry) => [entry.id, entry.url])).toEqual([
+    ["community-683", "https://pathofexile2.com/community/post/683"],
+    ["forum-4000864", "https://www.pathofexile.com/forum/view-thread/4000864"],
+  ])
 })

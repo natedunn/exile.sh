@@ -162,19 +162,40 @@ export async function captureSources(
       }
     }
     if (source.discover) {
-      const listing = JSON.parse(bytes.toString("utf8"))
-      if (!Array.isArray(listing) || !listing.length)
-        throw new Error(`Empty/invalid source directory: ${source.id}`)
-      for (const entry of listing) {
-        if (entry.type === "file" && /\.(lua|zst)$/.test(entry.name)) {
-          if (!entry.download_url?.includes(`/${config.pobRevision}/`))
-            throw new Error(`Unpinned directory member: ${entry.name}`)
+      const parsed = JSON.parse(bytes.toString("utf8"))
+      if (source.discoverPrefix && Array.isArray(parsed.tree)) {
+        const matches = parsed.tree.filter(
+          (entry) =>
+            entry.type === "blob" &&
+            entry.path.startsWith(source.discoverPrefix) &&
+            /\.(lua|json|zst|webp)$/.test(entry.path)
+        )
+        if (!matches.length)
+          throw new Error(`Empty/invalid source tree prefix: ${source.id}`)
+        for (const entry of matches) {
+          const rel = entry.path.slice(source.discoverPrefix.length)
           pending.push({
-            id: `${source.id}/${entry.name}`,
+            id: `${source.id}/${rel}`,
             provider: source.provider,
-            url: entry.download_url,
+            url: `https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/${config.pobRevision}/${entry.path}`,
             features: source.features,
           })
+        }
+      } else {
+        const listing = parsed
+        if (!Array.isArray(listing) || !listing.length)
+          throw new Error(`Empty/invalid source directory: ${source.id}`)
+        for (const entry of listing) {
+          if (entry.type === "file" && /\.(lua|json|zst|webp)$/.test(entry.name)) {
+            if (!entry.download_url?.includes(`/${config.pobRevision}/`))
+              throw new Error(`Unpinned directory member: ${entry.name}`)
+            pending.push({
+              id: `${source.id}/${entry.name}`,
+              provider: source.provider,
+              url: entry.download_url,
+              features: source.features,
+            })
+          }
         }
       }
     }
@@ -922,9 +943,12 @@ export function draftCapturePlan({
   }
   if (features.includes("gems")) {
     add(
-      `https://api.github.com/repos/PathOfBuildingCommunity/PathOfBuilding-PoE2/contents/src/Data/StatDescriptions/Specific_Skill_Stat_Descriptions?ref=${pobRevision}`,
+      `https://api.github.com/repos/PathOfBuildingCommunity/PathOfBuilding-PoE2/git/trees/${pobRevision}?recursive=1`,
       "gems",
-      { discover: true }
+      {
+        discover: true,
+        discoverPrefix: "src/Data/StatDescriptions/",
+      }
     )
     for (const name of ["keywords", "skills"])
       add(`https://repoe-fork.github.io/poe2/${name}.min.json`, "gems")
@@ -932,8 +956,9 @@ export function draftCapturePlan({
   if (features.includes("trees"))
     for (const version of treeVersions)
       add(
-        `https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/${pobRevision}/src/TreeData/${version}/tree.json`,
-        "trees"
+        `https://api.github.com/repos/PathOfBuildingCommunity/PathOfBuilding-PoE2/contents/src/TreeData/${version}?ref=${pobRevision}`,
+        "trees",
+        { discover: true }
       )
   for (const feature of ["atlas", "genesis"].filter((feature) =>
     features.includes(feature)

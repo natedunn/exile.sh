@@ -3,6 +3,7 @@ Additive assets: existing Lich snapshots/manifests remain immutable.
 Run with Pillow and zstandard. Source options are frozen for verification.
 """
 from data_sources import build_root, pob_revision, tree_versions
+from tree_loader import load_tree_data, crop_webp_sprites
 import hashlib, io, json, pathlib, struct, urllib.request
 from PIL import Image
 import zstandard
@@ -16,9 +17,9 @@ manifest=json.loads(manifest_path.read_text())
 fixture_path=ROOT/'shared/fixtures/pob/abyssal-lich-options.json'
 previous_fixture=json.loads(fixture_path.read_text()) if fixture_path.exists() else {}
 fixtures=previous_fixture.get('versions',{})
-for version in tree_versions(['0_3','0_4','0_5']):
+for version in tree_versions(['0_3','0_4','0_5','1_0']):
     if not (DEST/version/'lich.json').exists(): continue
-    source=json.load(urllib.request.urlopen(SOURCE+version+'/tree.json'))
+    source=load_tree_data(SOURCE, version)
     if not any('Abyssal Lich' in n.get('options',{}) for n in source['nodes'].values()):
         fixtures.pop(version, None)
         continue
@@ -36,7 +37,15 @@ for version in tree_versions(['0_3','0_4','0_5']):
     edges=[{**e,'from':ids[e['from']],'to':ids[e['to']]} for e in base['edges']]
     required={n['icon'] for n in nodes}
     missing=required-art.keys()
-    for file,entries in source['ddsCoords'].items():
+    for file,entries in source.get('spriteCoords',{}).items():
+        if not file.startswith('skills') or not isinstance(entries,dict):continue
+        wanted={path:rect for path,rect in entries.items() if path in missing}
+        if not wanted:continue
+        for path,image in crop_webp_sprites(SOURCE,version,file,wanted):
+            output=io.BytesIO();image.save(output,format='WEBP',quality=85,method=4)
+            content=output.getvalue();name=hashlib.sha256(content).hexdigest()[:24]+'.webp'
+            (DEST/'icons'/name).write_bytes(content);art[path]='/pob-trees/ascendancies-v1/icons/'+name
+    for file,entries in source.get('ddsCoords',{}).items():
         if not file.startswith('skills_') or not missing.intersection(entries):continue
         raw=zstandard.ZstdDecompressor().decompress(urllib.request.urlopen(SOURCE+version+'/'+file).read())
         assert raw[:4]==b'DDS ' and raw[84:88]==b'DX10'

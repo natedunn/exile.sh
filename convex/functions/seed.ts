@@ -16,7 +16,7 @@ import { history, imports, pairSnapshots, snapshots } from "./schema"
 import type { ItemRow, Pair, Point } from "../../shared/economy"
 
 const SEED_METHOD = `${METHOD}-synthetic-seed-v1`
-const SEED_LEAGUES = ["Forbidden Rites", "Standard"] as const
+const SEED_LEAGUES = ["Conquerors of Wraeclast", "Standard"] as const
 const SEED_ITEMS = [
   {
     id: ANCHORS.Exalted,

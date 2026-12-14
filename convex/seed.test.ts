@@ -21,10 +21,10 @@ test("the lightweight seed exercises economy views and never overwrites existing
   })
 
   const overview = await t.query(api.economy.overview, {
-    league: "Forbidden Rites",
+    league: "Conquerors of Wraeclast",
   })
   expect(overview).toMatchObject({
-    league: "Forbidden Rites",
+    league: "Conquerors of Wraeclast",
     method: "executed-volume-v1-synthetic-seed-v1",
   })
   expect(overview?.prices).toHaveLength(13)
@@ -32,7 +32,7 @@ test("the lightweight seed exercises economy views and never overwrites existing
 
   for (const period of MOVER_PERIODS) {
     const movers = await t.query(api.economy.movers, {
-      league: "Forbidden Rites",
+      league: "Conquerors of Wraeclast",
       period,
     })
     expect(movers?.hasComparison, period).toBe(true)
@@ -44,14 +44,17 @@ test("the lightweight seed exercises economy views and never overwrites existing
   }
 
   const chart = await t.query(api.economy.itemHistory, {
-    league: "Forbidden Rites",
+    league: "Conquerors of Wraeclast",
     item: ANCHORS.Divine,
     quote: "Exalted",
     days: 90,
   })
   expect(chart.points.length).toBeGreaterThan(5)
   expect(
-    await t.query(api.economy.overview, { league: "HC Forbidden Rites" })
+    await t.query(api.economy.overview, { league: "HC Conquerors of Wraeclast" })
+  ).toBeNull()
+  expect(
+    await t.query(api.economy.overview, { league: "Forbidden Rites" })
   ).toBeNull()
 
   const before = await t.run((ctx) => ctx.db.query("history").take(500))

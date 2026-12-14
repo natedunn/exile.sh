@@ -4,6 +4,7 @@ Run with Python dependencies Pillow and zstandard. Each manifest is version-pinn
 existing manifests are immutable (use a new art revision to change extraction).
 """
 from data_sources import build_root, pob_revision, selected_trees
+from tree_loader import load_tree_data, crop_webp_sprites
 import hashlib, io, json, pathlib, struct, urllib.request
 from PIL import Image
 import zstandard
@@ -16,9 +17,22 @@ for tree_file in selected_trees(sorted((ROOT / "public/pob-trees/v4").glob("*.js
     version = tree_file.stem
     if (dest / (version + ".json")).exists():
         continue
-    data = json.load(urllib.request.urlopen(SOURCE + version + "/tree.json"))
+    data = load_tree_data(SOURCE, version)
     required = {n["icon"] for n in json.loads(tree_file.read_text())["nodes"] if n["icon"]}
     manifest = {}
+    for file, entries in data.get("spriteCoords", {}).items():
+        if not file.startswith("skills") or not isinstance(entries, dict):
+            continue
+        wanted = {path: rect for path, rect in entries.items() if path in required}
+        if not wanted:
+            continue
+        for path, icon in crop_webp_sprites(SOURCE, version, file, wanted):
+            output = io.BytesIO()
+            icon.save(output, format="WEBP", quality=85, method=6)
+            content = output.getvalue()
+            name = hashlib.sha256(content).hexdigest()[:24] + ".webp"
+            (dest / "icons" / name).write_bytes(content)
+            manifest[path] = "/pob-trees/art-v2/icons/" + name
     for file, entries in data.get("ddsCoords", {}).items():
         if not file.startswith("skills_") or not required.intersection(entries):
             continue

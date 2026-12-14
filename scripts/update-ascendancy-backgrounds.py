@@ -3,6 +3,7 @@ Run with Pillow and zstandard. Placement follows PoB's centered DrawAsset quad,
 whose source width/height are half-extents. No runtime upstream requests.
 """
 from data_sources import build_root, pob_revision, tree_versions
+from tree_loader import load_tree_data, crop_webp_sprites
 import hashlib, io, json, pathlib, struct, urllib.request
 from PIL import Image
 import zstandard
@@ -16,12 +17,23 @@ previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else 
 versions = previous.get("versions", {})
 revisions = previous.get("revisions", {version: previous.get("revision") for version in versions})
 encoded = {}
-for version in tree_versions(["0_1", "0_2", "0_3", "0_4", "0_5"]):
+for version in tree_versions(["0_1", "0_2", "0_3", "0_4", "0_5", "1_0"]):
     revisions[version] = REVISION
-    data = json.load(urllib.request.urlopen(SOURCE + version + "/tree.json"))
+    data = load_tree_data(SOURCE, version)
     backgrounds = {a["name"]: a["background"] for c in data["classes"] for a in c.get("ascendancies", []) if a.get("background")}
     wanted = {bg["image"] for bg in backgrounds.values()}
     images = {}
+    for file, entries in data.get("spriteCoords", {}).items():
+        if not file.startswith("background-") or not isinstance(entries, dict):
+            continue
+        matches = {name: rect for name, rect in entries.items() if name in wanted}
+        if not matches:
+            continue
+        for name, image in crop_webp_sprites(SOURCE, version, file, matches):
+            output = io.BytesIO(); image.save(output, format="WEBP", quality=85, method=4)
+            content = output.getvalue(); filename = hashlib.sha256(content).hexdigest()[:24] + ".webp"
+            (DEST / filename).write_bytes(content)
+            images[name] = "/pob-trees/ascendancy-v1/" + filename
     for file, entries in data.get("ddsCoords", {}).items():
         matches = {name: index for name, index in entries.items() if name in wanted}
         if not matches: continue

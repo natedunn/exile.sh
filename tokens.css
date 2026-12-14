@@ -100,14 +100,19 @@
      form of colour blindness chosen so the two sets stay distinct for it. */
   --color-weapon-1: oklch(66% 0.2 27);
   --color-weapon-2: oklch(72% 0.17 145);
+  --color-weapon-3: oklch(68% 0.17 255);
   --color-weapon-1-deutan: oklch(76% 0.16 62);
   --color-weapon-2-deutan: oklch(68% 0.14 250);
+  --color-weapon-3-deutan: oklch(76% 0.14 315);
   --color-weapon-1-protan: oklch(72% 0.17 52);
   --color-weapon-2-protan: oklch(66% 0.15 255);
+  --color-weapon-3-protan: oklch(78% 0.13 310);
   --color-weapon-1-tritan: oklch(66% 0.2 27);
   --color-weapon-2-tritan: oklch(80% 0.12 200);
+  --color-weapon-3-tritan: oklch(74% 0.14 335);
   --color-weapon-1-achroma: oklch(94% 0.02 85);
   --color-weapon-2-achroma: oklch(56% 0.06 300);
+  --color-weapon-3-achroma: oklch(75% 0.03 220);
   /* Neutral paths brighten the tree without introducing another set colour. */
   --color-tree-unallocated-path: oklch(47% 0 0);
   --color-tree-unallocated-path-detail: oklch(57% 0 0);

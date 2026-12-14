@@ -16,7 +16,7 @@ export const ANNOTATIONS_PER_THREAD = 300
 export const ANNOTATION_MERGE_LIMIT = 1000
 export const QUOTE_MAX = 4000
 export const NOTE_MAX = 4000
-export const THREAD_ID = /^\d{1,12}$/
+export const THREAD_ID = /^(?:\d{1,12}|community-\d{1,12})$/
 
 /* Where a note sits in the post's text today. The saved offsets win
    while they still cover the saved quote; after an edit, the quote's

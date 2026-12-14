@@ -115,4 +115,41 @@ test("weapon set passives are read as disjoint subsets of the allocation", () =>
   )
   expect(bare.treeSpecs[0].weaponSet1).toEqual([])
   expect(bare.treeSpecs[0].weaponSet2).toEqual([])
+  expect(bare.treeSpecs[0].weaponSet3).toEqual([])
+})
+
+test("parses 1.0 third weapon set passives, slots, and skill flags", () => {
+  const build = parseBuildXml(
+    `<PathOfBuilding2>
+      <Build level="92" className="Duelist" ascendClassName="Master at Arms"/>
+      <Skills activeSkillSet="1">
+        <SkillSet id="1">
+          <Skill slot="Weapon 1 Set 3" source="Item:3:Prospero's Blade" set1="false" set2="false" set3="true">
+            <Gem nameSpec="Whirling Slash" skillId="WhirlingSlashPlayer" level="20" quality="20"/>
+          </Skill>
+        </SkillSet>
+      </Skills>
+      <Items activeItemSet="1">
+        <ItemSet id="1">
+          <Slot name="Weapon 1 Set 3" itemId="3"/>
+        </ItemSet>
+      </Items>
+      <Tree activeSpec="1">
+        <Spec nodes="10,20,30" treeVersion="1_0">
+          <WeaponSet1 nodes="10"/>
+          <WeaponSet2 nodes="20"/>
+          <WeaponSet3 nodes="30"/>
+        </Spec>
+      </Tree>
+    </PathOfBuilding2>`
+  )
+  expect(build.className).toBe("Duelist")
+  expect(build.ascendancy).toBe("Master at Arms")
+  expect(build.treeSpecs[0].version).toBe("1_0")
+  expect(build.treeSpecs[0].weaponSet3).toEqual(["30"])
+  expect(build.skillSets[0].skills[0].set3).toBe(true)
+  expect(build.itemSets[0].slots[0]).toEqual({
+    name: "Weapon 1 Set 3",
+    itemId: "3",
+  })
 })

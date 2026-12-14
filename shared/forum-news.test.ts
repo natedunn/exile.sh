@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
+  parseCommunityPatchList,
+  parseCommunityPatchPost,
   parsePatchExcerpt,
   parsePatchForum,
   parsePatchPost,
@@ -130,4 +132,125 @@ it("loads featured announcement 4000864's layout without mistaking replies for t
       "https://www.pathofexile.com/forum/view-thread/4000864"
     )
   ).toThrow()
+})
+
+describe("parseCommunityPatchList and parseCommunityPatchPost", () => {
+  it("parses official staff patch-notes posts from pathofexile2.com and ignores non-staff/other tags", () => {
+    const payload = JSON.stringify({
+      data: [
+        {
+          id: 683,
+          title: "Content Update 1.0.0 — Path of Exile 2: Full Release",
+          createTime: "2026-12-08T01:14:23+00:00",
+          author: { staff: true },
+          tags: [{ id: "patch-notes" }],
+        },
+        {
+          id: 999,
+          title: "Player fake patch notes",
+          createTime: "2026-12-09T01:14:23+00:00",
+          author: { staff: false },
+          tags: [{ id: "patch-notes" }],
+        },
+        {
+          id: 1956,
+          title: "1.0.0 Hotfix",
+          createTime: "2026-12-11T21:08:58+00:00",
+          author: { staff: true },
+          tags: [{ id: "patch-notes" }],
+        },
+      ],
+    })
+    const items = parseCommunityPatchList(payload)
+    expect(items.map((item) => item.id)).toEqual([
+      "community-1956",
+      "community-683",
+    ])
+    expect(items[1]).toMatchObject({
+      id: "community-683",
+      url: "https://pathofexile2.com/community/post/683",
+      kind: "patch",
+    })
+  })
+
+  it("renders sanitized ProseMirror content including spoilers and safe links", () => {
+    const payload = JSON.stringify({
+      data: {
+        id: 683,
+        title: "Content Update 1.0.0",
+        author: { staff: true },
+        tags: [{ id: "patch-notes" }],
+        content: {
+          type: "doc",
+          content: [
+            {
+              type: "heading",
+              attrs: { level: 1 },
+              content: [{ type: "text", text: "Content Update 1.0.0" }],
+            },
+            {
+              type: "heading",
+              attrs: { level: 2 },
+              content: [{ type: "text", text: "Bug Fixes — Microtransactions" }],
+            },
+            {
+              type: "spoiler",
+              content: [
+                {
+                  type: "bulletList",
+                  content: [
+                    {
+                      type: "listItem",
+                      content: [
+                        {
+                          type: "paragraph",
+                          content: [
+                            { type: "text", text: "Fixed " },
+                            {
+                              type: "text",
+                              text: "Abyssal Portal Effect",
+                              marks: [
+                                { type: "bold" },
+                                {
+                                  type: "link",
+                                  attrs: { href: "javascript:alert(1)" },
+                                },
+                              ],
+                            },
+                            { type: "text", text: " <script>bad</script> " },
+                            {
+                              type: "text",
+                              text: "details",
+                              marks: [
+                                {
+                                  type: "link",
+                                  attrs: { href: "/community/post/1956" },
+                                },
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      },
+    })
+    const parsed = parseCommunityPatchPost(
+      payload,
+      "https://pathofexile2.com/community/post/683"
+    )
+    expect(parsed.title).toBe("Content Update 1.0.0")
+    expect(parsed.html).toContain("<h2>Bug Fixes — Microtransactions</h2>")
+    expect(parsed.html).toContain("<strong>Abyssal Portal Effect</strong>")
+    expect(parsed.html).toContain(
+      'href="https://pathofexile2.com/community/post/1956"'
+    )
+    expect(parsed.html).not.toContain("javascript:")
+    expect(parsed.html).not.toContain("<script>")
+  })
 })

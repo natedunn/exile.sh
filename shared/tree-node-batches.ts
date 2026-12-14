@@ -1,11 +1,16 @@
 import type { TreeNode } from "./tree-render-model"
 
 export type NodePaintStyle =
-  "unallocated" | "unseen" | "allocated" | "weapon-1" | "weapon-2"
+  | "unallocated"
+  | "unseen"
+  | "allocated"
+  | "weapon-1"
+  | "weapon-2"
+  | "weapon-3"
 export function nodePaintStyle(
   node: TreeNode,
   allocated: ReadonlySet<string>,
-  weaponSets: ReadonlyMap<string, 0 | 1 | 2>
+  weaponSets: ReadonlyMap<string, 0 | 1 | 2 | 3>
 ): NodePaintStyle {
   if (!allocated.has(node.id))
     return node.unseenPaths ? "unseen" : "unallocated"

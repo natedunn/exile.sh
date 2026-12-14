@@ -82,7 +82,7 @@ export function BuildStats({
   groups: StatGroup[]
   note?: string
   gear?: BuildSnapshot["itemSets"][number]
-  weapons?: "primary" | "swap"
+  weapons?: "primary" | "swap" | "set3"
 }) {
   const rarity = equipmentRarity(build, gear, weapons)
   function value(key: string, suffix = "", scale = 1) {

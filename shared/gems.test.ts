@@ -49,7 +49,7 @@ test("Loyalty includes both numerical effects from its pinned reference", () => 
   expect(values.base?.lines).toEqual(
     expect.arrayContaining([
       "Minions from Supported Skills have 30% less maximum Life",
-      "10% of Damage from Hits is taken from Supported Companion's Life before you",
+      "10% of Damage you take from Hits is taken from Supported Companions' Life before you",
     ])
   )
 })

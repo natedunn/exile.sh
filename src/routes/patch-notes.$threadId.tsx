@@ -31,11 +31,12 @@ import { pageShareImage } from "../lib/page-share"
 import { getPatchPost } from "../lib/patch-notes-server"
 import { shareMeta } from "../lib/share-meta"
 import { usePatchFreshness } from "../lib/use-patch-freshness"
+import { isCommunityPatchId, PATCH_THREAD_ID } from "../../shared/forum-news"
 import { useEffect } from "react"
 
 export const Route = createFileRoute("/patch-notes/$threadId")({
   loader: ({ params }) => {
-    if (!/^\d{1,12}$/.test(params.threadId)) throw notFound()
+    if (!PATCH_THREAD_ID.test(params.threadId)) throw notFound()
     return getPatchPost({ data: params })
   },
   staleTime: 600_000,
@@ -153,7 +154,9 @@ function PatchPostPage() {
                   </StatsRow>
                   <StatsRow label="Source">
                     <a href={url} className="text-brand hover:text-brand-ink">
-                      PoE2 forum
+                      {isCommunityPatchId(threadId)
+                        ? "PoE2 community"
+                        : "PoE2 forum"}
                     </a>
                   </StatsRow>
                   <StatsRow label="Also on">
