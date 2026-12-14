@@ -1,12 +1,17 @@
 export type ConnectionStyle =
-  "unallocated" | "unseen" | "allocated" | "weapon-1" | "weapon-2"
+  | "unallocated"
+  | "unseen"
+  | "allocated"
+  | "weapon-1"
+  | "weapon-2"
+  | "weapon-3"
 
 /** Each connection remains an independent M… subpath, preserving its arcs and
  * round caps. Only connections with identical stroke treatment are combined. */
 export function batchTreeConnections(
   edges: readonly { from: string; to: string; path: string }[],
   selected: ReadonlySet<string>,
-  weaponSets: ReadonlyMap<string, 0 | 1 | 2>,
+  weaponSets: ReadonlyMap<string, 0 | 1 | 2 | 3>,
   unseen: ReadonlySet<string>
 ) {
   const groups = new Map<ConnectionStyle, string[]>()
@@ -18,7 +23,9 @@ export function batchTreeConnections(
         ? "weapon-1"
         : weapon === 2
           ? "weapon-2"
-          : "allocated"
+          : weapon === 3
+            ? "weapon-3"
+            : "allocated"
       : unseen.has(edge.from) || unseen.has(edge.to)
         ? "unseen"
         : "unallocated"

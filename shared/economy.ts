@@ -9,13 +9,18 @@ export const ANCHORS: Record<Quote, string> = {
   Chaos: "Metadata/Items/Currency/CurrencyRerollRare",
   Divine: "Metadata/Items/Currency/CurrencyModValues",
 }
-export const LEAGUES = [
-  "Forbidden Rites",
-  "HC Forbidden Rites",
+export const ACTIVE_LEAGUES = [
+  "Conquerors of Wraeclast",
+  "HC Conquerors of Wraeclast",
   "Standard",
   "Hardcore",
 ] as const
-export const DEFAULT_LEAGUE = LEAGUES[0]
+export const LEAGUES = [
+  ...ACTIVE_LEAGUES,
+  "Forbidden Rites",
+  "HC Forbidden Rites",
+] as const
+export const DEFAULT_LEAGUE = ACTIVE_LEAGUES[0]
 export const METHOD = "executed-volume-v1"
 const amount = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
 const quantities = z.record(z.string(), amount)

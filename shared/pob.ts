@@ -29,6 +29,7 @@ export type BuildSnapshot = {
       removed?: boolean
       set1?: boolean
       set2?: boolean
+      set3?: boolean
       gems: {
         name: string
         gemId?: string
@@ -68,10 +69,11 @@ export type BuildSnapshot = {
       dexterity: string[]
       intelligence: string[]
     }
-    // Passives allocated only while a weapon set is active. Both lists are
-    // subsets of `nodes`; everything else in `nodes` applies to both sets.
+    // Passives allocated only while a weapon set is active. All lists are
+    // subsets of `nodes`; everything else in `nodes` applies to all sets.
     weaponSet1?: string[]
     weaponSet2?: string[]
+    weaponSet3?: string[]
   }[]
   activeSpec: number
   configSets: {
@@ -231,6 +233,12 @@ export function parseBuildXml(xml: string): BuildSnapshot {
             : skill.attrs.set2 === "false"
               ? false
               : undefined,
+        set3:
+          skill.attrs.set3 === "true"
+            ? true
+            : skill.attrs.set3 === "false"
+              ? false
+              : undefined,
         gems: children(skill, "Gem").map((gem) => ({
           name: gem.attrs.nameSpec || gem.attrs.skillId || "Unknown gem",
           gemId: gem.attrs.gemId ?? "",
@@ -293,6 +301,7 @@ export function parseBuildXml(xml: string): BuildSnapshot {
         ),
       weaponSet1: nodeList(child(spec, "WeaponSet1").attrs.nodes),
       weaponSet2: nodeList(child(spec, "WeaponSet2").attrs.nodes),
+      weaponSet3: nodeList(child(spec, "WeaponSet3").attrs.nodes),
     })),
     activeConfigSet: config.attrs.activeConfigSet ?? "1",
     configSets: sets(config, "ConfigSet").map((set, i) => ({

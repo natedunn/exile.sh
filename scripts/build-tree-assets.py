@@ -4,17 +4,18 @@ Connector rules reference PoB PassiveTree.lua (MIT; license shipped with assets)
 The v4 path excludes image-only decorations and leaves earlier assets intact.
 """
 from data_sources import build_root, pob_revision, tree_versions, Accounting
-import json, math, pathlib, urllib.request
+from tree_loader import load_tree_data
+import json, math
 root = build_root(__file__) / "public/pob-trees/v4"
 REVISION = pob_revision("ce566eac45ea8a86477f513c7ee65a1ebe60014e")
+SOURCE = f"https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{REVISION}/src/TreeData/"
 root.mkdir(exist_ok=True)
 accounting = Accounting(root.parents[2], 'build-tree-assets')
-for version in tree_versions(["0_1", "0_2", "0_3", "0_4", "0_5"]):
+for version in tree_versions(["0_1", "0_2", "0_3", "0_4", "0_5", "1_0"]):
     target = root / (version + ".json")
     if target.exists():
         continue
-    url = f"https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{REVISION}/src/TreeData/{version}/tree.json"
-    data = json.load(urllib.request.urlopen(url))
+    data = load_tree_data(SOURCE, version)
     groups = data["groups"]
     groups = groups.values() if isinstance(groups, dict) else groups
     by_node = {str(n): g for g in groups if g for n in g.get("nodes", [])}

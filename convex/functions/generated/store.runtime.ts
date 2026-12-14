@@ -19,11 +19,13 @@ const procedureRegistry = {
   "cleanup": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").cleanup>("store:cleanup"), () => (require("../store") as Record<string, unknown>)["cleanup"])],
   "imported": ["query", typedProcedureResolver(createGeneratedFunctionReference<"query", "internal", typeof import("../store").imported>("store:imported"), () => (require("../store") as Record<string, unknown>)["imported"])],
   "publish": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").publish>("store:publish"), () => (require("../store") as Record<string, unknown>)["publish"])],
+  "publishLeagueSnapshot": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").publishLeagueSnapshot>("store:publishLeagueSnapshot"), () => (require("../store") as Record<string, unknown>)["publishLeagueSnapshot"])],
   "recent": ["query", typedProcedureResolver(createGeneratedFunctionReference<"query", "internal", typeof import("../store").recent>("store:recent"), () => (require("../store") as Record<string, unknown>)["recent"])],
   "release": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").release>("store:release"), () => (require("../store") as Record<string, unknown>)["release"])],
   "resetCircuit": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").resetCircuit>("store:resetCircuit"), () => (require("../store") as Record<string, unknown>)["resetCircuit"])],
   "state": ["query", typedProcedureResolver(createGeneratedFunctionReference<"query", "internal", typeof import("../store").state>("store:state"), () => (require("../store") as Record<string, unknown>)["state"])],
   "writeChunk": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").writeChunk>("store:writeChunk"), () => (require("../store") as Record<string, unknown>)["writeChunk"])],
+  "writeLeagueChunk": ["mutation", typedProcedureResolver(createGeneratedFunctionReference<"mutation", "internal", typeof import("../store").writeLeagueChunk>("store:writeLeagueChunk"), () => (require("../store") as Record<string, unknown>)["writeLeagueChunk"])],
 } as const;
 
   const handlerRegistry = procedureRegistry;

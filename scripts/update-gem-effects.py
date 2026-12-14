@@ -53,11 +53,26 @@ skills = lua.table()
 for name in ['act_str','act_dex','act_int','sup_str','sup_dex','sup_int','other']:
     lua.execute(fetch('Data/Skills/' + name + '.lua'))(skills, lua.globals().placeholder, lua.globals().placeholder, lua.globals().placeholder)
 # Resolve the describer's specific-scope lookup without relying on the shell cwd.
-api = f'https://api.github.com/repos/PathOfBuildingCommunity/PathOfBuilding-PoE2/contents/src/Data/StatDescriptions/Specific_Skill_Stat_Descriptions?ref={REV}'
-specific = {item['name'][:-4] for item in json.load(urllib.request.urlopen(api, timeout=30))}
-lua.globals().hasSpecific = lambda name: name.rsplit('/',1)[-1].removesuffix('.lua') in specific
+# Use the recursive git tree API because GitHub's /contents API truncates at 1,000 entries.
+prefix = 'src/Data/StatDescriptions/Specific_Skill_Stat_Descriptions/'
+tree_api = f'https://api.github.com/repos/PathOfBuildingCommunity/PathOfBuilding-PoE2/git/trees/{REV}?recursive=1'
+tree_data = json.load(urllib.request.urlopen(tree_api, timeout=30))
+specific = {}
+for item in tree_data.get('tree', []):
+    path = item.get('path', '')
+    if path.startswith(prefix) and path.endswith('.lua'):
+        stem = path[len(prefix):-4]
+        specific[stem.lower()] = stem
+lua.globals().hasSpecific = lambda name: name.rsplit('/',1)[-1].removesuffix('.lua').lower() in specific
 lua.execute("io.open=function(path,mode) if hasSpecific(path) then return {close=function() end} end return nil end")
-lua.globals().LoadModule = lambda path: lua.execute(fetch(path+'.lua'))
+def load_module(path):
+    spec_prefix = 'Data/StatDescriptions/Specific_Skill_Stat_Descriptions/'
+    if path.startswith(spec_prefix):
+        stem = path[len(spec_prefix):]
+        canonical = specific.get(stem.lower(), stem)
+        path = spec_prefix + canonical
+    return lua.execute(fetch(path + '.lua'))
+lua.globals().LoadModule = load_module
 diagnostics = []
 lua.globals().ConPrintf = lambda *args: diagnostics.append(str(args))
 describe = lua.execute(fetch('Modules/StatDescriber.lua'))

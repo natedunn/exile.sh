@@ -90,8 +90,8 @@ import { Note } from "./ui/note"
 import { buildSectionAsideClass, buildSectionMainClass } from "./build/section"
 import { cn } from "cn"
 
-// Which weapon set a passive belongs to, or 0 when it applies to both.
-type WeaponSet = 0 | 1 | 2
+// Which weapon set a passive belongs to, or 0 when it applies to all sets.
+type WeaponSet = 0 | 1 | 2 | 3
 type WeaponSets = Map<string, WeaponSet>
 const weaponColor = (set: WeaponSet) =>
   set ? `var(--color-weapon-${set})` : "var(--color-tree-allocated)"
@@ -169,7 +169,9 @@ const Connections = memo(function Connections({
                   ? 1
                   : batch.style === "weapon-2"
                     ? 2
-                    : 0
+                    : batch.style === "weapon-3"
+                      ? 3
+                      : 0
               )}
             />
           ))}
@@ -184,7 +186,15 @@ const paintColor = (style: NodePaintStyle) =>
     ? "var(--color-brand-deep)"
     : style === "unseen"
       ? "var(--color-tree-unseen)"
-      : weaponColor(style === "weapon-1" ? 1 : style === "weapon-2" ? 2 : 0)
+      : weaponColor(
+          style === "weapon-1"
+            ? 1
+            : style === "weapon-2"
+              ? 2
+              : style === "weapon-3"
+                ? 3
+                : 0
+        )
 const isAllocatedPaint = (style: NodePaintStyle) =>
   style !== "unallocated" && style !== "unseen"
 
@@ -1186,26 +1196,30 @@ function TreeMapRenderer({
       : null
   }
   const showPalette = showPaletteSelector && nodes.length > 0
+  const hasWeaponSet3 = [...weaponSets.entries()].some(
+    ([id, set]) => set === 3 && selected.has(id)
+  )
   const legend = hasWeaponSets && (
     <ul
       data-slot="tree-legend"
       className={cn(
-        "flex list-none gap-3.5 p-0 font-mono text-label text-ink-muted [&_li]:flex [&_li]:items-center [&_li]:gap-1.5 [&_li]:before:size-2 [&_li]:before:rounded-full [&_li]:before:bg-tree-allocated [&_li]:before:content-[''] [&_li[data-weapon-set='1']]:before:bg-weapon-1 [&_li[data-weapon-set='2']]:before:bg-weapon-2",
+        "flex list-none gap-3.5 p-0 font-mono text-label text-ink-muted [&_li]:flex [&_li]:items-center [&_li]:gap-1.5 [&_li]:before:size-2 [&_li]:before:rounded-full [&_li]:before:bg-tree-allocated [&_li]:before:content-[''] [&_li[data-weapon-set='1']]:before:bg-weapon-1 [&_li[data-weapon-set='2']]:before:bg-weapon-2 [&_li[data-weapon-set='3']]:before:bg-weapon-3",
         overlayControls
           ? "m-0 min-h-11.5 max-w-full flex-wrap items-center gap-y-1 border border-rule-strong bg-paper px-3.5 py-2 shadow-popup"
           : "ml-3.5 max-md:order-1 max-md:mt-1 max-md:ml-0 max-md:w-full max-md:flex-wrap"
       )}
       aria-label="Weapon set passives"
     >
-      <li>Both sets</li>
+      <li>{hasWeaponSet3 ? "All sets" : "Both sets"}</li>
       <li data-weapon-set="1">Weapon set 1</li>
       <li data-weapon-set="2">Weapon set 2</li>
+      {hasWeaponSet3 && <li data-weapon-set="3">Weapon set 3</li>}
     </ul>
   )
   return (
     <TreePaletteScope
       data-passive-tree=""
-      className="relative min-w-0 has-data-[slot=tree-search-panel]:[--field-corner-tr:0px] has-data-[slot=tree-settings]:[--field-corner-tl:0px] data-[mode=interactive]:flex data-[mode=interactive]:h-full data-[mode=interactive]:min-h-0 data-[mode=interactive]:w-full data-[mode=interactive]:flex-1 data-[mode=interactive]:flex-col data-[mode=interactive]:overflow-hidden data-[overlay-controls]:[--field-corner-br:0px] data-[palette]:[--color-tree-allocated-ring:var(--color-tree-allocated-neutral-ring)] data-[palette]:[--color-tree-allocated:var(--color-tree-allocated-neutral)] data-[palette=achroma]:[--color-tree-allocated-ring:var(--color-tree-allocated-achroma-ring)] data-[palette=achroma]:[--color-tree-allocated:var(--color-tree-allocated-achroma)] data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-achroma)] data-[palette=achroma]:[--color-weapon-1:var(--color-weapon-1-achroma)] data-[palette=achroma]:[--color-weapon-2:var(--color-weapon-2-achroma)] data-[palette=deutan]:[--color-weapon-1:var(--color-weapon-1-deutan)] data-[palette=deutan]:[--color-weapon-2:var(--color-weapon-2-deutan)] data-[palette=protan]:[--color-weapon-1:var(--color-weapon-1-protan)] data-[palette=protan]:[--color-weapon-2:var(--color-weapon-2-protan)] data-[palette=tritan]:[--color-weapon-1:var(--color-weapon-1-tritan)] data-[palette=tritan]:[--color-weapon-2:var(--color-weapon-2-tritan)] data-[tree-type=ascendancy]:not-data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-detail)] data-[tree-type=atlas]:not-data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-detail)] data-[tree-type=genesis]:not-data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-detail)] md:has-data-[slot=tree-key]:[--field-corner-bl:0px]"
+      className="relative min-w-0 has-data-[slot=tree-search-panel]:[--field-corner-tr:0px] has-data-[slot=tree-settings]:[--field-corner-tl:0px] data-[mode=interactive]:flex data-[mode=interactive]:h-full data-[mode=interactive]:min-h-0 data-[mode=interactive]:w-full data-[mode=interactive]:flex-1 data-[mode=interactive]:flex-col data-[mode=interactive]:overflow-hidden data-[overlay-controls]:[--field-corner-br:0px] data-[palette]:[--color-tree-allocated-ring:var(--color-tree-allocated-neutral-ring)] data-[palette]:[--color-tree-allocated:var(--color-tree-allocated-neutral)] data-[palette=achroma]:[--color-tree-allocated-ring:var(--color-tree-allocated-achroma-ring)] data-[palette=achroma]:[--color-tree-allocated:var(--color-tree-allocated-achroma)] data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-achroma)] data-[palette=achroma]:[--color-weapon-1:var(--color-weapon-1-achroma)] data-[palette=achroma]:[--color-weapon-2:var(--color-weapon-2-achroma)] data-[palette=achroma]:[--color-weapon-3:var(--color-weapon-3-achroma)] data-[palette=deutan]:[--color-weapon-1:var(--color-weapon-1-deutan)] data-[palette=deutan]:[--color-weapon-2:var(--color-weapon-2-deutan)] data-[palette=deutan]:[--color-weapon-3:var(--color-weapon-3-deutan)] data-[palette=protan]:[--color-weapon-1:var(--color-weapon-1-protan)] data-[palette=protan]:[--color-weapon-2:var(--color-weapon-2-protan)] data-[palette=protan]:[--color-weapon-3:var(--color-weapon-3-protan)] data-[palette=tritan]:[--color-weapon-1:var(--color-weapon-1-tritan)] data-[palette=tritan]:[--color-weapon-2:var(--color-weapon-2-tritan)] data-[palette=tritan]:[--color-weapon-3:var(--color-weapon-3-tritan)] data-[tree-type=ascendancy]:not-data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-detail)] data-[tree-type=atlas]:not-data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-detail)] data-[tree-type=genesis]:not-data-[palette=achroma]:[--color-tree-unallocated-path:var(--color-tree-unallocated-path-detail)] md:has-data-[slot=tree-key]:[--field-corner-bl:0px]"
       data-mode={mode}
       data-tree-type={isAscendancyTree ? "ascendancy" : treeType}
       data-overlay-controls={overlayControls || undefined}
@@ -1888,8 +1902,8 @@ function PassiveTreeContent({
     sockets?: { nodeId: string; itemId: string }[]
     attributeOverrides?: AttributeOverrides
     items?: BuildSnapshot["items"]
-    /** Node IDs allocated only with weapon set 1, then only with set 2. */
-    weaponSets?: [string[], string[]]
+    /** Node IDs allocated only with weapon set 1, set 2, and optionally set 3. */
+    weaponSets?: [string[], string[]] | [string[], string[], string[]]
   }) {
   const [initialNodeId, setInitialNodeId] = useState<string>()
   const weaponSets = useMemo<WeaponSets>(
@@ -1897,6 +1911,7 @@ function PassiveTreeContent({
       new Map<string, WeaponSet>([
         ...weaponSetLists[0].map((id) => [id, 1] as const),
         ...weaponSetLists[1].map((id) => [id, 2] as const),
+        ...(weaponSetLists[2] ?? []).map((id) => [id, 3] as const),
       ]),
     [weaponSetLists]
   )
@@ -2180,8 +2195,9 @@ function PassiveTreeContent({
                   character starting attributes, gear, jewels, radius effects,
                   and conditional bonuses are excluded.
                   {(weaponSetLists[0].length > 0 ||
-                    weaponSetLists[1].length > 0) &&
-                    " Counts include allocations from both weapon sets, once per node; these are not simultaneous character totals."}
+                    weaponSetLists[1].length > 0 ||
+                    (weaponSetLists[2]?.length ?? 0) > 0) &&
+                    " Counts include allocations across weapon sets, once per node; these are not simultaneous character totals."}
                 </PopoverDescription>
               </PopoverContent>
             </Popover>

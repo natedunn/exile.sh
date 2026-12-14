@@ -7,13 +7,17 @@ import type { BuildSnapshot } from "./pob"
 export function equipmentRarity(
   build: Pick<BuildSnapshot, "items">,
   gear: BuildSnapshot["itemSets"][number] | undefined,
-  weapons: "primary" | "swap" = "primary"
+  weapons: "primary" | "swap" | "set3" = "primary"
 ) {
   if (!gear) return undefined
   const slots = new Set<string>(
     EQUIPMENT_SLOTS.filter(({ name }) => !/^(Flask|Charm)/.test(name)).map(
       ({ name }) =>
-        name.startsWith("Weapon") && weapons === "swap" ? `${name} Swap` : name
+        name.startsWith("Weapon") && weapons === "swap"
+          ? `${name} Swap`
+          : name.startsWith("Weapon") && weapons === "set3"
+            ? `${name} Set 3`
+            : name
     )
   )
   let total = 0

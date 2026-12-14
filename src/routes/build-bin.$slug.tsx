@@ -12,7 +12,7 @@ import { buildSkill, displayStat, statValue } from "../../shared/pob"
 // The selected sets live in the URL so a shared link opens on the same view.
 const selection = z.object({
   items: z.string().optional().catch(undefined),
-  weapons: z.enum(["primary", "swap"]).optional().catch(undefined),
+  weapons: z.enum(["primary", "swap", "set3"]).optional().catch(undefined),
   skills: z.string().optional().catch(undefined),
   tree: z.coerce.number().int().min(0).optional().catch(undefined),
 }) satisfies z.ZodType<BuildSelection>

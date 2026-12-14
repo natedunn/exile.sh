@@ -2,7 +2,11 @@ import { TooltipPinScope } from "./tooltip-pins"
 import type { TooltipPinOptions } from "./tooltip-pins"
 import { SkillGems } from "./skill-gems"
 import { BuildStats } from "./build-stats"
-import { EquipmentDisplay, equipmentHasSwap } from "./equipment-display"
+import {
+  EquipmentDisplay,
+  equipmentHasSet3,
+  equipmentHasSwap,
+} from "./equipment-display"
 import { hasBondedModifiers } from "../../shared/bonded-modifiers"
 import { useBondedModifiers } from "./item-display-settings-provider"
 import { BuildJewels, JewelStats } from "./build-jewels"
@@ -432,6 +436,13 @@ export function BuildView({
     build.itemSets.find((s) => s.id === itemSet) ?? build.itemSets.at(0)
   const hasGear = gear?.slots.some((s) => s.itemId && s.itemId !== "0")
   const swappable = !!gear && equipmentHasSwap(gear)
+  const hasSet3 = !!gear && equipmentHasSet3(gear)
+  const activeWeapons =
+    weapons === "set3" && hasSet3
+      ? "set3"
+      : weapons === "swap" && swappable
+        ? "swap"
+        : "primary"
   const skillSets = useMemo(() => {
     if (
       build.skillSets.every((set) =>
@@ -476,7 +487,7 @@ export function BuildView({
   }, [build, code])
   const spec = treeSpecs.at(specIndex)
   const { setAutomatic: setAutomaticBonded } = useBondedModifiers()
-  const automaticBonded = hasBondedModifiers(spec, weapons)
+  const automaticBonded = hasBondedModifiers(spec, activeWeapons)
   useEffect(() => {
     setAutomaticBonded(automaticBonded)
     return () => setAutomaticBonded(false)
@@ -620,7 +631,7 @@ export function BuildView({
                       build={build}
                       gear={gear}
                       treeVersion={spec?.version}
-                      weapons={swappable ? weapons : "primary"}
+                      weapons={activeWeapons}
                       onWeaponsChange={(v) => select("weapons", v)}
                     />
                   ) : (
@@ -637,7 +648,7 @@ export function BuildView({
                     build={build}
                     groups={["character", "defensive", "recovery"]}
                     gear={gear}
-                    weapons={swappable ? weapons : "primary"}
+                    weapons={activeWeapons}
                   />
                 </BuildSectionAside>
               </BuildSectionBody>
@@ -689,7 +700,11 @@ export function BuildView({
                     nodes={spec.nodes}
                     sockets={spec.sockets}
                     attributeOverrides={spec.attributeOverrides}
-                    weaponSets={[spec.weaponSet1 ?? [], spec.weaponSet2 ?? []]}
+                    weaponSets={[
+                      spec.weaponSet1 ?? [],
+                      spec.weaponSet2 ?? [],
+                      spec.weaponSet3 ?? [],
+                    ]}
                     items={build.items}
                   />
                 ) : (

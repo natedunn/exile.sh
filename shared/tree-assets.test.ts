@@ -59,7 +59,7 @@ const imageOnly = JSON.parse(
   )
 ) as { revision: string; versions: Record<string, string[]> }
 
-for (const { value: version } of TREE_VERSIONS) {
+for (const version of Object.keys(imageOnly.versions)) {
   test(
     version + " removes only source-flagged decorations and their connections",
     () => {

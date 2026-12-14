@@ -214,28 +214,44 @@ export function GearSlot({
     </div>
   )
 }
-export type WeaponSet = "primary" | "swap"
+export type WeaponSet = "primary" | "swap" | "set3"
 const swapSlots = new Set(["Weapon 1 Swap", "Weapon 2 Swap"])
+const set3Slots = new Set(["Weapon 1 Set 3", "Weapon 2 Set 3"])
 
 export function equipmentHasSwap(gear: BuildSnapshot["itemSets"][number]) {
   return gear.slots.some(
     (s) => s.itemId && s.itemId !== "0" && swapSlots.has(s.name)
   )
 }
+export function equipmentHasSet3(gear: BuildSnapshot["itemSets"][number]) {
+  return gear.slots.some(
+    (s) => s.itemId && s.itemId !== "0" && set3Slots.has(s.name)
+  )
+}
 export function WeaponSetSwitch({
   value,
   onChange,
   swappable = true,
+  hasSet3 = false,
 }: {
   value: WeaponSet
   onChange: (value: WeaponSet) => void
   /** Without a second set the switch stays, disabled, and says why. */
   swappable?: boolean
+  hasSet3?: boolean
 }) {
+  const activeValue =
+    value === "set3" && hasSet3
+      ? "set3"
+      : value === "swap" && swappable
+        ? "swap"
+        : "primary"
   return (
     <Tabs
-      value={swappable ? value : "primary"}
-      onValueChange={(v) => onChange(v === "swap" ? "swap" : "primary")}
+      value={activeValue}
+      onValueChange={(v) =>
+        onChange(v === "set3" ? "set3" : v === "swap" ? "swap" : "primary")
+      }
       className="relative mb-4 flex justify-center"
     >
       <TabsList
@@ -280,6 +296,14 @@ export function WeaponSetSwitch({
             </Tooltip>
           </TooltipProvider>
         )}
+        {hasSet3 && (
+          <TabsTrigger
+            className="px-3.5 py-1 font-mono text-label data-active:bg-brand-deep"
+            value="set3"
+          >
+            Set III
+          </TabsTrigger>
+        )}
       </TabsList>
     </Tabs>
   )
@@ -312,10 +336,12 @@ function EquipmentDisplayContent({
   treeVersion?: string
 }) {
   const swappable = equipmentHasSwap(gear)
+  const hasSet3 = equipmentHasSet3(gear)
   const equipped = gear.slots.filter((s) => s.itemId && s.itemId !== "0")
   const known = new Set<string>([
     ...EQUIPMENT_SLOTS.map((s) => s.name),
     ...swapSlots,
+    ...set3Slots,
   ])
   const jewelSlots = new Set(equipmentJewelSlots(build, gear))
   const extras = equipped.filter(
@@ -343,6 +369,7 @@ function EquipmentDisplayContent({
               value={weapons}
               onChange={onWeaponsChange}
               swappable={swappable}
+              hasSet3={hasSet3}
             />
           )}
           <div
@@ -354,7 +381,9 @@ function EquipmentDisplayContent({
               const name =
                 slot.name.startsWith("Weapon") && weapons === "swap"
                   ? `${slot.name} Swap`
-                  : slot.name
+                  : slot.name.startsWith("Weapon") && weapons === "set3"
+                    ? `${slot.name} Set 3`
+                    : slot.name
               return (
                 <GearSlot
                   key={`${name}-${gear.id}`}

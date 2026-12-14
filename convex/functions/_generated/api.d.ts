@@ -44,7 +44,12 @@ export declare const api: {
         days: 1 | 7 | 30 | 90;
         item: string;
         league:
-          "Forbidden Rites" | "HC Forbidden Rites" | "Standard" | "Hardcore";
+          | "Conquerors of Wraeclast"
+          | "HC Conquerors of Wraeclast"
+          | "Standard"
+          | "Hardcore"
+          | "Forbidden Rites"
+          | "HC Forbidden Rites";
         quote: "Exalted" | "Chaos" | "Divine";
       },
       {
@@ -57,7 +62,12 @@ export declare const api: {
       "public",
       {
         league:
-          "Forbidden Rites" | "HC Forbidden Rites" | "Standard" | "Hardcore";
+          | "Conquerors of Wraeclast"
+          | "HC Conquerors of Wraeclast"
+          | "Standard"
+          | "Hardcore"
+          | "Forbidden Rites"
+          | "HC Forbidden Rites";
         period: "24h" | "48h" | "7d" | "30d" | "90d";
       },
       {
@@ -76,7 +86,12 @@ export declare const api: {
       "public",
       {
         league:
-          "Forbidden Rites" | "HC Forbidden Rites" | "Standard" | "Hardcore";
+          | "Conquerors of Wraeclast"
+          | "HC Conquerors of Wraeclast"
+          | "Standard"
+          | "Hardcore"
+          | "Forbidden Rites"
+          | "HC Forbidden Rites";
       },
       {
         hour: number;
@@ -490,6 +505,21 @@ export declare const internal: {
       { hour?: number; remaining?: number },
       any
     >;
+    replayLeagues: FunctionReference<
+      "action",
+      "internal",
+      {
+        fromHour: number;
+        leagues: Array<
+          | "Conquerors of Wraeclast"
+          | "HC Conquerors of Wraeclast"
+          | "Standard"
+          | "Hardcore"
+        >;
+        toHour: number;
+      },
+      any
+    >;
   };
   patchIngestion: {
     poll: FunctionReference<"action", "internal", {}, any>;
@@ -573,6 +603,30 @@ export declare const internal: {
       },
       any
     >;
+    publishLeagueSnapshot: FunctionReference<
+      "mutation",
+      "internal",
+      {
+        hour: number;
+        league: string;
+        pairs: Array<{
+          a: string;
+          b: string;
+          id: string;
+          sa: number;
+          sb: number;
+          va: number;
+          vb: number;
+        }>;
+        prices: Array<{
+          direct: boolean;
+          id: string;
+          price: number;
+          volume: number;
+        }>;
+      },
+      any
+    >;
     recent: FunctionReference<
       "query",
       "internal",
@@ -582,7 +636,13 @@ export declare const internal: {
     release: FunctionReference<
       "mutation",
       "internal",
-      { cursor: number; error: string; nextAllowedAt: number; token: string },
+      {
+        cursor: number;
+        error: string;
+        nextAllowedAt: number;
+        token: string;
+        transient?: boolean;
+      },
       any
     >;
     resetCircuit: FunctionReference<"mutation", "internal", {}, any>;
@@ -592,6 +652,21 @@ export declare const internal: {
       "internal",
       {
         chunk: number;
+        hour: number;
+        league: string;
+        prices: Array<{
+          direct: boolean;
+          id: string;
+          price: number;
+          volume: number;
+        }>;
+      },
+      any
+    >;
+    writeLeagueChunk: FunctionReference<
+      "mutation",
+      "internal",
+      {
         hour: number;
         league: string;
         prices: Array<{

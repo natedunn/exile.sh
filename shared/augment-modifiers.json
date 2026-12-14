@@ -16,7 +16,9 @@
     "8% increased Skill Effect Duration",
     "8% increased Cooldown Recovery Rate"
   ],
-  "Tzamoto's Soul Core of Ferocity": ["+4 to Maximum Rage"],
+  "Tzamoto's Soul Core of Ferocity": [
+    "+4 to Maximum Rage"
+  ],
   "Uromoti's Soul Core of Attenuation": [
     "20% increased Curse Duration",
     "20% increased Poison Duration"
@@ -40,23 +42,51 @@
   "Cholotl's Soul Core of War": [
     "Projectiles have 20% chance to Chain an additional time from terrain"
   ],
-  "Citaqualotl's Soul Core of Foulness": ["Adds 19 to 29 Chaos damage"],
+  "Citaqualotl's Soul Core of Foulness": [
+    "Adds 19 to 29 Chaos damage"
+  ],
   "Xipocado's Soul Core of Dominion": [
     "Minions deal 40% increased Damage with Command Skills"
   ],
-  "Jiquani's Soul Core of Automation": ["+1 to Level of all Totem Skill Gems"],
-  "Jiquani's Soul Core of Malediction": ["+1 to Level of all Curse Skills"],
-  "Jiquani's Soul Core of Targeting": ["+1 to Level of all Mark Skills"],
-  "Jiquani's Soul Core of Rallying": ["+1 to Level of all Warcry Skill Gems"],
-  "Jiquani's Soul Core of Radiance": ["+1 to Level of all Herald Skill Gems"],
-  "Jiquani's Soul Core of Severing": ["+1 to Level of all Strike Skill Gems"],
-  "Jiquani's Soul Core of Rippling": ["+1 to Level of all Nova Skill Gems"],
-  "Jiquani's Soul Core of Quaking": ["+1 to Level of all Slam Skill Gems"],
-  "Jiquani's Soul Core of Munitions": ["+1 to Level of all Grenade Skill Gems"],
-  "Jiquani's Soul Core of Snares": ["+1 to Level of all Hazard Skill Gems"],
-  "Jiquani's Soul Core of Abundance": ["+1 to Level of all Plant Skill Gems"],
-  "Jiquani's Soul Core of Squalls": ["+1 to Level of all Wind Skill Gems"],
-  "Jiquani's Soul Core of Thundering": ["+1 to Level of all Storm Skill Gems"],
+  "Jiquani's Soul Core of Automation": [
+    "+1 to Level of all Totem Skill Gems"
+  ],
+  "Jiquani's Soul Core of Malediction": [
+    "+1 to Level of all Curse Skills"
+  ],
+  "Jiquani's Soul Core of Targeting": [
+    "+1 to Level of all Mark Skills"
+  ],
+  "Jiquani's Soul Core of Rallying": [
+    "+1 to Level of all Warcry Skill Gems"
+  ],
+  "Jiquani's Soul Core of Radiance": [
+    "+1 to Level of all Herald Skill Gems"
+  ],
+  "Jiquani's Soul Core of Severing": [
+    "+1 to Level of all Strike Skill Gems"
+  ],
+  "Jiquani's Soul Core of Rippling": [
+    "+1 to Level of all Nova Skill Gems"
+  ],
+  "Jiquani's Soul Core of Quaking": [
+    "+1 to Level of all Slam Skill Gems"
+  ],
+  "Jiquani's Soul Core of Munitions": [
+    "+1 to Level of all Grenade Skill Gems"
+  ],
+  "Jiquani's Soul Core of Snares": [
+    "+1 to Level of all Hazard Skill Gems"
+  ],
+  "Jiquani's Soul Core of Abundance": [
+    "+1 to Level of all Plant Skill Gems"
+  ],
+  "Jiquani's Soul Core of Squalls": [
+    "+1 to Level of all Wind Skill Gems"
+  ],
+  "Jiquani's Soul Core of Thundering": [
+    "+1 to Level of all Storm Skill Gems"
+  ],
   "Atziri's Soul Core of Devotion": [
     "1% increased Spirit for each Corrupted Item Equipped",
     "Corrupting will always result in change"
@@ -75,7 +105,7 @@
   ],
   "Soul Core of Vizoma": [
     "+150 to Accuracy Rating",
-    "30% increased Critical Hit Chance for Spells"
+    "20% increased Critical Hit Chance for Spells"
   ],
   "Soul Core of Tacati": [
     "25% increased Magnitude of Poison you inflict",
@@ -83,7 +113,7 @@
   ],
   "Soul Core of Opiloti": [
     "40% increased Magnitude of Bleeding you inflict",
-    "25% increased Pin duration"
+    "25% increased Pin Duration"
   ],
   "Soul Core of Jiquani": [
     "Recover 5% of maximum Life on Kill",
@@ -125,9 +155,15 @@
     "+5% to Critical Damage Bonus",
     "Hits against you have 50% reduced Critical Damage Bonus"
   ],
-  "Soul Core of Atmohua": ["Convert 40% of Requirements to Strength"],
-  "Soul Core of Cholotl": ["Convert 40% of Requirements to Dexterity"],
-  "Soul Core of Zantipi": ["Convert 40% of Requirements to Intelligence"],
+  "Soul Core of Atmohua": [
+    "Convert 40% of Requirements to Strength"
+  ],
+  "Soul Core of Cholotl": [
+    "Convert 40% of Requirements to Dexterity"
+  ],
+  "Soul Core of Zantipi": [
+    "Convert 40% of Requirements to Intelligence"
+  ],
   "Guatelitzi's Thesis": [
     "Gain Armour equal to 35% of Life Lost from Hits in the past 8 seconds",
     "10% of Physical Damage prevented Recouped as Life",
@@ -148,7 +184,7 @@
   ],
   "Quipolatl's Thesis": [
     "A random Skill that requires Glory generates 50% of its maximum Glory when your Marks Activate",
-    "Your Energy Shield Recharge starts when your Minions are Reformed",
+    "Your Energy Shield Recharge starts when your Minions are Revived by the timer",
     "+75% of Armour also applies to Chaos Damage while on full Energy Shield"
   ],
   "Amanamu's Gaze": [
@@ -175,7 +211,7 @@
   "Desert Rune": [
     "Adds 7 to 11 Fire Damage",
     "Bonded: 30% increased Ignite Magnitude",
-    "Gain 8% of Damage as Extra Fire Damage",
+    "Gain 14% of Damage as Extra Fire Damage",
     "+14% to Fire Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -183,7 +219,7 @@
   "Glacial Rune": [
     "Adds 6 to 10 Cold Damage",
     "Bonded: 30% increased Freeze Buildup",
-    "Gain 8% of Damage as Extra Cold Damage",
+    "Gain 14% of Damage as Extra Cold Damage",
     "+14% to Cold Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -191,7 +227,7 @@
   "Storm Rune": [
     "Adds 1 to 20 Lightning Damage",
     "Bonded: 30% increased Magnitude of Shock you inflict",
-    "Gain 8% of Damage as Extra Lightning Damage",
+    "Gain 14% of Damage as Extra Lightning Damage",
     "+14% to Lightning Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -199,22 +235,22 @@
   "Iron Rune": [
     "16% increased Physical Damage",
     "Bonded: 20% increased effect of Fully Broken Armour",
-    "25% increased Spell Damage",
-    "Bonded: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+    "40% increased Spell Damage",
+    "Bonded: 15% increased Immobilisation Buildup",
     "16% increased Armour, Evasion and Energy Shield",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Body Rune": [
-    "Leeches 4% of Physical Damage as Life",
+    "Leeches 6% of Physical Damage as Life",
     "Bonded: 5% increased maximum Life",
-    "+40 to maximum Energy Shield",
-    "+45 to maximum Life",
+    "+45 to maximum Energy Shield",
+    "+60 to maximum Life",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Mind Rune": [
-    "Leeches 3% of Physical Damage as Mana",
+    "Leeches 6% of Physical Damage as Mana",
     "Bonded: 5% increased maximum Mana",
     "+60 to maximum Mana",
     "+30 to maximum Mana",
@@ -242,9 +278,9 @@
   "Stone Rune": [
     "Causes 30% increased Stun Buildup",
     "Bonded: 40% increased Damage against Immobilised Enemies",
-    "Gain additional Stun Threshold equal to 12% of maximum Energy Shield",
-    "Bonded: 30% increased Immobilisation buildup",
-    "+75 to Stun Threshold",
+    "Add 12% of maximum Energy Shield to your Stun Threshold",
+    "Bonded: 30% increased Immobilisation Buildup",
+    "+80 to Stun and Ailment Threshold",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
@@ -260,7 +296,7 @@
   "Lesser Desert Rune": [
     "Adds 4 to 6 Fire Damage",
     "Bonded: 30% increased Ignite Magnitude",
-    "Gain 6% of Damage as Extra Fire Damage",
+    "Gain 12% of Damage as Extra Fire Damage",
     "+10% to Fire Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -268,7 +304,7 @@
   "Lesser Glacial Rune": [
     "Adds 3 to 5 Cold Damage",
     "Bonded: 30% increased Freeze Buildup",
-    "Gain 6% of Damage as Extra Cold Damage",
+    "Gain 12% of Damage as Extra Cold Damage",
     "+10% to Cold Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -276,7 +312,7 @@
   "Lesser Storm Rune": [
     "Adds 1 to 10 Lightning Damage",
     "Bonded: 30% increased Magnitude of Shock you inflict",
-    "Gain 6% of Damage as Extra Lightning Damage",
+    "Gain 12% of Damage as Extra Lightning Damage",
     "+10% to Lightning Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -284,14 +320,14 @@
   "Lesser Iron Rune": [
     "14% increased Physical Damage",
     "Bonded: 20% increased effect of Fully Broken Armour",
-    "20% increased Spell Damage",
-    "Bonded: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+    "25% increased Spell Damage",
+    "Bonded: 15% increased Immobilisation Buildup",
     "14% increased Armour, Evasion and Energy Shield",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Lesser Body Rune": [
-    "Leeches 3% of Physical Damage as Life",
+    "Leeches 5% of Physical Damage as Life",
     "Bonded: 5% increased maximum Life",
     "+30 to maximum Energy Shield",
     "+30 to maximum Life",
@@ -299,7 +335,7 @@
     "Bonded: +20 to maximum Mana"
   ],
   "Lesser Mind Rune": [
-    "Leeches 2% of Physical Damage as Mana",
+    "Leeches 5% of Physical Damage as Mana",
     "Bonded: 5% increased maximum Mana",
     "+45 to maximum Mana",
     "+20 to maximum Mana",
@@ -327,9 +363,9 @@
   "Lesser Stone Rune": [
     "Causes 20% increased Stun Buildup",
     "Bonded: 40% increased Damage against Immobilised Enemies",
-    "Gain additional Stun Threshold equal to 10% of maximum Energy Shield",
-    "Bonded: 30% increased Immobilisation buildup",
-    "+50 to Stun Threshold",
+    "Add 10% of maximum Energy Shield to your Stun Threshold",
+    "Bonded: 30% increased Immobilisation Buildup",
+    "+50 to Stun and Ailment Threshold",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
@@ -345,7 +381,7 @@
   "Greater Desert Rune": [
     "Adds 13 to 16 Fire Damage",
     "Bonded: 30% increased Ignite Magnitude",
-    "Gain 10% of Damage as Extra Fire Damage",
+    "Gain 16% of Damage as Extra Fire Damage",
     "+18% to Fire Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -353,7 +389,7 @@
   "Greater Glacial Rune": [
     "Adds 9 to 15 Cold Damage",
     "Bonded: 30% increased Freeze Buildup",
-    "Gain 10% of Damage as Extra Cold Damage",
+    "Gain 16% of Damage as Extra Cold Damage",
     "+18% to Cold Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -361,7 +397,7 @@
   "Greater Storm Rune": [
     "Adds 1 to 30 Lightning Damage",
     "Bonded: 30% increased Magnitude of Shock you inflict",
-    "Gain 10% of Damage as Extra Lightning Damage",
+    "Gain 16% of Damage as Extra Lightning Damage",
     "+18% to Lightning Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -369,22 +405,22 @@
   "Greater Iron Rune": [
     "18% increased Physical Damage",
     "Bonded: 20% increased effect of Fully Broken Armour",
-    "30% increased Spell Damage",
-    "Bonded: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+    "50% increased Spell Damage",
+    "Bonded: 15% increased Immobilisation Buildup",
     "18% increased Armour, Evasion and Energy Shield",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Greater Body Rune": [
-    "Leeches 5% of Physical Damage as Life",
+    "Leeches 7% of Physical Damage as Life",
     "Bonded: 5% increased maximum Life",
-    "+50 to maximum Energy Shield",
-    "+60 to maximum Life",
+    "+60 to maximum Energy Shield",
+    "+75 to maximum Life",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Greater Mind Rune": [
-    "Leeches 4% of Physical Damage as Mana",
+    "Leeches 7% of Physical Damage as Mana",
     "Bonded: 5% increased maximum Mana",
     "+75 to maximum Mana",
     "+40 to maximum Mana",
@@ -412,9 +448,9 @@
   "Greater Stone Rune": [
     "Causes 40% increased Stun Buildup",
     "Bonded: 40% increased Damage against Immobilised Enemies",
-    "Gain additional Stun Threshold equal to 14% of maximum Energy Shield",
-    "Bonded: 30% increased Immobilisation buildup",
-    "+100 to Stun Threshold",
+    "Add 14% of maximum Energy Shield to your Stun Threshold",
+    "Bonded: 30% increased Immobilisation Buildup",
+    "+110 to Stun and Ailment Threshold",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
@@ -430,7 +466,7 @@
   "Perfect Desert Rune": [
     "Adds 17 to 20 Fire Damage",
     "Bonded: 30% increased Ignite Magnitude",
-    "Gain 12% of Damage as Extra Fire Damage",
+    "Gain 18% of Damage as Extra Fire Damage",
     "+22% to Fire Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -438,7 +474,7 @@
   "Perfect Glacial Rune": [
     "Adds 16 to 20 Cold Damage",
     "Bonded: 30% increased Freeze Buildup",
-    "Gain 12% of Damage as Extra Cold Damage",
+    "Gain 18% of Damage as Extra Cold Damage",
     "+22% to Cold Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -446,7 +482,7 @@
   "Perfect Storm Rune": [
     "Adds 1 to 40 Lightning Damage",
     "Bonded: 30% increased Magnitude of Shock you inflict",
-    "Gain 12% of Damage as Extra Lightning Damage",
+    "Gain 18% of Damage as Extra Lightning Damage",
     "+22% to Lightning Resistance",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
@@ -454,22 +490,22 @@
   "Perfect Iron Rune": [
     "20% increased Physical Damage",
     "Bonded: 20% increased effect of Fully Broken Armour",
-    "35% increased Spell Damage",
-    "Bonded: Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+    "60% increased Spell Damage",
+    "Bonded: 15% increased Immobilisation Buildup",
     "20% increased Armour, Evasion and Energy Shield",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Perfect Body Rune": [
-    "Leeches 6% of Physical Damage as Life",
+    "Leeches 8% of Physical Damage as Life",
     "Bonded: 5% increased maximum Life",
-    "+60 to maximum Energy Shield",
-    "+75 to maximum Life",
+    "+75 to maximum Energy Shield",
+    "+90 to maximum Life",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
   "Perfect Mind Rune": [
-    "Leeches 5% of Physical Damage as Mana",
+    "Leeches 8% of Physical Damage as Mana",
     "Bonded: 5% increased maximum Mana",
     "+90 to maximum Mana",
     "+50 to maximum Mana",
@@ -497,9 +533,9 @@
   "Perfect Stone Rune": [
     "Causes 50% increased Stun Buildup",
     "Bonded: 40% increased Damage against Immobilised Enemies",
-    "Gain additional Stun Threshold equal to 16% of maximum Energy Shield",
-    "Bonded: 30% increased Immobilisation buildup",
-    "+125 to Stun Threshold",
+    "Add 16% of maximum Energy Shield to your Stun Threshold",
+    "Bonded: 30% increased Immobilisation Buildup",
+    "+140 to Stun and Ailment Threshold",
     "Bonded: +20 to maximum Life",
     "Bonded: +20 to maximum Mana"
   ],
@@ -621,7 +657,7 @@
     "31 to 52 Physical Thorns damage"
   ],
   "Greater Rune of Leadership": [
-    "Minions gain 10% of their Physical Damage as Extra Lightning Damage",
+    "Minions Gain 10% of their Physical Damage as Extra Lightning Damage",
     "Bonded: Minions deal 20% increased Damage",
     "Minions take 10% of Physical Damage as Lightning Damage",
     "Bonded: Minions have +10% to all Elemental Resistances"
@@ -651,6 +687,7 @@
   "Saqawal's Rune of the Sky": [
     "Gain 5% of Damage as Extra Damage of all Elements",
     "Bonded: 8% chance to gain an additional random Charge when you gain a Charge",
+    "Gain 7% of Damage as Extra Damage of all Elements",
     "Bonded: 12% chance when collecting an Elemental Infusion to gain an",
     "Bonded: additional Elemental Infusion of the same type"
   ],
@@ -684,8 +721,8 @@
   ],
   "Craiceann's Rune of Recovery": [
     "30% increased Energy Shield Recharge Rate",
-    "Bonded: Gain additional Ailment Threshold equal to 50% of maximum Energy Shield",
-    "Bonded: Gain additional Stun Threshold equal to 50% of maximum Energy Shield"
+    "Bonded: Add 50% of maximum Energy Shield to your Stun Threshold",
+    "Bonded: Add 50% of maximum Energy Shield to your Ailment Threshold"
   ],
   "Courtesan Mannan's Rune of Cruelty": [
     "20% increased Magnitude of Damaging Ailments you inflict",
@@ -731,7 +768,9 @@
     "15% of Damage is taken from Mana before Life",
     "Bonded: 8% of Maximum Life Converted to Energy Shield"
   ],
-  "Masterwork Rune": ["Upgrades a socketed Rune"],
+  "Masterwork Rune": [
+    "Upgrades a socketed Rune"
+  ],
   "Lesser Ward Rune": [
     "+15 to maximum Runic Ward",
     "Bonded: 15% increased Global Armour, Evasion and Energy Shield"
@@ -818,7 +857,7 @@
     "Bonded: 12% increased maximum Runic Ward"
   ],
   "Warding Rune of Equinox": [
-    "40% less Mana Regeneration Rate",
+    "60% less Mana Regeneration Rate",
     "Mana Recovery from Regeneration is also applied to Runic Ward",
     "Bonded: 20% increased Runic Ward Regeneration Rate if you've dealt a Critical Hit Recently"
   ],
@@ -853,7 +892,7 @@
     "Bonded: 25% increased Chaos Damage"
   ],
   "Ancient Rune of Splinters": [
-    "+50% Surpassing chance to fire an additional Arrow",
+    "Bow Attacks have +50% Surpassing chance to fire an additional Projectile",
     "Bonded: 30% increased Projectile Speed"
   ],
   "Ancient Rune of Dueling": [
@@ -861,7 +900,7 @@
     "Bonded: 15% increased Block chance"
   ],
   "Ancient Rune of the Titan": [
-    "10% chance for Slam Skills you use yourself to cause an additional Aftershock",
+    "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
     "Bonded: 15% increased Area of Effect for Attacks"
   ],
   "Ancient Rune of Shattering": [
@@ -873,7 +912,7 @@
     "Bonded: 30% increased Endurance, Frenzy and Power Charge Duration"
   ],
   "Ancient Rune of Control": [
-    "50% increased Immobilisation buildup",
+    "50% increased Immobilisation Buildup",
     "Bonded: 30% increased Damage against Immobilised Enemies"
   ],
   "Ancient Rune of Discovery": [
@@ -882,7 +921,7 @@
   ],
   "Ancient Rune of Decay": [
     "25% increased Withered Magnitude",
-    "Bonded: 15% chance that when Volatility on you explodes, you regain an equivalent amount of Volatility"
+    "Bonded: 15% increased Decay inflicted"
   ],
   "Ancient Rune of Witchcraft": [
     "40% increased Area of Effect of Curses",
@@ -898,7 +937,7 @@
   ],
   "Ancient Rune of Detonation": [
     "Grenades have 10% chance to activate a second time",
-    "Bonded: 40% increased Crossbow Reload Speed"
+    "Bonded: 40% increased Crossbow Reload speed"
   ],
   "Ancient Rune of Retaliation": [
     "8% increased Attack Speed if you have Blocked Recently",
@@ -916,8 +955,8 @@
     "Companions deal 30% increased Damage",
     "Bonded: 8% increased Mana Recovery rate while your Companion is in your Presence"
   ],
-  "Rune of Acrobatics": [
-    "Flasks gain 0.2 charges per Second",
+  "Rune of Liberation": [
+    "+1 Charm Slot",
     "Bonded: Charms gain 0.25 charges per Second",
     "+0.3 metres to Dodge Roll distance",
     "Bonded: 30% increased Armour if you haven't Dodge Rolled Recently"
@@ -978,12 +1017,32 @@
     "15% of Skill Mana Costs Converted to Life Costs",
     "Bonded: 30% increased Ignite Magnitude"
   ],
-  "Rune of Confrontation": ["Gain 4 Rage on Melee Hit", "-10 to Maximum Rage"],
-  "Serle's Triumph": ["+1 Suffix Modifier allowed"],
+  "Rune of Confrontation": [
+    "Gain 4 Rage on Melee Hit",
+    "-10 to Maximum Rage",
+    "Bonded: 10% increased effects of Rage"
+  ],
+  "Ancient Rune of Extraction": [
+    "30% Surpassing chance to extract an additional Impale",
+    "Bonded: Break 30% increased Armour"
+  ],
+  "Ancient Rune of Blades": [
+    "20% reduced Movement Speed Penalty while Readied",
+    "Bonded: Sword Skills used from Ready Stance have 10% chance to be Echoed"
+  ],
+  "Ancient Rune of Mechanism": [
+    "Traps have 15% Surpassing Chance to Rearm",
+    "Bonded: 20% increased Impale Magnitude"
+  ],
+  "Serle's Triumph": [
+    "+1 Suffix Modifier allowed"
+  ],
   "Cadigan's Epiphany": [
     "Destroys all Augment Sockets on the item to create a Jewel Socket"
   ],
-  "Astrid's Creativity": ["Can have 1 additional Crafted Modifier"],
+  "Astrid's Creativity": [
+    "Can have 1 additional Crafted Modifier"
+  ],
   "Uhtred's Sidereus": [
     "Can roll Chronomancy modifiers",
     "Bonded: 10% increased Cooldown Recovery Rate"
@@ -1021,8 +1080,7 @@
     "Bonded: +15% to all Elemental Resistances"
   ],
   "Legacy of Edyrn's Tusks": [
-    "50% chance to inflict Bleeding on Hit",
-    "50% reduced Slowing Potency of Debuffs on You",
+    "120 to 160 Physical Thorns damage",
     "Bonded: 35% increased Thorns damage"
   ],
   "Legacy of Kingsguard": [
@@ -1030,8 +1088,8 @@
     "Bonded: +30 to maximum Life"
   ],
   "Legacy of Bristleboar": [
+    "Every Rage also grants 1 Life Regeneration per second",
     "Gain 5 Rage when Hit by an Enemy",
-    "Gain 10 Rage when Critically Hit by an Enemy",
     "Bonded: +3 to Maximum Rage"
   ],
   "Legacy of Foxshade": [
@@ -1049,10 +1107,10 @@
     "Bonded: 35% increased Flask Mana Recovery rate"
   ],
   "Legacy of The Unleashed": [
-    "25% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half",
+    "20% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half",
     "Bonded: 20% increased Armour while Shapeshifted"
   ],
-  "Legacy of Horns of Bynden": [
+  "Legacy of Horns of Brynden": [
     "Gain 1 Rage on Melee Hit",
     "Every Rage also grants 1% increased Armour",
     "Bonded: +3 to Maximum Rage"
@@ -1072,8 +1130,7 @@
     "Bonded: Warcry Skills have 20% increased Area of Effect"
   ],
   "Legacy of Elevore": [
-    "Charms gain 1 charge per Second",
-    "+1 Charm Slot",
+    "Use a Random Charm when you Deflect a Hit",
     "Bonded: Charms gain 0.5 charges per Second"
   ],
   "Legacy of Starkonja's Head": [
@@ -1103,8 +1160,8 @@
     "Bonded: +20 to maximum Energy Shield"
   ],
   "Legacy of The Smiling Knight": [
-    "Aggravate Bleeding on targets you Critically Hit with Attacks",
-    "Bonded: 20% increased Critical Hit Chance"
+    "50% chance to Aggravate Bleeding on targets you Critically Hit with Attacks",
+    "Bonded: 15% increased Critical Hit Chance"
   ],
   "Legacy of The Vile Knight": [
     "Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%",
@@ -1140,7 +1197,7 @@
     "Bonded: +20 to Dexterity"
   ],
   "Legacy of Wanderlust": [
-    "Your speed is unaffected by Slows",
+    "66% reduced Slowing Potency of Debuffs on You",
     "Bonded: 5% increased Movement Speed"
   ],
   "Legacy of The Knight-errant": [
@@ -1153,7 +1210,7 @@
     "Bonded: 40% reduced Freeze Duration on you"
   ],
   "Legacy of Dionadair": [
-    "Double Stun Threshold while Shield is Raised",
+    "Stun Threshold is Doubled while Blocking",
     "Bonded: 15% increased Stun Threshold"
   ],
   "Legacy of Wulfsbane": [
@@ -1198,20 +1255,20 @@
     "Bonded: 15% of Damage is taken from Mana before Life"
   ],
   "Legacy of Hoghunt": [
-    "+5% to Critical Hit Chance",
+    "+3% to Critical Hit Chance",
     "Maim on Critical Hit",
     "Bonded: 25% increased Attack Damage against Maimed Enemies"
   ],
   "Legacy of Hrimnor's Hymn": [
-    "25% chance for Slam Skills you use yourself to cause an additional Aftershock",
-    "Bonded: 15% chance for Slam Skills you use yourself to cause an additional Aftershock"
+    "40% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+    "Bonded: 15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
   ],
   "Legacy of Brain Rattler": [
     "All damage with this Weapon causes Electrocution buildup",
     "Bonded: Damage Penetrates 10% Lightning Resistance"
   ],
   "Legacy of Lifesprig": [
-    "+2 to Level of all Spell Skills",
+    "After spending 200 mana your next Plant skill will be Overgrown",
     "Bonded: Leeches 1% of maximum Life when you Cast a Spell"
   ],
   "Legacy of Duality": [
@@ -1240,9 +1297,8 @@
     "Bonded: Triggered Spells deal 20% increased Spell Damage"
   ],
   "Legacy of The Blood Thorn": [
-    "Adds 4 to 8 Physical Damage",
-    "Causes Bleeding on Hit",
-    "Bonded: 10% increased Magnitude of Bleeding you inflict"
+    "Adds 10 to 17 Physical Damage",
+    "Bonded: +5% to Thorns Critical Hit Chance"
   ],
   "Legacy of Quill Rain": [
     "50% increased Attack Speed",
@@ -1259,7 +1315,7 @@
   ],
   "Legacy of Spiteful Floret": [
     "Every 5 Rage also grants 5% of Damage taken Recouped as Life",
-    "Bonded: Attacks have 20% chance to cause Bleeding"
+    "Bonded: +10 to Strength"
   ],
   "Legacy of Svalinn": [
     "Chance to Block Damage is Lucky",
@@ -1267,9 +1323,7 @@
     "Bonded: +50 to maximum Runic Ward"
   ],
   "Legacy of Keeper of the Arc": [
-    "Alternating every 5 seconds:",
-    "Take 20% less Damage from Hits",
-    "Take 20% less Damage over time",
+    "Runic Influx",
     "Bonded: 25% increased Mana Regeneration Rate"
   ],
   "Legacy of Olrovasara": [
@@ -1277,7 +1331,7 @@
     "the enemy's Power for 20 seconds, up to a total of 120",
     "Bonded: 15% increased Attack Speed"
   ],
-  "Legacy of A Worthy Foe": [
+  "Legacy of Eyes of the Runefather": [
     "Off-hand Hits inflict Runefather's Challenge",
     "Bonded: +45% to Cold Resistance"
   ],
@@ -1286,12 +1340,53 @@
     "Bonded: Skills which Empower an Attack have 20% chance to not count that Attack"
   ],
   "Legacy of Runeseeker's Call": [
-    "75% increased effect of Socketed Runes",
+    "65% increased effect of Socketed Runes",
     "Bonded: +100 to maximum Mana"
   ],
   "Legacy of Facebreaker": [
     "+1 to Armour per Strength",
     "Bonded: 1% increased Damage per 15 Strength"
+  ],
+  "Legacy of Winter's Bite": [
+    "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
+    "Bonded: 40% increased Freeze Buildup"
+  ],
+  "Legacy of Shiversting": [
+    "Cannot be Frozen",
+    "Bonded: Gain 20% of Damage as Extra Cold Damage"
+  ],
+  "Legacy of Greentusk": [
+    "Parried Debuff lasts for an additional +1 second",
+    "Bonded: 20% increased Parry Hit Area of Effect"
+  ],
+  "Legacy of Bluetongue": [
+    "75% increased Damage while on Low Mana",
+    "Bonded: 5% increased maximum Mana"
+  ],
+  "Legacy of Redbeak": [
+    "75% increased Damage while on Low Life",
+    "Bonded: 5% increased maximum Life"
+  ],
+  "Legacy of Aegis Aurora": [
+    "+5% Chance to Block",
+    "Bonded: 20% increased Energy Shield Recharge Rate"
+  ],
+  "Legacy of The Fallen Formation": [
+    "Allies in your Presence Regenerate Life equal to 2% of your maximum Life per second",
+    "Allies in your Presence Regenerate Mana equal to 2% of your maximum Mana per second",
+    "Bonded: Banner Skills have 12% increased Aura Magnitudes"
+  ],
+  "Legacy of Seske's Spoon": [
+    "Hits Daze enemies that are on full life",
+    "Bonded: 25% increased Critical Hit chance with Ambushing Skills"
+  ],
+  "Legacy of Ervig's Cane": [
+    "Enemies you Heavy Stun are permanently Crushed",
+    "Bonded: Cannot be Light Stunned while Channeling"
+  ],
+  "Legacy of Gatecrasher": [
+    "Physical Damage from Hits also Contributes to Shock Chance",
+    "Bonded: Loads an additional bolt"
   ],
   "Emergent Vigour": [
     "+1 to maximum Life per 8 Armour on Equipped Helmet",
@@ -1321,7 +1416,7 @@
   ],
   "Emergent Instinct": [
     "Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits",
-    "Bonded: 30% increased Immobilisation buildup",
+    "Bonded: 30% increased Immobilisation Buildup",
     "Regenerate 5% of maximum Life per Second if you have used a Command Skill Recently",
     "Bonded: 20% increased Life Regeneration rate",
     "Thorns Damage is Lucky against targets with Fully Broken Armour",
@@ -1334,7 +1429,7 @@
     "Bonded: 4% increased Movement Speed"
   ],
   "Idol of Thruldana": [
-    "25% reduced Poison Duration",
+    "Poisons you inflict deal Damage 10% slower",
     "Targets can be affected by +1 of your Poisons at the same time",
     "Bonded: Gain 13% of Physical Damage as extra Chaos Damage",
     "Allies in your Presence deal 13 to 27 added Attack Chaos Damage",
@@ -1361,7 +1456,7 @@
   "Idol of Maxarius": [
     "+1 Charm Slot",
     "Bonded: Storm Skills have +1 to Limit",
-    "Flasks gain 0.2 charges per Second",
+    "Flasks gain 0.3 charges per Second",
     "Bonded: 20% increased Life and Mana Recovery from Flasks"
   ],
   "Idol of Ralakesh": [
@@ -1431,23 +1526,23 @@
     "Bonded: Minions have 30% increased Cooldown Recovery Rate for Command Skills"
   ],
   "Fox Idol": [
-    "Idols socketed in this item gain the benefits of their Bonded modifiers",
+    "Other Idols socketed in this item gain the benefits of their Bonded modifiers",
     "Bonded: +5% to Quality of all Skills",
     "50% increased Presence Area of Effect",
     "Bonded: Minions have 30% increased Area of Effect"
   ],
   "Idol of Greust": [
-    "+25% of Armour also applies to Elemental Damage",
-    "Bonded: 12% increased Damage for each type of Elemental Ailment on Enemy",
     "Gain Deflection Rating equal to 20% of Evasion Rating",
+    "Bonded: 12% increased Damage for each type of Elemental Ailment on Enemy",
+    "+25% of Armour also applies to Elemental Damage",
     "Companions deal 10% more Damage for each different type of dead Companion you have",
     "Bonded: Recover 3% of maximum Life when one of your Minions is Revived"
   ],
   "Idol of Yeena": [
-    "30% increased Skill Effect Duration with Plant Skills",
+    "30% increased Skill Effect Duration for Plant Skills",
     "Bonded: Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time",
     "Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time",
-    "Bonded: 30% increased Skill Effect Duration with Plant Skills"
+    "Bonded: 30% increased Skill Effect Duration for Plant Skills"
   ],
   "Idol of Eramir": [
     "Skills have 10% chance to not remove Charges but still count as consuming them",
@@ -1481,10 +1576,10 @@
     "Bonded: Companions have 30% increased Area of Effect"
   ],
   "Idol of the Sycophant": [
-    "-20% to all Elemental Resistances",
     "Gain 20% of Damage as Extra Damage of a random Element",
-    "Bonded: -20% to Chaos Resistance",
+    "-20% to all Elemental Resistances",
     "Bonded: Gain 20% of Damage as Extra Chaos Damage",
+    "Bonded: -20% to Chaos Resistance",
     "Companions in your Presence have -20% to all Elemental Resistances",
     "Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element",
     "Bonded: Allies in your Presence Gain 20% of Damage as Extra Chaos Damage",
@@ -1501,14 +1596,14 @@
     "Bonded: 25% reduced Life Regeneration rate"
   ],
   "Idol of the Pharisee": [
-    "30% reduced maximum Mana",
     "Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana",
+    "30% reduced maximum Mana",
     "Bonded: 30% reduced Mana Cost Efficiency",
     "Bonded: 12% increased Skill Speed while on Low Mana",
     "30% reduced Mana Cost Efficiency of Command Skills",
     "Minions deal 60% increased Damage with Command Skills",
-    "Bonded: 25% reduced Reservation Efficiency of Minion Skills",
-    "Bonded: Temporary Minion Skills have +2 to Limit of Minions summoned"
+    "Bonded: Temporary Minion Skills have +2 to Limit of Minions summoned",
+    "Bonded: 25% reduced Reservation Efficiency of Minion Skills"
   ],
   "Panther Idol": [
     "+10% of Armour also applies to Chaos Damage",
@@ -1548,7 +1643,7 @@
   "Carved Mischief": [
     "Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit",
     "Bonded: Buffs on you expire 10% slower",
-    "+5% to maximum Block chance if you've Blocked with a raised Shield Recently",
+    "+5% to maximum Block chance if you've Blocked a Hit with a Blocking Skill Recently",
     "Bonded: 20% increased Block chance",
     "200% increased Stun Threshold if you've been Stunned Recently",
     "Bonded: 25% increased Stun Threshold"
@@ -1558,8 +1653,10 @@
     "Bonded: 20% increased Blind Effect",
     "Enemies you Critically Hit get 100% reduced Life Regeneration Rate for 4 seconds",
     "Bonded: 15% increased Critical Hit Chance",
-    "Your speed is Unaffected by Slows while Sprinting",
+    "Your speed is unaffected by Slows while Sprinting",
     "Bonded: 8% increased Movement Speed while Sprinting"
   ],
-  "Raven-Touched Shard": ["Raven-Touched"]
+  "Raven-Touched Shard": [
+    "Raven-Touched"
+  ]
 }

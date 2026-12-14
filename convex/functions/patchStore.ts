@@ -1,9 +1,14 @@
 import { eq } from "kitcn/orm"
 import { z } from "zod"
 import { privateMutation, publicQuery } from "../lib/crpc"
+import {
+  PATCH_THREAD_ID,
+  patchNewsId,
+  patchOfficialUrl,
+} from "../../shared/forum-news"
 import { patchThreads, patchBodies } from "./schema"
 
-const threadId = z.string().regex(/^\d{1,12}$/)
+const threadId = z.string().regex(PATCH_THREAD_ID)
 export const latest = publicQuery.input(z.object({})).query(async ({ ctx }) => {
   const rows = await ctx.orm.query.patchThreads.findMany({
     orderBy: { publishedAt: "desc" },
@@ -11,10 +16,10 @@ export const latest = publicQuery.input(z.object({})).query(async ({ ctx }) => {
   })
   return {
     items: rows.map((row) => ({
-      id: `forum-${row.threadId}`,
+      id: patchNewsId(row.threadId),
       title: row.title,
       date: row.publishedAt,
-      url: `https://www.pathofexile.com/forum/view-thread/${row.threadId}`,
+      url: patchOfficialUrl(row.threadId),
       kind: "patch" as const,
       excerpt: "",
     })),

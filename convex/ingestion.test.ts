@@ -28,6 +28,12 @@ vi.mock("./functions/generated/store.runtime", () => ({
       ctx.runMutation(internal.store.writeChunk, args),
     publish: (args: FunctionArgs<typeof internal.store.publish>) =>
       ctx.runMutation(internal.store.publish, args),
+    writeLeagueChunk: (
+      args: FunctionArgs<typeof internal.store.writeLeagueChunk>
+    ) => ctx.runMutation(internal.store.writeLeagueChunk, args),
+    publishLeagueSnapshot: (
+      args: FunctionArgs<typeof internal.store.publishLeagueSnapshot>
+    ) => ctx.runMutation(internal.store.publishLeagueSnapshot, args),
   }),
 }))
 vi.mock("./functions/generated/ingestion.runtime", () => ({
@@ -201,4 +207,55 @@ test("unprocessable source data still opens the circuit", async () => {
     message: expect.stringContaining("circuit is open"),
   })
   expect(fetcher).toHaveBeenCalledTimes(5)
+})
+
+test("replayLeagues recovers completed hours from archives without resetting cursor or duplicating points", async () => {
+  const { t, at, fetcher } = setup()
+  const divine = "Metadata/Items/Currency/CurrencyModValues"
+  const exalted = "Metadata/Items/Currency/CurrencyAddModToRare"
+  fetcher.mockImplementation(
+    async (url: string) =>
+      new Response(
+        JSON.stringify({
+          next_change_id: Number(url.split("/").at(-1)) + HOUR,
+          markets: [
+            {
+              league: "Conquerors of Wraeclast",
+              market_id: `${exalted}|${divine}`,
+              market_pair: [exalted, divine],
+              volume_traded: { [exalted]: 200, [divine]: 2 },
+              lowest_stock: { [exalted]: 10, [divine]: 1 },
+              highest_stock: { [exalted]: 20, [divine]: 2 },
+              lowest_ratio: { [exalted]: 100, [divine]: 1 },
+              highest_ratio: { [exalted]: 100, [divine]: 1 },
+            },
+          ],
+        }),
+        { status: 200 }
+      )
+  )
+  await t.action(internal.ingestion.ingest, { hour: at, remaining: 1 })
+  const cursorBefore = (await t.query(internal.store.state, {}))?.cursor
+  const callsBefore = fetcher.mock.calls.length
+
+  const result = await t.action(internal.ingestion.replayLeagues, {
+    fromHour: at,
+    toHour: at,
+    leagues: ["Conquerors of Wraeclast"],
+  })
+  expect(result).toEqual({
+    status: "complete",
+    replayed: 1,
+    fromArchive: 1,
+    fromUpstream: 0,
+  })
+  expect(fetcher.mock.calls.length).toBe(callsBefore)
+  expect((await t.query(internal.store.state, {}))?.cursor).toBe(cursorBefore)
+
+  const points = await t.run((ctx) => ctx.db.query("history").collect())
+  const divineRow = points.find(
+    (r) => r.league === "Conquerors of Wraeclast" && r.item === divine
+  )
+  expect(divineRow?.points).toHaveLength(1)
+  expect(divineRow?.points[0]?.[1]).toBe(100)
 })
