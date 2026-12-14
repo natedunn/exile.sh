@@ -1,0 +1,2068 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "atlas-1-0-r1",
+  "targetPatch": "1.0.0",
+  "candidateFingerprint": "b7c70f07ed1f89e55835148d9667a351e4eafd4f17457a5b224973621634eb4a",
+  "reviewFingerprint": "945494f841858823114ea39ee706836133c38e63e07e2cb6f520bc17eb49ed78",
+  "officialUrl": "https://pathofexile2.com/community/post/683",
+  "features": [
+    "atlas"
+  ],
+  "files": {
+    "_generated/shared/fixtures/atlas/Atlas.json": "16e28874e4bbe3b46a130966bee257de4d716cfdafe226b77bd3173dcb1d0d9c",
+    "_generated/shared/fixtures/atlas/options.json": "53135c60e3cff3b347414678d6b06a74e2c2ae46a7b31f6950ec52f90e7e7e5b",
+    "_previous/selection.json": "c28143adae6f0355b7ee321d2733bff7d0820e98206538b319e6235ab6f069a9",
+    "_previous/shared/fixtures/atlas/Atlas.json": "7148fa1989e273adfba30fdb5d3fb878a647158d79b4dddfdf4d08ea40632ebd",
+    "_previous/shared/fixtures/atlas/options.json": "c019ec48074bb8155d04d325d214704a949e352df6c05a2e5e5b6a5759a4fd91",
+    "atlas-trees/v2/art.json": "e33c69eec5d3e2921aad805b3248e9ac40c45594d682fd57a6041ba842b55734",
+    "atlas-trees/v2/icons/0331fb90442c0a355b60.webp": "0331fb90442c0a355b60ba86fd27600e08defcf51b846335f3221426464d9516",
+    "atlas-trees/v2/icons/062ee10524fc6ff52f0a.webp": "062ee10524fc6ff52f0a9df2625cd46413a9368365704770e5404e9e242c658f",
+    "atlas-trees/v2/icons/0a2583ff5cd7f5417c65.webp": "0a2583ff5cd7f5417c65183faa57483557031ac81483330b470e1f2db723012d",
+    "atlas-trees/v2/icons/0c5be1eae28c5dc6536b.webp": "0c5be1eae28c5dc6536bb6727b240c364fc7a82a61ff2b6074d37bc803487578",
+    "atlas-trees/v2/icons/107edadf1467417c8309.webp": "107edadf1467417c830911e1d615a56c5f646315fd801dd1c71482e8ae59a5bb",
+    "atlas-trees/v2/icons/10803f114e2aab88f7ea.webp": "10803f114e2aab88f7ea4eb0e19189d7a4fbdbacbb807b47ca23053c87cda0e8",
+    "atlas-trees/v2/icons/11d2f547771d81a66f66.webp": "11d2f547771d81a66f6619d8873ac76e32b9c19574e2bd371be326e353902f27",
+    "atlas-trees/v2/icons/13d69054aeca3207de1b.webp": "13d69054aeca3207de1b77adfbd2ddfe64596362a997eb1dfca3204cd8c5e5c0",
+    "atlas-trees/v2/icons/18603fe37ad425e49782.webp": "18603fe37ad425e497827b05b9ed12fbb3858662361378db39a4ea1d547b311c",
+    "atlas-trees/v2/icons/1934d14fdc0f5e9b03bd.webp": "1934d14fdc0f5e9b03bd61b5f850c450aae4ce3f067809ce60d82f6170063470",
+    "atlas-trees/v2/icons/1da6f1f0be650eeffea7.webp": "1da6f1f0be650eeffea7144c20c4b219d94b2fc3aa795dcb0f340e5151f9bac8",
+    "atlas-trees/v2/icons/206b853138d468bb57d1.webp": "206b853138d468bb57d1735f7da963e7356dec00be4b5fe2a7b2fdc34dd58269",
+    "atlas-trees/v2/icons/212500b54c4ecf63f9ff.webp": "212500b54c4ecf63f9ffe6ca7a075bfdd202b40fee9372ff72990135f5e7e4e1",
+    "atlas-trees/v2/icons/262ab418f7d6cc8bb171.webp": "262ab418f7d6cc8bb171b7a83dbfc01d28387f83d2becc77646b2ca282da22db",
+    "atlas-trees/v2/icons/2698b4d935d5432aaf07.webp": "2698b4d935d5432aaf077cd1c5fb6d3e5555e5052ecf7324ba2a6e3b0a643a39",
+    "atlas-trees/v2/icons/26ac7f003f7c59a86fa3.webp": "26ac7f003f7c59a86fa3f1c111c396deed2aadd54203fd5c26122d08bd256547",
+    "atlas-trees/v2/icons/2822671ded7e3043f71f.webp": "2822671ded7e3043f71fd836610a06ec038f8e3224eca73cd08aef0b01a600ea",
+    "atlas-trees/v2/icons/29e03afda537476c6e92.webp": "29e03afda537476c6e925015a07053c6ba68f7b9bc372e39e7bc862944a21467",
+    "atlas-trees/v2/icons/2ecd89a586a71c8293ee.webp": "2ecd89a586a71c8293ee4b61a87f8e6e52119f8536cd1572fd41ccc475a29f3a",
+    "atlas-trees/v2/icons/30c6a49304731fce64d9.webp": "30c6a49304731fce64d9cfb16ea39bf52518ba1010e6ec75dd6e3f122f4ff0eb",
+    "atlas-trees/v2/icons/30d1f0ae40c8af1ebcd9.webp": "30d1f0ae40c8af1ebcd94981b8d80c3d725a3f72098d98869cea97f63761a3d0",
+    "atlas-trees/v2/icons/386cfa8e14ed2db47f31.webp": "386cfa8e14ed2db47f314a22f1dfc6f0221046633e0857b782538f4fcd7bf258",
+    "atlas-trees/v2/icons/3adea77f299082f599b7.webp": "3adea77f299082f599b7ac96e165510a2a014b410494c63d3a9f77f592708f50",
+    "atlas-trees/v2/icons/3b2784d4518ce1716c11.webp": "3b2784d4518ce1716c116153d07e40fdeb2c4511a6ffb358ff4b2c504f78490e",
+    "atlas-trees/v2/icons/3f6afbd44cdecc924e90.webp": "3f6afbd44cdecc924e9023c18cb4b2883933d333fce21bc3c7fbde30b59b3807",
+    "atlas-trees/v2/icons/45cda0afe1df3d13efed.webp": "45cda0afe1df3d13efed86d400a5c351e55fd16e321ca41a6d24265a2e8ddb16",
+    "atlas-trees/v2/icons/46560b4cc5d372b67f45.webp": "46560b4cc5d372b67f45fad1aab204e55bfccaebb6f6d29d7bdc48c9b3056c7a",
+    "atlas-trees/v2/icons/49ddcffeb2b08591f87f.webp": "49ddcffeb2b08591f87fafd1a80ff5e151970d843c7cb086ecc436170d9090a3",
+    "atlas-trees/v2/icons/4a63bcd909307b3af338.webp": "4a63bcd909307b3af338023a085cb42f6001fba2e8ac4e5dcfb602e3c4246b58",
+    "atlas-trees/v2/icons/4d2a4100f354398d69ec.webp": "4d2a4100f354398d69ecd23f6fea0ce3e15bfb652860ece7bf8c70807cbb07c1",
+    "atlas-trees/v2/icons/4f6a3f3486439f023bc6.webp": "4f6a3f3486439f023bc6ae7156e9d75f30934da024f144447240ac15c7ed8221",
+    "atlas-trees/v2/icons/61234ec3c2e3a09dad8e.webp": "61234ec3c2e3a09dad8e76c2cce00ea9b4db882b43ba077c15896708bca0c211",
+    "atlas-trees/v2/icons/65435113e654954590e4.webp": "65435113e654954590e438797a587121999d62a1c6f7805ecf83837b03ffd26e",
+    "atlas-trees/v2/icons/65faa124b5cc1b4cabdd.webp": "65faa124b5cc1b4cabddc9196d32fc14b22b3d9ae4921f47a3de26f7344d408c",
+    "atlas-trees/v2/icons/6626164035a7c87d23cc.webp": "6626164035a7c87d23cc49be995b782e2aace86c5cc08312f3f13b18e58aa583",
+    "atlas-trees/v2/icons/72d9735355d7648c6fd7.webp": "72d9735355d7648c6fd731ab6ac9f575a560a8b0671acb1ab1a4591856e01f10",
+    "atlas-trees/v2/icons/7818addbd6f49d970fca.webp": "7818addbd6f49d970fca7fdd0cedd5f14fb418fa66b78f5d060e165701f4aa45",
+    "atlas-trees/v2/icons/78d4022b4239e2b39458.webp": "78d4022b4239e2b39458bcf15e8fc5272ed30a1a988fe7bba27b3cfe5df66bd8",
+    "atlas-trees/v2/icons/78d4f8eb5ca2ca59b0d6.webp": "78d4f8eb5ca2ca59b0d609cffafc1dd5d77bad0a48259cf8a02049cdd5cee32d",
+    "atlas-trees/v2/icons/794e2635c2627a05a67c.webp": "794e2635c2627a05a67c97059155156b47bbb148c32214c1af730586679a7fe4",
+    "atlas-trees/v2/icons/7a705fde44062e38e358.webp": "7a705fde44062e38e3587938694d52fe7e50c30ce149b543e53bf28e3035d90d",
+    "atlas-trees/v2/icons/7ab285a42f587ede1e21.webp": "7ab285a42f587ede1e21d46d961d2249243345264c6a03171622c5e756ab2030",
+    "atlas-trees/v2/icons/7d3a8430cf24c3a1bfb3.webp": "7d3a8430cf24c3a1bfb3d98cc6c0fd690169b86ef3cb989d99320512a86c1580",
+    "atlas-trees/v2/icons/7d94b6bcb0c64f49daf4.webp": "7d94b6bcb0c64f49daf40ac64a49b305ca45ebd0c9c031c12acbc231654ee0db",
+    "atlas-trees/v2/icons/838ae913858859d74d57.webp": "838ae913858859d74d57c8c9816249a29f27c659b7feef1bf3b4d0e4f1700772",
+    "atlas-trees/v2/icons/8555c24b3e0ff298b0ee.webp": "8555c24b3e0ff298b0ee98fc428cd6f89a96800e8a65ff2986ef0fb22da9845b",
+    "atlas-trees/v2/icons/882e596559c82ca032aa.webp": "882e596559c82ca032aab4cc5df9f2270c6e652e22cd46022a9d5c50e9861bf4",
+    "atlas-trees/v2/icons/8a0ce0a97973c2ea3726.webp": "8a0ce0a97973c2ea37264de15e538c3bdd444b9b2b1e1de0d99004987636a836",
+    "atlas-trees/v2/icons/900342a72af3fcf7a3e4.webp": "900342a72af3fcf7a3e44dea7a82ede8c5147f4e6d43c686bf8848552183bc74",
+    "atlas-trees/v2/icons/91cd6c34604a6f3e38ea.webp": "91cd6c34604a6f3e38ea5eda0ed9f88208bf42d29d5e0a977df873618d475a34",
+    "atlas-trees/v2/icons/93cebbb975ed588c0623.webp": "93cebbb975ed588c06239dfd11f171d051981f54cc382081d6da62de612cb887",
+    "atlas-trees/v2/icons/949286a5cc6b119a2965.webp": "949286a5cc6b119a2965a417395cdfff396406606e87a8e27bcfcef5817d066e",
+    "atlas-trees/v2/icons/97b3190e37d0a0e2df4b.webp": "97b3190e37d0a0e2df4b9d8addacd5d7a9b4df35763b2b2ad9c3c1a995db91c4",
+    "atlas-trees/v2/icons/9cae060d69af9adb6cff.webp": "9cae060d69af9adb6cff3f9f48be4234ff6c124c1197d5b22f2a025147b13daf",
+    "atlas-trees/v2/icons/a358e7183c897dde41ae.webp": "a358e7183c897dde41ae85f06d045b018926d0b98c55f9014d37e748ee2389e5",
+    "atlas-trees/v2/icons/a8dc7d8653001e1093ef.webp": "a8dc7d8653001e1093efa7022e89853d2ab8c693b264237d1a4a6f9903ef1edb",
+    "atlas-trees/v2/icons/ae0d398e42ad20291958.webp": "ae0d398e42ad20291958de374b656cf5c5b886fe790259e59cf8f9bd309e98a4",
+    "atlas-trees/v2/icons/ae48b417229e385ed768.webp": "ae48b417229e385ed768499c44846cdf03aa0d867098b4b6c2f1fad6335c7e94",
+    "atlas-trees/v2/icons/ae5cf059c2cd67e43634.webp": "ae5cf059c2cd67e436342398a48139674eb953886796333354be0550903c3a21",
+    "atlas-trees/v2/icons/b15d028047cab0c5eb45.webp": "b15d028047cab0c5eb45b7cf8a96b7d796c94dabe449bda0e1be1f2b2098a098",
+    "atlas-trees/v2/icons/b15f1a9877827903c521.webp": "b15f1a9877827903c521395c27a6825b745964497c8cca78cef4e9ec703628ff",
+    "atlas-trees/v2/icons/b1c0051e1eea55f4301c.webp": "b1c0051e1eea55f4301c05c4ce55ec7fa602326d3d3f23ee42b79a689c7427ff",
+    "atlas-trees/v2/icons/b7177e7c2a5c7ef6e232.webp": "b7177e7c2a5c7ef6e232b729b90b1665ad8f0c946c8c7d25225faf18b2bcd1e5",
+    "atlas-trees/v2/icons/b84dcf58792aec8e7f2f.webp": "b84dcf58792aec8e7f2fb31586b6a766fa58af38a0d01c8df3efc595885dde7f",
+    "atlas-trees/v2/icons/bc4aec610c7ac8146f78.webp": "bc4aec610c7ac8146f78b5e289a21e3fcf40a9b2b5426d7fc7399cca1f8d5998",
+    "atlas-trees/v2/icons/be55e0e83aa892fc2ee3.webp": "be55e0e83aa892fc2ee35b5d8015fef0b28c7bd58cc082d70ba234bfff44053a",
+    "atlas-trees/v2/icons/be9dfb4db8ef7b5d99f3.webp": "be9dfb4db8ef7b5d99f3617dcba35d97ca6526ddd327286e1d776a18b053c84b",
+    "atlas-trees/v2/icons/c44b4172304bf4b526e2.webp": "c44b4172304bf4b526e2045c1083e46c2002c501a44e9923b9e172e50acee963",
+    "atlas-trees/v2/icons/c73bd5ead06cd92606df.webp": "c73bd5ead06cd92606dfb05526709e266da84a85284e108668a3e5a71016b470",
+    "atlas-trees/v2/icons/c80cbed19c0093e139bb.webp": "c80cbed19c0093e139bb2dba1594d6638095312cfb733c38477f1daeb74113c4",
+    "atlas-trees/v2/icons/cc444d29c9388e04f79c.webp": "cc444d29c9388e04f79c38cabf2ecacda56e298bb398022ee0d40a69cd64ca62",
+    "atlas-trees/v2/icons/d08df32a6bd57a1d2bac.webp": "d08df32a6bd57a1d2bac677c499bccae3a4c870e252a29f39fc50928bf797b89",
+    "atlas-trees/v2/icons/d3135e0441b4eb203b4e.webp": "d3135e0441b4eb203b4ee5e6678892dbf0a2a321ac4cbb6f89734293622255d5",
+    "atlas-trees/v2/icons/d41c9ebe3b27c2becb51.webp": "d41c9ebe3b27c2becb51eaee4790c05339509da44765d76d44c1b5b500d31873",
+    "atlas-trees/v2/icons/d581da5bfb737a6d021e.webp": "d581da5bfb737a6d021e38527f4fecb531e2fd3ffb17a267249ffcd645e9bb1e",
+    "atlas-trees/v2/icons/dabc7bf4ff8385f61b4b.webp": "dabc7bf4ff8385f61b4bc3959e76ace1c9a34abe19da44a14481bc2a0eb734cf",
+    "atlas-trees/v2/icons/e2e7a4b8a9e777332498.webp": "e2e7a4b8a9e777332498d400191049ad84412fde68790423a632f7e121ff3365",
+    "atlas-trees/v2/icons/e38d283ee38989a830e2.webp": "e38d283ee38989a830e29433bad1d37fa7501a92a291690e13bd17c982f0f5b5",
+    "atlas-trees/v2/icons/e3a4cf4b32f002d19734.webp": "e3a4cf4b32f002d197343040d58ede32fe6e13ea327180b35ddd81add720777b",
+    "atlas-trees/v2/icons/e67b4eec5d096b0bbc91.webp": "e67b4eec5d096b0bbc919dea4c80c0429033397e11a6075d1caba0f4697cac1e",
+    "atlas-trees/v2/icons/eaeac60231532a0c6b3d.webp": "eaeac60231532a0c6b3dd620dad1b9934d817cdc93e44df23cca463404cbee6a",
+    "atlas-trees/v2/icons/eafb0359206df36a0e02.webp": "eafb0359206df36a0e02fb23ed44553cd9bc8928e782bb17d7c7a5866da6fdd1",
+    "atlas-trees/v2/icons/eb0a7d1df0d07b7c6f74.webp": "eb0a7d1df0d07b7c6f7415bb2f4d716af5cb4b915b26b7149b05e0c811d1690f",
+    "atlas-trees/v2/icons/f021da842752fdf1f717.webp": "f021da842752fdf1f7174b6682eb3f0ddf5cd7656d66a96ca51c9a5d8fa8a6a6",
+    "atlas-trees/v2/icons/f3a2bd484f8d3bab44a1.webp": "f3a2bd484f8d3bab44a121f5a80208e9db24dd8e018a05aab8d6a54e028270c8",
+    "atlas-trees/v2/icons/f9b18687ce5b4ff6635a.webp": "f9b18687ce5b4ff6635a1f23961a70d65ccf2a9069118d5fd22c9027abbffba2",
+    "atlas-trees/v2/icons/fa9792d9f9c16dfd1691.webp": "fa9792d9f9c16dfd1691300ec4c89540676b1123d8db2a21245f28c4ed11d8d5",
+    "atlas-trees/v2/icons/fd873e059cb7f780f9fd.webp": "fd873e059cb7f780f9fd38b954b383fbea0a4df4215203430205261b03f56e63",
+    "atlas-trees/v2/tree.json": "87669f53c862ec57c1edb2ac8884671e3749d33c5d089b456e644f6c53022e1f",
+    "selection.json": "1216016028e8febaeede338bfc2d485c262245dfc2403ce76c626d041d3735a6"
+  },
+  "sharedFiles": {
+    "shared/fixtures/atlas/Atlas.json": "16e28874e4bbe3b46a130966bee257de4d716cfdafe226b77bd3173dcb1d0d9c",
+    "shared/fixtures/atlas/options.json": "53135c60e3cff3b347414678d6b06a74e2c2ae46a7b31f6950ec52f90e7e7e5b"
+  },
+  "previousSharedFiles": {
+    "shared/fixtures/atlas/Atlas.json": "7148fa1989e273adfba30fdb5d3fb878a647158d79b4dddfdf4d08ea40632ebd",
+    "shared/fixtures/atlas/options.json": "c019ec48074bb8155d04d325d214704a949e352df6c05a2e5e5b6a5759a4fd91"
+  },
+  "prefixes": {
+    "/atlas-trees/v2/": "/data-releases/atlas-1-0-r1/atlas-trees/v2/"
+  },
+  "selection": {
+    "schemaVersion": 1,
+    "releaseId": "atlas-1-0-r1",
+    "prefixes": {
+      "/gems/v1/": "/data-releases/gems-augments-economy-1-0-r1/gems/v1/",
+      "/gems/effects-v1/": "/data-releases/gems-augments-economy-1-0-r1/gems/effects-v1/",
+      "/pob-trees/v4/": "/data-releases/trees-1-0-r1/pob-trees/v4/",
+      "/pob-trees/art-v2/": "/data-releases/trees-1-0-r1/pob-trees/art-v2/",
+      "/pob-trees/passives-v1/": "/data-releases/trees-1-0-r1/pob-trees/passives-v1/",
+      "/pob-trees/ascendancies-v1/": "/data-releases/trees-1-0-r1/pob-trees/ascendancies-v1/",
+      "/pob-trees/ascendancy-v1/": "/data-releases/trees-1-0-r1/pob-trees/ascendancy-v1/",
+      "/pob-trees/node-reference-v1/": "/data-releases/trees-1-0-r1/pob-trees/node-reference-v1/",
+      "/class-art/": "/data-releases/trees-1-0-r1/class-art/",
+      "/augments/v1/": "/data-releases/gems-augments-economy-1-0-r1/augments/v1/",
+      "/items/v1/": "/data-releases/items-1-0-r1/items/v1/",
+      "/equipment/": "/data-releases/equipment-1-0-r1/equipment/",
+      "/atlas-trees/v2/": "/data-releases/atlas-1-0-r1/atlas-trees/v2/"
+    },
+    "releases": {
+      "gems": "gems-augments-economy-1-0-r1",
+      "trees": "trees-1-0-r1",
+      "augments": "gems-augments-economy-1-0-r1",
+      "economy": "gems-augments-economy-1-0-r1",
+      "items": "items-1-0-r1",
+      "equipment": "equipment-1-0-r1",
+      "atlas": "atlas-1-0-r1"
+    }
+  },
+  "sourceGroups": {
+    "atlas/artwork": "3f2e285d6c727d75f1c3115c324120540f7fb1d4ff024eb27aab8edab1b7e4fc",
+    "atlas/repoe": "e3103f3cf63505d2816e699500e5201f365564502e88bb907dff0dfa9d3174f3",
+    "atlas/poe2db": "e8adcad360f3d95d8a754de54824b6aa1878c60e2ca7759e9a2892c92c943171"
+  },
+  "sourceRecords": {
+    "atlas/atlas/Atlas.json/art": "0d7311e6588a5cc71ca45e408090c988f131ee7126efb9d2f2261e67e2f476f4",
+    "atlas/atlas/Atlas.json/groups": "b7d01b469b4b4d9c2cf49fcfaed240858f84c338f3db37fc732bbefdc1f74191",
+    "atlas/atlas/Atlas.json/orbit_radii": "898db0fbe4679c7a7071af3125fbea12541ddad1682c1e1a0d917b0396c37ce9",
+    "atlas/atlas/Atlas.json/roots": "3f782025f9714f3fd91f42d13bc10d670490d3ee715e83220d4d64494faf1c38",
+    "atlas/atlas/Atlas.json/skills_per_orbit": "9912ab743f4ae040cab3c36a9185c16b85fc594e6a04d02bac67f839ba0190ac",
+    "atlas/atlas/Atlas.json/title": "ce2eb1ffdafb6a571da8f29f2ab6e701d4bd2e4e96233ade3903a381b8714d17",
+    "atlas/atlas/Atlas.json/passives/182": "bce6ae186d75b95c7818920b54bc5fc0878e05eec70d59cb22a9e842e209b4ab",
+    "atlas/atlas/Atlas.json/passives/317": "3293b3aef91a39e86aac70c00dca9acf56bd798faca3936f7ad6b691540f2c07",
+    "atlas/atlas/Atlas.json/passives/379": "621779807e98e4057d2c00ea5d0a6118f5902bc5cd725670fbf3f9e787d1cdd5",
+    "atlas/atlas/Atlas.json/passives/717": "1e6fb077bfedf27b59a1f8cd482c712c6f7ae191c7fe437201fcf284b6686288",
+    "atlas/atlas/Atlas.json/passives/965": "a352a559d81219d53b5e5a88c8fb884d519c768009c7c25462d898a1013328f0",
+    "atlas/atlas/Atlas.json/passives/1126": "9b9eb68866e99900a5585a811bdc9f25b481122b7c779a963fa6a0c810ca00d7",
+    "atlas/atlas/Atlas.json/passives/1242": "097c334df5cb316fa8d7d6cfcf595aabe14d7328f4a06cbde4b2220248905cb2",
+    "atlas/atlas/Atlas.json/passives/1621": "c2e2cb7ac97e846ef3dcea81141e68b481f7c4ddb0b9f0c335f4a2b6a1948def",
+    "atlas/atlas/Atlas.json/passives/1686": "28bdf63085d3d30f604e91b33489bc27e9aac69aefd8f2ee1636692c5ad6da54",
+    "atlas/atlas/Atlas.json/passives/1948": "32a47bf8e1fd097dded21f7397dc68189ee39d137ef9ebbf114956ec0444b2a2",
+    "atlas/atlas/Atlas.json/passives/1963": "0a644f6de8a9ee54f65795bd244f83e6e6c3c988e2999c36c9e7d6c2b6826543",
+    "atlas/atlas/Atlas.json/passives/2098": "fc34e822750a95b35bb0de946d29909f669ed2a4fc45bde39e7af6c7685a435e",
+    "atlas/atlas/Atlas.json/passives/2270": "974d4ce8e0956a3ccf8684fefaf20a5cfcd7bda838eff788ae5a5ea76c17c649",
+    "atlas/atlas/Atlas.json/passives/2311": "a1c1767c305481d984acfc01a3fb13480cd23e982bc77136fcb20b7243d5d696",
+    "atlas/atlas/Atlas.json/passives/2427": "d306a0b19c68190b2901e07b032252260732df870135149e496fb5a887ba6a83",
+    "atlas/atlas/Atlas.json/passives/2479": "2a7ba14ff457ee929dc4160b99248f3dc13a97b62b471745124bac6e379f9ff0",
+    "atlas/atlas/Atlas.json/passives/2691": "4d14bb710c46196c47a716c8bd3694bad921cb6e0dca6c2b1a56608d2d12d47b",
+    "atlas/atlas/Atlas.json/passives/3240": "9b17e5b03d4a01e5fccbe447f5b52a6cf94e6911202a9714a326ad6534974707",
+    "atlas/atlas/Atlas.json/passives/3570": "80e6e3ce9f840be0c71f2762a962beb74245d1dde017fe3dcf4f7dbc2ee35c3d",
+    "atlas/atlas/Atlas.json/passives/4050": "a5c905c1a4898e60d31080237ea29e49d699a6290edaca1ecb06c949df154769",
+    "atlas/atlas/Atlas.json/passives/4357": "3654ef4e5dba6a03e103895d8a7ac18a6ba95dea2a13ebaff543997191885b6d",
+    "atlas/atlas/Atlas.json/passives/4414": "4d3dceb4f75e86546807dd518d37aaaf579f045692c1c9bed83c48e6aa6a5fc7",
+    "atlas/atlas/Atlas.json/passives/4871": "33e00f4918c038a38d5f5560da388c2eed4fbfbd5b21623287daddb75e1f70b8",
+    "atlas/atlas/Atlas.json/passives/5401": "53209f2d38b2ff4cb5d28cee3942629f839f055025fd4be9b8a6259a5b23d3e8",
+    "atlas/atlas/Atlas.json/passives/5477": "661e709fe25affa51c04fc09fad1806737dd33e3d323911d9173a4ce469c4f0e",
+    "atlas/atlas/Atlas.json/passives/5892": "12650352d69149760c5d240aee64a6363b7f5ce2317800f673b1dbfdd23a3a10",
+    "atlas/atlas/Atlas.json/passives/5933": "873cd0ff62d5455420edd6386e378d531cb55149db349653fa278996c24d3eaa",
+    "atlas/atlas/Atlas.json/passives/6151": "c076dfc192819f88091ff92ae7026918425c7431d5511a1c4370d6d31b2543a4",
+    "atlas/atlas/Atlas.json/passives/6847": "e05ed205bc829b5b08ee9e916e17c1fefa31a3ef9ce3ad2c0f4b35cdd26a79d6",
+    "atlas/atlas/Atlas.json/passives/7074": "3a534852fa1cef05bf1a6f5a5378e5101b891f1cb142c594fd0b2fe71e950544",
+    "atlas/atlas/Atlas.json/passives/7110": "fe3ee389676011a5dbe544d05959e09f6555f5cc65ee7711ed7d501905950da3",
+    "atlas/atlas/Atlas.json/passives/7610": "4284976dcef6a6cbe66f67d7e13aa51b172399f9e433b8998072e58d8c80b990",
+    "atlas/atlas/Atlas.json/passives/8064": "eb0f0f3bb1fb2db3cfbbe609f00246d3a8c0255ea6b926c80ea0915fbcf54925",
+    "atlas/atlas/Atlas.json/passives/8652": "7481801ad392d0ee6c5569127719dac4902cb46a157c19d99c46c786b41b874a",
+    "atlas/atlas/Atlas.json/passives/9153": "1a321cf4d020713136aa2bf7449c4f8cbdd044d9e819d376e80f7edbe7a5ab57",
+    "atlas/atlas/Atlas.json/passives/9360": "24b53bc213a88bd223a8d86237f5b64b75263ed4ab13fe784e9b7a799e83fe01",
+    "atlas/atlas/Atlas.json/passives/9419": "28c5d6633e16935df55a381282fd8d262a5b6c6e5cc42a527a76467ee1e56853",
+    "atlas/atlas/Atlas.json/passives/9447": "1fc8cd52e354c0f3da76c595d33770920c25b60e39c8fc96861058ad55359cd9",
+    "atlas/atlas/Atlas.json/passives/9471": "6ce5e3aba434470b5f36e29bede92b473ef956547d3a73650a839d74109047e8",
+    "atlas/atlas/Atlas.json/passives/9667": "f71ac9fdfb5ac2fdae963ecb03d077d6732fff47b0ff86b8e4fdc172e8f6fdcb",
+    "atlas/atlas/Atlas.json/passives/9735": "fb1233c6713cfa1c9866d92ccbc3decde095e38e6856b6e60e258304fb2ef2d8",
+    "atlas/atlas/Atlas.json/passives/10544": "0015d3d3e577f4041b4b35ecb2d3fdfb831e4c68c8da2cb430ae1cc1e8e31b81",
+    "atlas/atlas/Atlas.json/passives/10745": "6f35bfd9e2b962c017634ae5999a552c608449eaddc9ec23d9dcd60a6aadfc0c",
+    "atlas/atlas/Atlas.json/passives/10793": "47de25c6ba9a787aa1552bb37f26275edb4d6cb9779ff50a031a532a9d129f36",
+    "atlas/atlas/Atlas.json/passives/10989": "ece0e46ee0c0b3c136150b2661765704f15f81e55cb5733e5572095d3a120df1",
+    "atlas/atlas/Atlas.json/passives/11083": "6edda706534eb29f2798c10b3ab02fbb44cbd5b806565daf1e7702006edbedb3",
+    "atlas/atlas/Atlas.json/passives/11295": "c1cf660a3d6c6a1c71c9342590132d3be38b2812a6358bdc4cb54d4916ab1c83",
+    "atlas/atlas/Atlas.json/passives/11918": "fd135de997a579391e83bb50422978d9a892764b08c3b5b39754803b36be095d",
+    "atlas/atlas/Atlas.json/passives/12042": "faf5933df4d90f131ea8e79287a2ae67602458a301f5b5473275b75cc9662d53",
+    "atlas/atlas/Atlas.json/passives/12090": "eb856576b3a187e8e0bb5202591af4fcf2225c086cf1e7c9bb670c724d8e9102",
+    "atlas/atlas/Atlas.json/passives/12119": "693fc0ad266529054346ee7539f4a031ded72f15ca08e6807f0a0c2351c41e1d",
+    "atlas/atlas/Atlas.json/passives/13222": "4c4ebda55564beca3ec5d5066d737054a38a435d996a8c339ca433da9787d3b5",
+    "atlas/atlas/Atlas.json/passives/13553": "61bca8864d2b224d17b356f92a533a3cd754fec85f535f88d6f149cd801be948",
+    "atlas/atlas/Atlas.json/passives/13563": "afc4dc00a6b77410397c96dcc0383da49b97505969b5965a2b413975eea3534b",
+    "atlas/atlas/Atlas.json/passives/13672": "20fb1211db11f78d648e8ff301ae8ad316f749aba47b4add52016581a015c311",
+    "atlas/atlas/Atlas.json/passives/13784": "4b118cb75d53f84281d1347408c034c15d8454d1dd7fb8f02af614093b59b98a",
+    "atlas/atlas/Atlas.json/passives/13897": "33fcc34280d275ef5743b13fa45310a6b5b85a455036da6414fe5c5023f89574",
+    "atlas/atlas/Atlas.json/passives/14166": "8d467099a7948a8ae496ad68ba3793a514b8e1e91b9edf3262c993ffdd738230",
+    "atlas/atlas/Atlas.json/passives/14255": "3383444a4117fcbec00a1118108343b952e7a6823194a8c9bdd13a8ae412f405",
+    "atlas/atlas/Atlas.json/passives/14472": "ab69038aab9bd900a43f5474a30994cc13b185b97b7c38d972f24f264ca40566",
+    "atlas/atlas/Atlas.json/passives/14731": "41e64ae394d9df74660be74c32ddaebbb3ebb27cbb09b125559f5da76d9713c1",
+    "atlas/atlas/Atlas.json/passives/14747": "52792e21d244bd62d4ec80cf4e320fdf2b7711c3b78c8641a1eb1e0af42aa055",
+    "atlas/atlas/Atlas.json/passives/14783": "fab0237beac6453e1c68d17194e32b42f7b3be6ded9523eb2552019674f48889",
+    "atlas/atlas/Atlas.json/passives/15208": "2012cd652ba92bc5f0fd484ec88ea9156051e283ad441f2bb6e8d01aa3ecc2c4",
+    "atlas/atlas/Atlas.json/passives/15334": "4313e7cc9355577b062b1c92d04866be3d3adbd5a8c992d3e9a15f5d2b324464",
+    "atlas/atlas/Atlas.json/passives/15391": "e2a8eb1441b82909d733874a652b4ce6efe4572adc9ac7c226b502307f0d5c53",
+    "atlas/atlas/Atlas.json/passives/15399": "7f10b7cf320deef8f6167162a8003c671f7518b5fe86e12b056297abeae5feac",
+    "atlas/atlas/Atlas.json/passives/15444": "86e08127ee7f24dd5716c0b7f5ba2bf2fd74d9c59949b1d3ae02bdc7f1a7ea1b",
+    "atlas/atlas/Atlas.json/passives/16035": "4772ab7d6cc4390a2a85833251214f6c74cd6bba79254f03682f76d621aa1c51",
+    "atlas/atlas/Atlas.json/passives/16211": "839f78ab6594f82f450e0f7db20e5a572e836a5abdfad9ca4529a3c2974b35fe",
+    "atlas/atlas/Atlas.json/passives/16378": "a879b4927c7d1027d9b242c8eb936edf68e343d7fc5409491493ace6d851cbd5",
+    "atlas/atlas/Atlas.json/passives/16491": "7f0e9363023c6b079ce0e44b6d46366bfba298dd5f61037cda6f8c4b9503ef74",
+    "atlas/atlas/Atlas.json/passives/16576": "9ace7b0be6538c12f78f63e0b03d82585cabf08c4dd2fefe706eb588a9dd8479",
+    "atlas/atlas/Atlas.json/passives/16758": "dd99c6fdde3c49b7259bc6a6b1f2f747b0c8e4eaa9d86e48b413fd90d4877949",
+    "atlas/atlas/Atlas.json/passives/16895": "e3ebe72f931b2016230dd92e8e4ef7660ddfd02435dbb99b5bcbe003fa51ee52",
+    "atlas/atlas/Atlas.json/passives/16962": "998eaf4784e1a371d49bc076117572eda8240f01a7638bd392bfb69fc8a6fe7f",
+    "atlas/atlas/Atlas.json/passives/17073": "be9340f9778ca48d926fb5a0322489e7d7de1ff41c1c92e0b6a96eeaea05c888",
+    "atlas/atlas/Atlas.json/passives/17096": "735cee8a4bd36410d23e03d82cbcba070a08261d2bdb738d52805b06a5b0b57a",
+    "atlas/atlas/Atlas.json/passives/17452": "45548bfc9e5e7536462c78d374b5d8a5f7637db0a08a436fe9d5240acbc77855",
+    "atlas/atlas/Atlas.json/passives/17695": "fb14f82fc88fc57fffa905b3efb8451c8c2374cf43cbbe7b4bf10c965755ca32",
+    "atlas/atlas/Atlas.json/passives/17779": "1ad32d7043a7124e5c47481abdaa0e95dfba35d9f940b183ebfb7c1f593a94c7",
+    "atlas/atlas/Atlas.json/passives/17995": "54e60d8b70f6f3fce4ba00616471155af5dec59ddaa4dcf21dea348f1ab8872e",
+    "atlas/atlas/Atlas.json/passives/18154": "a76d812addfc690455bd8955524d13d46a3bdd5b9e0a2127c76b3ea0e34f8d22",
+    "atlas/atlas/Atlas.json/passives/18339": "e4dbb92bbd516ddc0d4531d624a1ca75093916772c9d5190b142a35d3daabb60",
+    "atlas/atlas/Atlas.json/passives/18365": "ec2cd7bb2b04e167c573195bc75efc446eddc3675aa55756be8a22507ad1dbcd",
+    "atlas/atlas/Atlas.json/passives/18492": "dc8e8cacd28673a3cd9014fc0ef2fdcbd12cc7327232e44461fae72f3d0f3761",
+    "atlas/atlas/Atlas.json/passives/18733": "e7620a72ebbd062395fd0172e33077da9a74058c91139753ed515b1c51b82675",
+    "atlas/atlas/Atlas.json/passives/18741": "8947ed47f8a7fc869722383ddbea56180e35c4021bc358b2b81082ecfbdfbb58",
+    "atlas/atlas/Atlas.json/passives/18887": "19dfcec47ec98f9fcc304ecdca5da63a9174249fe4189cb51a0fedbabd42c9a0",
+    "atlas/atlas/Atlas.json/passives/20023": "b9a9b74ddf70782402994624edbed2d6cf44ab700abc53d1b598a6784c4f2aac",
+    "atlas/atlas/Atlas.json/passives/20160": "2e3fdecde98052882a299a97b4ef44eb326f072e36214188b6fbcd8de2b76db0",
+    "atlas/atlas/Atlas.json/passives/20223": "00d8a32b559118210518402cb3ddc2290fc4e0fa3cc3a2921476b0ae3d72b84f",
+    "atlas/atlas/Atlas.json/passives/20254": "838a0c199e48191072c1ef6f24f06144f84b4b9fa33591ef8f7c35d7945b1014",
+    "atlas/atlas/Atlas.json/passives/20479": "6db9226382e2f957785485f81ad98edd46dcbad976d0c63ea1a47482d38667e6",
+    "atlas/atlas/Atlas.json/passives/20973": "65fea6ebcdf5e87d0a7117e3516b970a62679cf99445743b0fd17a5bd05cabbc",
+    "atlas/atlas/Atlas.json/passives/21252": "941cbee32bb97e72acd3b75471d4452e231de1861c05f5b83868ffbb36533195",
+    "atlas/atlas/Atlas.json/passives/21420": "b3ac395d5deac63699c45304f7b197406fc3ca7ca44ae446308298d36733a09d",
+    "atlas/atlas/Atlas.json/passives/21512": "9d7561e33006a418d30351cc4aafae4a316e16b09dd0b6382116a2057ccbbd4c",
+    "atlas/atlas/Atlas.json/passives/21690": "5d2932806ba1f5459d6bd8472cafb99f3586ce3fa900bfff43c7ba3b41a99f7b",
+    "atlas/atlas/Atlas.json/passives/22380": "db6fab8dd41c40efe67b5db296555007ed5305a51285a2e8fda33ff421c07a75",
+    "atlas/atlas/Atlas.json/passives/22753": "e5c10cb0cfd4ddafb82e6061a51e4c760de91a462842242895a984cd8b91eb1c",
+    "atlas/atlas/Atlas.json/passives/22997": "9a27dda90c5de39f6e1efeb3c6875a97d39e9d80f850f88c94bd4f74bcea56a7",
+    "atlas/atlas/Atlas.json/passives/23554": "3369ebf5004174b7db23654dcbf0ca62c92985d256d582e6d04330c265629d75",
+    "atlas/atlas/Atlas.json/passives/23851": "0214427b3e5266a505655484add44b59403850b7ff96303836818b23db36eac5",
+    "atlas/atlas/Atlas.json/passives/24392": "c36e017c0dfa3bd8b72424ce0d2ce22338af0c90eb5213b20ccb1e1b9ba30350",
+    "atlas/atlas/Atlas.json/passives/24536": "ddf5137b91b7acfa59b5436ed1ed29c7d8e029c7cc47c4684de4cf2b816c8b75",
+    "atlas/atlas/Atlas.json/passives/24620": "a2fa9be15f5cc9d6dbf4d0abac765f8a5f22a31256864e07ade197e7cdcef8d8",
+    "atlas/atlas/Atlas.json/passives/24869": "ba09805bc1dc8c18c565c52116c1b84f65807fd9a3645449ad3117ae735c5fb1",
+    "atlas/atlas/Atlas.json/passives/24877": "4d92be539d6dea8e873624da19ba3a815e7a30ca8edf8a699d7e7cda7ddf6339",
+    "atlas/atlas/Atlas.json/passives/25005": "e4e588f308b3ae348bca1a523411ac25871667aa3dff39b5a1fdf49130b9ae53",
+    "atlas/atlas/Atlas.json/passives/25235": "642a75023f68e713c347df153764d74e31d20eff1f42b9418bbec21fd122e143",
+    "atlas/atlas/Atlas.json/passives/25339": "1498373e81caaa7c28a034f41a95676bedb1941b736a15bf248d8d3caf14be2d",
+    "atlas/atlas/Atlas.json/passives/25524": "6a09f7e1ebfa0da2111f91b94672de5a395c49341e2c7e034d7b86a248275c70",
+    "atlas/atlas/Atlas.json/passives/25547": "64ebd3b44aa2e33f3bd8d173e13d77a9a842ced2e31f6d8712fa6491e241d156",
+    "atlas/atlas/Atlas.json/passives/25571": "6503991d0e420e106c27c988a918f1d71e60c438919bd89688672361db2a3d35",
+    "atlas/atlas/Atlas.json/passives/25703": "befdd3c6033826c10b1f9cbe37482331079fc09f8f88fe9a3b92169e7a855190",
+    "atlas/atlas/Atlas.json/passives/25768": "e964b86e7e716c90cf945a70508566975c6596e1b7cc55da6ffacb10749e7a44",
+    "atlas/atlas/Atlas.json/passives/25844": "3e0973c7d5270db120e097062716b989a1c4cc821500576e485f6ef43e11355f",
+    "atlas/atlas/Atlas.json/passives/26077": "c7a60c102c1e405eb3f9c5b25b8b2c2235981d70973abe149745feab702878c7",
+    "atlas/atlas/Atlas.json/passives/26230": "343cff5473fc6d9db95909b1c72efb72935cc8a2c18cf8ca0fa383501d2425d6",
+    "atlas/atlas/Atlas.json/passives/26306": "3dbf2b200db156d9339201d25e88f9e62d77b36adaacf1ceb18e4f715dee392f",
+    "atlas/atlas/Atlas.json/passives/26375": "0909536af5c55ba9d6bc402ef58e93222b7acc314922dcacb9518b29a140a02a",
+    "atlas/atlas/Atlas.json/passives/26531": "83cc730a16711d9abfa6c6525ee742e6206263796badc5d2ff67a439012350d3",
+    "atlas/atlas/Atlas.json/passives/26782": "0aaf12f6de4d9528a40d692639a116b51911fa8862c501014da9148e65b40932",
+    "atlas/atlas/Atlas.json/passives/26988": "ea936a1762ada7a627352461e423be963e48520fdd790b9d9002c8e410983a77",
+    "atlas/atlas/Atlas.json/passives/27231": "4cfc9f87bb36be10551489c41c09d6c9dcc4bb60d22d92e4cada384723f0424a",
+    "atlas/atlas/Atlas.json/passives/27588": "35e8a9898221f7869a07e5f980e10c8122185c88cd98216ce40de999bcd4930a",
+    "atlas/atlas/Atlas.json/passives/28090": "0eecd49555fe657fc2cb66b398c9cbd049c9fc29a6a86c6290882c3c08a1ca14",
+    "atlas/atlas/Atlas.json/passives/28372": "40bb9c0336ac3acb2c5545d2fbae68a3976e5990e690b08f6101fc2de5b89291",
+    "atlas/atlas/Atlas.json/passives/28472": "631194452e4d4557af7382bd0528d5e6f4f7026a79ae3294cd7e2bff9cdfea36",
+    "atlas/atlas/Atlas.json/passives/28712": "d720f82eb5ecf9cc8053f36e2b591439ff51bfab16c65bd747db10b24b712fee",
+    "atlas/atlas/Atlas.json/passives/28832": "4c23676fb6c09ad0dad4ba0667afff4ee9eeeac4163872454cbc0b1271189f5c",
+    "atlas/atlas/Atlas.json/passives/29154": "25718b9069583db743bf7036d0e006b8832f107323de4a568dcd6a1b1b669bae",
+    "atlas/atlas/Atlas.json/passives/29194": "11da8e453b509d3d033996b05d56f2fee22412d8198dfd5178baea2580ec0074",
+    "atlas/atlas/Atlas.json/passives/29245": "a46a14b74ba59a254107c9440f2dbf8c22ce0b1260cadf6d59845aa2a2265d91",
+    "atlas/atlas/Atlas.json/passives/29987": "fb52dd77b8ad341f95cd44e8c9fe7fe7b4e50aeed760f3ce9667d28919e9e45d",
+    "atlas/atlas/Atlas.json/passives/30270": "de00f51a7a1bbdeb27373ba37f276f3267043395969863599d88a99ff238fd5e",
+    "atlas/atlas/Atlas.json/passives/30679": "6483b6439087934f2bbbf29b1611894142bf5a807ed27b3c2690890a0b66a09d",
+    "atlas/atlas/Atlas.json/passives/31048": "e8cd1f6a12ea6b36edce9bd02da11633e2ab16bd96e3d955a4f5e63280b034bc",
+    "atlas/atlas/Atlas.json/passives/31156": "1fad8630333f09ccc6c6c8380e41254f7237100d838edb9da04b2dd3cddf38c3",
+    "atlas/atlas/Atlas.json/passives/32210": "aa236fbf0090f54da0beb79c53f6404d21fdf164d3d3c5ade42503e4c0cce026",
+    "atlas/atlas/Atlas.json/passives/32649": "61280a9496c9b80a62e7701fb8946bc03d76af49ee71d3e9943d23c5d525fe55",
+    "atlas/atlas/Atlas.json/passives/33009": "97452d8cbf1c66a13455c8c2634f22a924dd669b2e5593f9d504863904e93bc6",
+    "atlas/atlas/Atlas.json/passives/33010": "bc58c0832dfeb4e5fb9737f66700fc395f7c40a8e01d7ed44ab0691dd7df8294",
+    "atlas/atlas/Atlas.json/passives/33248": "4be8aade82053b6b35a34172459d1c340ac3f78676885fca970ab51e64f751b7",
+    "atlas/atlas/Atlas.json/passives/33554": "33f7c270617f86794473de8e8cc27792235a470e1554a7285c65f20d51145fdc",
+    "atlas/atlas/Atlas.json/passives/33910": "0cc76d5334d3db557886732d8a8ad18a7793c06a8eb2cd4bc01d969423f83658",
+    "atlas/atlas/Atlas.json/passives/34344": "d21c9c5b7076d0febd00399cf8d813b904a2cd5dc724380d45c8b9b1514197c3",
+    "atlas/atlas/Atlas.json/passives/35272": "3732ee9fe3b2a9078db94adc1d9ccaf9446c3bd8bcfe063be4fd22940a624d4b",
+    "atlas/atlas/Atlas.json/passives/35292": "c543047b2823b459e069720ae4f6d9599e30bc039f94899b5d0c2ede6a0d8e3a",
+    "atlas/atlas/Atlas.json/passives/35469": "608e8d310f49d722aacc03ead9a239712fc899c6e970c5e7205526baa0147d22",
+    "atlas/atlas/Atlas.json/passives/35619": "9b46e47439d1c81b70702ce7ed88bd3020bc43360be87db6bab1ff822848ef89",
+    "atlas/atlas/Atlas.json/passives/35678": "464d2d20cb9205629c03a8496db70de94c968fbf0b313177e282a20d052369e3",
+    "atlas/atlas/Atlas.json/passives/35886": "37f8f53a892a60ac5734dfcdedeae733bc50a26613d21435701f4f74ccf8d7be",
+    "atlas/atlas/Atlas.json/passives/35968": "5e729cd344ba8be47781dbf8346a0f7c794885480072e308fb157069a1c2de02",
+    "atlas/atlas/Atlas.json/passives/36527": "49805ff78a4747a149bf71387ff8f61a9978cbc22b54fe553e5a9c61f1f3615a",
+    "atlas/atlas/Atlas.json/passives/36773": "8e4984effbf4c7d4944f6cd3557fb3672f638b10c032c6bf3f78104da73ec2db",
+    "atlas/atlas/Atlas.json/passives/36793": "5fff136870377936f59af185d4975876663c2d90f70b878b6c61c4c9079e2027",
+    "atlas/atlas/Atlas.json/passives/37138": "bfc7e04addf479aa80fe938ef10d6a64bebc8a2df1b9471aa7b62d4a30bf3727",
+    "atlas/atlas/Atlas.json/passives/37467": "b0838dd2f2c915c8aafc0fd98943d0b3d116f9db919c1713b729c77a50db69a9",
+    "atlas/atlas/Atlas.json/passives/38378": "cf776d0937cab68272fd64df609596409d6d2894297959edab3a7bb03ddaca2d",
+    "atlas/atlas/Atlas.json/passives/39054": "e9ec6137fd220606e4dee339080b73c7573cd1066a3cbc9deff732188567340b",
+    "atlas/atlas/Atlas.json/passives/39067": "74abaf267b32af6f010b45b13c658d7faa1d349ce23110dbc6d4ffa1e896d5cc",
+    "atlas/atlas/Atlas.json/passives/39487": "5dcf72ebaf401a48f925cd73eed10b19cdf92605c4fd8dbc67806342979b06f7",
+    "atlas/atlas/Atlas.json/passives/39508": "7c94766d7550ef3e71a59886f76eef9f27a76d535597cfc2d45bd143e671651a",
+    "atlas/atlas/Atlas.json/passives/39561": "c71ffc6136f5bc4fe4a2d107cc0425d8919231ad9a27835133888044051f8039",
+    "atlas/atlas/Atlas.json/passives/39795": "9d6736162293cc81e63277c079a102fb24e8b2c62c4b8527ec1f887f58dba608",
+    "atlas/atlas/Atlas.json/passives/40290": "0712ebe7d9a422592620fd2b087646e2b394507575d53b523cff4011333195df",
+    "atlas/atlas/Atlas.json/passives/40563": "6ada2f3a92066c32d410d13aec0360bd432eeec6f7a8884f74a1094ea76c27e4",
+    "atlas/atlas/Atlas.json/passives/40651": "be5b05aec09fbe38ea60b9588d80eba760d734281bbe7a77e37e0737693195d8",
+    "atlas/atlas/Atlas.json/passives/41045": "d044041e1f7ed446136309080ccf1b33d2da6ab3928759b22dcc1f2610102054",
+    "atlas/atlas/Atlas.json/passives/41094": "39d126a5f9bf019ac451bf610e7de3a01bdeb4491282ba89d2d575df920461f1",
+    "atlas/atlas/Atlas.json/passives/41113": "e9e5f69ce2e57cb1a12de8cb4119b8312c8f0267683b600ac711c1b3dabd82b4",
+    "atlas/atlas/Atlas.json/passives/41292": "63e08466af851c7649e54873263eba618c905afe2fc7263006981ede71970cc2",
+    "atlas/atlas/Atlas.json/passives/41515": "e6746a11115a26ecbca64ac039f1d9751aeaa4c2f6228af22a2e0e2286bd734f",
+    "atlas/atlas/Atlas.json/passives/41958": "e5b44746fdcdbaf72569addfdcebbd0603df52d66990215c2ff1539114af9380",
+    "atlas/atlas/Atlas.json/passives/42673": "45ce464a4750229fdb1810fa658727cb269b38b0f9cae63abab6802622884e33",
+    "atlas/atlas/Atlas.json/passives/43159": "0c2e865e90bb15a6b9f12a160789d8aca41b9cf4bc5f0963553dbdc6c772b15b",
+    "atlas/atlas/Atlas.json/passives/43314": "3b29d040e72688cef623d5d10ce6add3b81072b880e8a1f6368a677e313dcbd8",
+    "atlas/atlas/Atlas.json/passives/43434": "53a92021d78d021f81652b172ef3907e5c0036ddcb3d9bfeeb2d146b5b029acf",
+    "atlas/atlas/Atlas.json/passives/43672": "495b0d13dcbf654a0253bc6742cd686f37480add8e01c341336adee387453cfc",
+    "atlas/atlas/Atlas.json/passives/43912": "994144b3a0a9c7bb3e90766fb65689666bb1c511d8a3dbd06bbff72d24c554bd",
+    "atlas/atlas/Atlas.json/passives/45387": "f6dbabd7a878ab0f62fe583cdb821ba7b184d94c6a7cdf63df82b5776b7ed56d",
+    "atlas/atlas/Atlas.json/passives/45535": "b9c0bc9c1c040667f10fe4a3b6df3b71d4ad55b34bde4daf66c2f2d72d97e02e",
+    "atlas/atlas/Atlas.json/passives/45795": "cefaf5ef7ab5453638880a38548a9b0e43473faf1a8f9b8dbf1c6c09e505953e",
+    "atlas/atlas/Atlas.json/passives/45796": "990be3041079ccb0ea243e91e1ce6b9f519519111c3543206d435e959deefe78",
+    "atlas/atlas/Atlas.json/passives/45829": "aa72df83c0d19439e6f63e2e0022779dafd3633fc9dd58b7dfb021a0f52dc835",
+    "atlas/atlas/Atlas.json/passives/46056": "912338a8b27f86872ee7ad44da22b2965ba37e83f3a36867a4fd7f552048de24",
+    "atlas/atlas/Atlas.json/passives/46509": "fe519f7b578c8ac34b41732aa5a97ebe583650d486d343db037872b8efd85c0e",
+    "atlas/atlas/Atlas.json/passives/46849": "a459e9d3e49fa8874b5eb04ef719a978d0b15116afc94a8dcae43e7ae094e013",
+    "atlas/atlas/Atlas.json/passives/47144": "41bb8a9796d2ad06c79f62df5031ebcdc66f5792bbdc16d2885de9c64a99230d",
+    "atlas/atlas/Atlas.json/passives/47296": "208e36dd0d10cec683c273631fa6adff2fea57bc25f58bf3edb4c317103728bf",
+    "atlas/atlas/Atlas.json/passives/47355": "53e1d8296b05f5420873aa7c629de2a430866d9eb8bf4b54b139acf1d83df390",
+    "atlas/atlas/Atlas.json/passives/47897": "bacaf4d191a5fc0f74e9c5824b75da4a6473b7f791ba6357ac4256f661f0d70d",
+    "atlas/atlas/Atlas.json/passives/48183": "1f4f3057310c3cf78a24e68abb601f28dc357ded507e29ad1d4c6f83771f3c35",
+    "atlas/atlas/Atlas.json/passives/48255": "4f2c0c9d88d39ca7e1634333ac202a5baf1e1005e86b9361af41e503e16e3c19",
+    "atlas/atlas/Atlas.json/passives/48293": "d8c85215c1f9a0605ecd3e18806d99713680c43087cef28d719ce406b8b836b7",
+    "atlas/atlas/Atlas.json/passives/49430": "c6df9d6dcbd7d497d9636c71a322c511e2105af2fd6bd8bdd9e4fb41f8eef33f",
+    "atlas/atlas/Atlas.json/passives/49887": "47ae156f907878b7f58f7891a880f99765b7f0b8014614a4c7e7009ffd5204e3",
+    "atlas/atlas/Atlas.json/passives/50279": "3c892df80c14e8f6db2c9a8e34321b889b56544b70579cec229b37dd75e6b686",
+    "atlas/atlas/Atlas.json/passives/50623": "7b1533f8fc996c1a3859ff155eee22224c4668488026f5dd7e5746a1c63c8365",
+    "atlas/atlas/Atlas.json/passives/50672": "c49f9075a7fe2f8ff2a9b603b93b0b33745c089dae96c3003a983275582c91e3",
+    "atlas/atlas/Atlas.json/passives/50796": "2f5da1a24c26e9ce1646b101beaff87374575892bf3fc53d93920b10f46a2630",
+    "atlas/atlas/Atlas.json/passives/50899": "e450c8df34c23a16c0f90b2cd0ebd8f89454b6ea6ee1532762263ebf4ad97efb",
+    "atlas/atlas/Atlas.json/passives/51877": "cc9e3881b90a85a1968ac33ee1c606a8f5862f8419bf06a5d2c05cd25a1ceb79",
+    "atlas/atlas/Atlas.json/passives/52081": "09bf21c52a0ddf196e7db6c4468ca6bcb0fffb53fe171524d6f859b6015d2715",
+    "atlas/atlas/Atlas.json/passives/52474": "3c1d9f6bf3ab7aba52b54cf0dfe639a7823e4be6a9456f96ac9483d0ee18fc0f",
+    "atlas/atlas/Atlas.json/passives/52475": "583344082d1100172f46affd12c52344176ae36052b4052075e9e0a8155eab1f",
+    "atlas/atlas/Atlas.json/passives/52664": "9b07fb3135e207b00c3857b547328df146224227aaab1233288e31cfb193d58a",
+    "atlas/atlas/Atlas.json/passives/52868": "cedb20ca89d6be9b94e2297f8f2c1593e3d4efd946c81519158246724167bacd",
+    "atlas/atlas/Atlas.json/passives/52933": "3cd5c011d8a2da808a62ca4c2833fe1998a57565f29d319fbedd1c609fcc836a",
+    "atlas/atlas/Atlas.json/passives/52982": "d0d7150927ee9fb940e823e5b221e7286204830f7278876cb28f87a56c3deb65",
+    "atlas/atlas/Atlas.json/passives/53033": "9b61a47658d0609322baa2592badb8df19e201e48c80bb70788b83f04f1cf675",
+    "atlas/atlas/Atlas.json/passives/53148": "eb77dfb7752c747fa2f811c21952c024e86cc0c5078844553d2d77aa82c26731",
+    "atlas/atlas/Atlas.json/passives/53248": "8987edde44fed10bf14213c854c87c504d2896ea38249526467a44a7f1d482b5",
+    "atlas/atlas/Atlas.json/passives/53343": "bf54577c5a0ec62d00c1592aca55e5e5adeb81da080340fe7d2928fe4380ef1d",
+    "atlas/atlas/Atlas.json/passives/53378": "7f23aea58e4e368feb61691a41ac99146135940d605049062bb4e6e7b87ba7b3",
+    "atlas/atlas/Atlas.json/passives/53394": "e7af63ca1ae2fae06333d3509b6166be3544739b33fbb4b4041bbb7551e018fa",
+    "atlas/atlas/Atlas.json/passives/53605": "8b988a6d430786a196a63cb57d74ecbe832a3c9c4c9dcdeb62e14d4bb40ed473",
+    "atlas/atlas/Atlas.json/passives/53609": "b1d1dbf81a400951f9bda591ef674e6685d9fd4b1cc1aafa105be6701230e6e3",
+    "atlas/atlas/Atlas.json/passives/54111": "dfe4e30192114392e8c8f5d869870f45aff07e8fe580fabab68c8a086d8a01f2",
+    "atlas/atlas/Atlas.json/passives/54245": "a242f6425fa29955ea16de99b0c513f2111e8a8faede55777d96602396a5ac05",
+    "atlas/atlas/Atlas.json/passives/54341": "17be4329d7d53194c8d0e554a7fadf8254e788f058bde4a2c5bc9de180c181f1",
+    "atlas/atlas/Atlas.json/passives/55157": "184cd96c5012e9e90f6106de7c6307d321e97fe7bdf8c9a1af802482bb0087fe",
+    "atlas/atlas/Atlas.json/passives/55251": "f0b8f1915a7b5f717146bf49138f91dc165ee4d4e1d624fac3a0c063e6512479",
+    "atlas/atlas/Atlas.json/passives/55418": "a206afc9ef12d303a772a0b4665544b9e1d63c4ca646d308cc82d77f84c1a72a",
+    "atlas/atlas/Atlas.json/passives/55675": "f62f7bded54a96a59935eb1f50aa6e8291f271c00f8803e3206ade76a4b612a4",
+    "atlas/atlas/Atlas.json/passives/55797": "2720a3b9d343bdb5ec824ee7e6cf0522d8bd6a55248a82f6ac5de70f257bedcf",
+    "atlas/atlas/Atlas.json/passives/56019": "1cf734a94dff73f4b1e0ac2dbabc46d1b2d54012faa74459535445c0f81f78d8",
+    "atlas/atlas/Atlas.json/passives/56053": "1f092f65a53b33a74d0a8128db9aa1c0b55d65a6b1d7dad86268f85ed6189778",
+    "atlas/atlas/Atlas.json/passives/56321": "defaf8c264dc1bffea02a34537913a3a86a43f9fc792efb418426a2260c9eaf3",
+    "atlas/atlas/Atlas.json/passives/56566": "ae0dbc1b576b7a084c3836011618e81de35126780a483de175cf6c2a85c577b8",
+    "atlas/atlas/Atlas.json/passives/56570": "f42d89ae4d5dd26c95f1da4db3dad3db30bc6013ca20ff093d58e2d8e1d291e0",
+    "atlas/atlas/Atlas.json/passives/56668": "f509916f12b4b9af6d54426b6657f58d8ccab1186c1d1247b3f426cf574f6aec",
+    "atlas/atlas/Atlas.json/passives/56804": "dd9c6fca2f548dcfd10a5373c4af357c65bedea243f50a9b069c174ef99aa75e",
+    "atlas/atlas/Atlas.json/passives/57107": "dfa0dfa0aad8bfe0b552004d74366decf2504e9c1d0dca85e0301ff3bd2ec76a",
+    "atlas/atlas/Atlas.json/passives/57157": "2d2870019e5d5e9cc849c81d5ba0370eac9208f599ad8fc1773a7f14c87f8214",
+    "atlas/atlas/Atlas.json/passives/57514": "981bb229883a59d1935d0d476689de1b9e4b74b88578238d6a9a409a7ac75233",
+    "atlas/atlas/Atlas.json/passives/57558": "99a0dc0cc6b2a7359e742d2d8674d235df2947bcd3c156308e17cec54377a154",
+    "atlas/atlas/Atlas.json/passives/57669": "531f1e62b43171ef9017706705127ab67cd55ce31e7f6570ec0b81adffd61fed",
+    "atlas/atlas/Atlas.json/passives/58273": "c08366982a51d4cde884eb96647e87d01ea17fe1556beb0f8b74a46b2bdb7530",
+    "atlas/atlas/Atlas.json/passives/58461": "ba57b6a94a5cbd928e1ecbd560aa5b2a4fb69f8a6760b758dbe39ede8f970dc9",
+    "atlas/atlas/Atlas.json/passives/58666": "9ea66da074d3e48c479b579eb7d3b7b8f22831bd8186da821ccd11071369bf40",
+    "atlas/atlas/Atlas.json/passives/58856": "1de68efd033267643547df7b3a13a27031f8be5471943f91b7ecb6624e1f3872",
+    "atlas/atlas/Atlas.json/passives/58867": "66ba8539a332f65d0f3a10a3fe1217388056aa9495f4b0458f49ee54f5102ddd",
+    "atlas/atlas/Atlas.json/passives/59620": "675484ee26b6e6520868d564e8e61ad3c93aabbc1e35337692ec906001092091",
+    "atlas/atlas/Atlas.json/passives/59654": "f47a71b67b46091f040c17e5290fa911e1135e25d6bb2db38bcf6e5ca3b7499d",
+    "atlas/atlas/Atlas.json/passives/59707": "5cc1e611c26ba6fd1ebff59d0ea497b8eee6b2c926b55bfab73351a7241d531d",
+    "atlas/atlas/Atlas.json/passives/59726": "dca22c72678831fc47beea97e7aafd9e227030a268d7dc93b0041ecc955a20fb",
+    "atlas/atlas/Atlas.json/passives/59874": "86b3d31bbc481ac03d4de82f6a0e0ac1befc4d42dce5aa73eaa02562a0d8088c",
+    "atlas/atlas/Atlas.json/passives/60870": "ac5bbf8dfcc2a64fd12878f8c989ff10f7dd461ed8353d84d2a4264a51d1a0b5",
+    "atlas/atlas/Atlas.json/passives/60900": "bff8de6d2d55dd0be9ad4983d76ab59f25ca89a168521b630ddb148779bf0ab2",
+    "atlas/atlas/Atlas.json/passives/61491": "f639f0877f481e88648450a09a9cbc728f5bb12a4f007f9bf63c8d30c4af5183",
+    "atlas/atlas/Atlas.json/passives/62042": "a75b001116dbd4c9d9c7ba26a392127da2f3dfb44073420695302eebd9b8ead3",
+    "atlas/atlas/Atlas.json/passives/62081": "7a17699acac100804dbb7cdb16d214ccab9bb792502c08e4db3dd1f06bc9be23",
+    "atlas/atlas/Atlas.json/passives/62149": "3e371af8344fa701f32d235c5b35719ac284830eb6439fdb93c307dc10201bbc",
+    "atlas/atlas/Atlas.json/passives/62361": "a8ddaeffece7e262c4522883da717eb74d59c1da3498f4a7602b19f74aa6280c",
+    "atlas/atlas/Atlas.json/passives/62418": "d47cd7368937ceaf3b593c76454c641f17490f948e560d57c3e50b32485bfa71",
+    "atlas/atlas/Atlas.json/passives/62471": "1caeb8e689c69f987d3b51f7cf2453ca1b7eb521618884412e3b3f7b2e4da1f8",
+    "atlas/atlas/Atlas.json/passives/62548": "7d92c62f9c8cdd9acefdc2a9a7d658afdf20de69631d80ef2595339595ec1bad",
+    "atlas/atlas/Atlas.json/passives/62587": "c5c6e76cc65e68d44a612a836704c0d585af9242c27021fe04f88a7a212ed260",
+    "atlas/atlas/Atlas.json/passives/62606": "444d04a16c89e65e5c2d0e16ca3d7e4b8e2173137e8657c8b4d3f70bb76c1d71",
+    "atlas/atlas/Atlas.json/passives/62781": "1cb432fa741ca9da2b72a11e9b63cf712701c3aec5ca6f731e0f3085426b7a47",
+    "atlas/atlas/Atlas.json/passives/62860": "7848c62f0f989c6a115dbd978a5b75f16d7c8c8a6a5e3e1e719db26be0d7f27d",
+    "atlas/atlas/Atlas.json/passives/62943": "4b78f71fece495f04ebecf95e8e22cfdd27a3376e247a23214f00a59b3e9fa38",
+    "atlas/atlas/Atlas.json/passives/62996": "f853eb0efad8fdfda95c90aa7a364052bd4c24f9a736c390431c5560851d8739",
+    "atlas/atlas/Atlas.json/passives/63159": "92f29ced5ddecb6c2efd73f5389d09f9245370fa92c991b0c4660288134e3a10",
+    "atlas/atlas/Atlas.json/passives/63183": "7b76eddaf3e39811e8f5496fe2f713154c92de063c95ce1cdb5573a882369096",
+    "atlas/atlas/Atlas.json/passives/63227": "dbe271536f68f0ae3a38db85783ea8f2814f74608226695212ccf178a4c18671",
+    "atlas/atlas/Atlas.json/passives/63372": "5951d92a9c7f42fba63a6ef95d18c84a591285037227e4b17a6d06cd171c6727",
+    "atlas/atlas/Atlas.json/passives/63540": "5ec0f904d8592d8cc883751253ad5e5cd92adc99c1f4749b5167f84ac9aa15ff",
+    "atlas/atlas/Atlas.json/passives/63809": "c01db79ceabf8548c9b78293e1e6af1e80fe921a7d674d67e56afd23846144a8",
+    "atlas/atlas/Atlas.json/passives/63810": "9824730b43a019acf7534eb08becf2924ee17ce0eb2341d116efa48ef60c9bfb",
+    "atlas/atlas/Atlas.json/passives/63846": "36e468a3e48a60919ff1b4a53e725c4fcb2ffc83bdeebf47cce6400aa66f5124",
+    "atlas/atlas/Atlas.json/passives/64039": "3a9463a3d993ac94e58f799450b7c63133000f45c17c6f8cf43e6a03e575f83b",
+    "atlas/atlas/Atlas.json/passives/64253": "2f1f57f63abef2202a8872a40963d4c07186c51e9f70dded239ce3bae0ea168b",
+    "atlas/atlas/Atlas.json/passives/64675": "c4564ba56467bc30e114cba489786f6df6e3cf22018f8a85442ebbf595a66404",
+    "atlas/atlas/Atlas.json/passives/64838": "83dbb72c7501b015e8dd3d5cfe425e0870abc827cb69bfd4fc82f0ccd2964449",
+    "atlas/atlas/Atlas.json/passives/64878": "3357ba6f46a2f49009b35ecf03146a461e1017245ea968061cdacefe4555b097",
+    "atlas/atlas/Atlas.json/passives/64959": "20238348e7433abf9bbce340d6d4ea76aa3b41dc6566093c2ef0cf12a8207280",
+    "atlas/atlas/Atlas.json/passives/65378": "5f0bafff3cd3aa75572f5cce5280933b941cc2353b640b8ed70cde805cf0a312",
+    "atlas/atlas/options.json/source": "ab1d3535d5d305ea808131f505b8e14a9b6c8818348989ac8bcd827e8606d2a3",
+    "atlas/atlas/options.json/nodes/182": "912ad08a13b5f67bfa8635b0d4452642f6d32a90468198f2b43b95546dc16a53",
+    "atlas/atlas/options.json/nodes/379": "8dc626768fea84ee9986128212988329f2961b8cf1756c3958cc5d1e49cef082",
+    "atlas/atlas/options.json/nodes/717": "28cd2155eb7567d23d680f94f4c2376cc461d1ce93682dbe0bfc691f42356490",
+    "atlas/atlas/options.json/nodes/965": "4a308ee4be4b6e684ee3bb56081230b27b97bbaa2026b00a6734dce24c30bea7",
+    "atlas/atlas/options.json/nodes/1242": "4c8fb668fd27ed12915a7c71730a838f66c83183aa86d7d852c41adce6d52681",
+    "atlas/atlas/options.json/nodes/2427": "9b9e1e461344c6c7054dd709c0807def2778e01d89553048d44b1f7c26b601e4",
+    "atlas/atlas/options.json/nodes/4871": "18d326f28855b8b792732b6755d8451994ade8ec48f3602d17cac5a4297759c7",
+    "atlas/atlas/options.json/nodes/5401": "749ee9ccd936717472c57cdd7494ff141bf746f72d53d12bff23376a054df623",
+    "atlas/atlas/options.json/nodes/6151": "8309edc45efbcdefc6e648e3df16e1a007df415f1c6b09b4e2d48058ac9bf0ee",
+    "atlas/atlas/options.json/nodes/8652": "38bd7507c450ad8d4cadd68f908383d39acb142031b7c1ce9bb58fcd4953167a",
+    "atlas/atlas/options.json/nodes/12090": "5e4871dd33b9a61e2d083bdfd189bd07a73ea710641664c1d55fd58f29360464",
+    "atlas/atlas/options.json/nodes/14472": "dca089898eeb31963aa62b9e651a19be2fa40ddd8cffe0fd2846909311e4ab7d",
+    "atlas/atlas/options.json/nodes/16758": "9253bc50eedf0f84bd2f59d099a368c9776e16a892e977c8d508f831674c28a2",
+    "atlas/atlas/options.json/nodes/20223": "df450604df92c1b540dc881d16d3ec7a818710904ae01ff3c0de47383833cf39",
+    "atlas/atlas/options.json/nodes/21420": "9189c7903b7a139468e531654d80a31615986a97fda1b94822cf28d70e88545e",
+    "atlas/atlas/options.json/nodes/24620": "c00cded97a6237db155e53ec07689462e460825e8723fc78f1bec9bd513baf85",
+    "atlas/atlas/options.json/nodes/25524": "6e897cec6239b46593b4291348a86583e263b94c7f366cd38ebe887907c2fbbf",
+    "atlas/atlas/options.json/nodes/26531": "2f65017393279f9b77ec1d193ac8bf371c433b77848a7c5bf6af304c1ff9e198",
+    "atlas/atlas/options.json/nodes/26988": "afee76080fd219d6b84c112cb6c7e98af74db45fed7eedb060c58ea8e67d735a",
+    "atlas/atlas/options.json/nodes/30270": "013283379d185a569400a06c5944cad4ec3043d657b9a5ca70e30f9ad1b55f7a",
+    "atlas/atlas/options.json/nodes/32649": "0dbeff0a2bd4a29fe38c2374d1b5ec9e675759bb28294426e27dd39173ca5115",
+    "atlas/atlas/options.json/nodes/35272": "5df69e03248a0d79b7bbeb333338a8be5969b9ced140a5445a5693ae523af5b2",
+    "atlas/atlas/options.json/nodes/35469": "fbf476df88bba0aa696f6e9fe3810fe8ffd8cca76eab9d68089a559b250eab21",
+    "atlas/atlas/options.json/nodes/35678": "cc8cc839caeafad7ce54d35eafdc5efd0b61683af275d81c828a5e3ba63ec090",
+    "atlas/atlas/options.json/nodes/36527": "d4ab2f6bc5bc016b36ef2a70fbbfead5a068785686ae70d037ab695f0e9ec325",
+    "atlas/atlas/options.json/nodes/39487": "81a003ff37f25e39813e04ebc1e912454390a537bf26a1192cb142eca869fa7c",
+    "atlas/atlas/options.json/nodes/39561": "e1c07d4c5689883f05812bb0a4bf4cdda82b1bd568fcd228f2ea2bfd666b22a2",
+    "atlas/atlas/options.json/nodes/39795": "11c7aaefd5c9e5507a0d6c50fc583f453556059cefe4d96407fa26e7828e9a7f",
+    "atlas/atlas/options.json/nodes/42673": "6c0fa47ab3d6b947d7602e3784ae6648b7c1340f1967a797616e157fd129f96e",
+    "atlas/atlas/options.json/nodes/45387": "c0c5115a8ed4f076160cdfd97596f67784a55583db5a412a0cb7f76054b579fc",
+    "atlas/atlas/options.json/nodes/45795": "54dbe15c39310e3a8ab5e8c3c80ec4390d0311166f7ecd4863fdcc8cb80e373a",
+    "atlas/atlas/options.json/nodes/45829": "e67a8cb2b0d24c1b1a22d1c7887d1befc8dc4bb421af113bb59bbc58e631054f",
+    "atlas/atlas/options.json/nodes/49430": "20742f3496c90cca7f2c87be47c0ef9700acba13739e33079312f709328f39d1",
+    "atlas/atlas/options.json/nodes/51877": "0c9377556bc6f1dbb3442f534969d593fa226a0a46dfd67fc7f82300378da7be",
+    "atlas/atlas/options.json/nodes/52474": "0d314ae21da5e73765b41c1ca6caee6c0a7bc57f3d4f9d6b98d6d4123035c8bf",
+    "atlas/atlas/options.json/nodes/52933": "f52303b15aeda0cc82ec69ca9fe105135a1d36ebc91bf767f4824004f6acfe10",
+    "atlas/atlas/options.json/nodes/54111": "d9094d1ca49ce42e5d2be89131bde42b7c3c68ac51332f53510a1c6f5a38c099",
+    "atlas/atlas/options.json/nodes/54245": "6bdcce0fb9da695bbdea5daccb126800a938c8fceb59b7c9c666430b7fdbbf4b",
+    "atlas/atlas/options.json/nodes/54341": "417079bc3fce05ca6c24b58f23f5e53403fc9f3c1b6d42fd87775a8c8c7ba544",
+    "atlas/atlas/options.json/nodes/55675": "892ed4eb24a1d5a96540c87155ddd3c88e8351dd98e5d949307977e7ca1dee0f",
+    "atlas/atlas/options.json/nodes/57514": "2a3bed4fc6303e45bde13dce6912d62ff21b4a4be99f1c59d2f3a9e4bba3e764",
+    "atlas/atlas/options.json/nodes/62587": "3d2290ee93dbf071b94fe3428add7312e110979fa1eedd60ba94dd3fd2257cd9",
+    "atlas/atlas/options.json/nodes/63810": "11465577e2e4a7e833e7b0715c4712afa1d5f9e15f9ff34263a8c586d1313550",
+    "atlas/atlas/options.json/nodes/63846": "e5ebd9f7bc83646e171c494748242bdd113cc5f23e6fb4b55059a8439d54b413",
+    "atlas/atlas/options.json/nodes/64253": "90b631957e45d728a8167de3cc8c94fc3dde337ff2c3758d0491db4288a94cb7",
+    "atlas/atlas/options.json/nodes/64675": "feb6db7939f5597d879654233e01a57055043e455a884d12b9a30eddbd479bce",
+    "atlas/atlas/options.json/nodes/64838": "24d4603ab5d752e1d704bff14cdb42027813547597ab8c423c385df1ca56370f"
+  },
+  "sources": [
+    {
+      "id": "atlas/Atlas.json",
+      "provider": "repoe",
+      "url": "local:shared/fixtures/atlas/Atlas.json",
+      "sha256": "16e28874e4bbe3b46a130966bee257de4d716cfdafe226b77bd3173dcb1d0d9c",
+      "capturedAt": "2026-12-14T21:06:05.975Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ],
+      "targetPath": "shared/fixtures/atlas/Atlas.json"
+    },
+    {
+      "id": "atlas/options.json",
+      "provider": "poe2db",
+      "url": "local:shared/fixtures/atlas/options.json",
+      "sha256": "53135c60e3cff3b347414678d6b06a74e2c2ae46a7b31f6950ec52f90e7e7e5b",
+      "capturedAt": "2026-12-14T21:06:05.977Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ],
+      "targetPath": "shared/fixtures/atlas/options.json"
+    },
+    {
+      "id": "atlas/icon-0",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssCrack.webp",
+      "sha256": "29e03afda537476c6e925015a07053c6ba68f7b9bc372e39e7bc862944a21467",
+      "capturedAt": "2026-12-14T21:06:06.172Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-1",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssMonstersSpawn.webp",
+      "sha256": "e3a4cf4b32f002d197343040d58ede32fe6e13ea327180b35ddd81add720777b",
+      "capturedAt": "2026-12-14T21:06:06.310Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-2",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable.webp",
+      "sha256": "65faa124b5cc1b4cabddc9196d32fc14b22b3d9ae4921f47a3de26f7344d408c",
+      "capturedAt": "2026-12-14T21:06:06.365Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-3",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable1.webp",
+      "sha256": "eb0a7d1df0d07b7c6f7415bb2f4d716af5cb4b915b26b7149b05e0c811d1690f",
+      "capturedAt": "2026-12-14T21:06:06.420Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-4",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable2.webp",
+      "sha256": "f3a2bd484f8d3bab44a121f5a80208e9db24dd8e018a05aab8d6a54e028270c8",
+      "capturedAt": "2026-12-14T21:06:06.477Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-5",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable3.webp",
+      "sha256": "30c6a49304731fce64d9cfb16ea39bf52518ba1010e6ec75dd6e3f122f4ff0eb",
+      "capturedAt": "2026-12-14T21:06:06.538Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-6",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable4.webp",
+      "sha256": "838ae913858859d74d57c8c9816249a29f27c659b7feef1bf3b4d0e4f1700772",
+      "capturedAt": "2026-12-14T21:06:06.596Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-7",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable5.webp",
+      "sha256": "6626164035a7c87d23cc49be995b782e2aace86c5cc08312f3f13b18e58aa583",
+      "capturedAt": "2026-12-14T21:06:06.648Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-8",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssNotable6.webp",
+      "sha256": "26ac7f003f7c59a86fa3f1c111c396deed2aadd54203fd5c26122d08bd256547",
+      "capturedAt": "2026-12-14T21:06:06.698Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-9",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AbyssTo4.webp",
+      "sha256": "b1c0051e1eea55f4301c05c4ce55ec7fa602326d3d3f23ee42b79a689c7427ff",
+      "capturedAt": "2026-12-14T21:06:06.750Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-10",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AlvaNode.webp",
+      "sha256": "78d4f8eb5ca2ca59b0d609cffafc1dd5d77bad0a48259cf8a02049cdd5cee32d",
+      "capturedAt": "2026-12-14T21:06:06.802Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-11",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AlvaNode2.webp",
+      "sha256": "2698b4d935d5432aaf077cd1c5fb6d3e5555e5052ecf7324ba2a6e3b0a643a39",
+      "capturedAt": "2026-12-14T21:06:06.854Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-12",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AlvaNotable1.webp",
+      "sha256": "4a63bcd909307b3af338023a085cb42f6001fba2e8ac4e5dcfb602e3c4246b58",
+      "capturedAt": "2026-12-14T21:06:06.907Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-13",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AlvaNotable2.webp",
+      "sha256": "107edadf1467417c830911e1d615a56c5f646315fd801dd1c71482e8ae59a5bb",
+      "capturedAt": "2026-12-14T21:06:06.960Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-14",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AlvaNotable3.webp",
+      "sha256": "1934d14fdc0f5e9b03bd61b5f850c450aae4ce3f067809ce60d82f6170063470",
+      "capturedAt": "2026-12-14T21:06:07.012Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-15",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AlvaNotable4.webp",
+      "sha256": "3b2784d4518ce1716c116153d07e40fdeb2c4511a6ffb358ff4b2c504f78490e",
+      "capturedAt": "2026-12-14T21:06:07.062Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-16",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AnarchyNotable1.webp",
+      "sha256": "46560b4cc5d372b67f45fad1aab204e55bfccaebb6f6d29d7bdc48c9b3056c7a",
+      "capturedAt": "2026-12-14T21:06:07.116Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-17",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AnarchyNotable3.webp",
+      "sha256": "2ecd89a586a71c8293ee4b61a87f8e6e52119f8536cd1572fd41ccc475a29f3a",
+      "capturedAt": "2026-12-14T21:06:07.166Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-18",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AtlassAbyssalNode.webp",
+      "sha256": "b15f1a9877827903c521395c27a6825b745964497c8cca78cef4e9ec703628ff",
+      "capturedAt": "2026-12-14T21:06:07.224Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-19",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/AzmeriSpiritsNode.webp",
+      "sha256": "7d94b6bcb0c64f49daf40ac64a49b305ca45ebd0c9c031c12acbc231654ee0db",
+      "capturedAt": "2026-12-14T21:06:07.284Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-20",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BossMapDrops.webp",
+      "sha256": "eaeac60231532a0c6b3dd620dad1b9934d817cdc93e44df23cca463404cbee6a",
+      "capturedAt": "2026-12-14T21:06:07.342Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-21",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableDropMoreItems.webp",
+      "sha256": "10803f114e2aab88f7ea4eb0e19189d7a4fbdbacbb807b47ca23053c87cda0e8",
+      "capturedAt": "2026-12-14T21:06:07.394Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-22",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableGrantMoreExperience.webp",
+      "sha256": "3adea77f299082f599b7ac96e165510a2a014b410494c63d3a9f77f592708f50",
+      "capturedAt": "2026-12-14T21:06:07.448Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-23",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachBossClaspedHands.webp",
+      "sha256": "ae48b417229e385ed768499c44846cdf03aa0d867098b4b6c2f1fad6335c7e94",
+      "capturedAt": "2026-12-14T21:06:07.501Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-24",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNode2.webp",
+      "sha256": "72d9735355d7648c6fd731ab6ac9f575a560a8b0671acb1ab1a4591856e01f10",
+      "capturedAt": "2026-12-14T21:06:07.562Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-25",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNodeChaos.webp",
+      "sha256": "8a0ce0a97973c2ea37264de15e538c3bdd444b9b2b1e1de0d99004987636a836",
+      "capturedAt": "2026-12-14T21:06:07.613Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-26",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable1.webp",
+      "sha256": "3f6afbd44cdecc924e9023c18cb4b2883933d333fce21bc3c7fbde30b59b3807",
+      "capturedAt": "2026-12-14T21:06:07.665Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-27",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable2.webp",
+      "sha256": "49ddcffeb2b08591f87fafd1a80ff5e151970d843c7cb086ecc436170d9090a3",
+      "capturedAt": "2026-12-14T21:06:07.719Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-28",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable3.webp",
+      "sha256": "7d3a8430cf24c3a1bfb3d98cc6c0fd690169b86ef3cb989d99320512a86c1580",
+      "capturedAt": "2026-12-14T21:06:07.783Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-29",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable4.webp",
+      "sha256": "c44b4172304bf4b526e2045c1083e46c2002c501a44e9923b9e172e50acee963",
+      "capturedAt": "2026-12-14T21:06:07.839Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-30",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable5.webp",
+      "sha256": "93cebbb975ed588c06239dfd11f171d051981f54cc382081d6da62de612cb887",
+      "capturedAt": "2026-12-14T21:06:07.893Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-31",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable6.webp",
+      "sha256": "bc4aec610c7ac8146f78b5e289a21e3fcf40a9b2b5426d7fc7399cca1f8d5998",
+      "capturedAt": "2026-12-14T21:06:07.946Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-32",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable7.webp",
+      "sha256": "900342a72af3fcf7a3e44dea7a82ede8c5147f4e6d43c686bf8848552183bc74",
+      "capturedAt": "2026-12-14T21:06:08.011Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-33",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable8.webp",
+      "sha256": "062ee10524fc6ff52f0a9df2625cd46413a9368365704770e5404e9e242c658f",
+      "capturedAt": "2026-12-14T21:06:08.061Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-34",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/CityBiome.webp",
+      "sha256": "d41c9ebe3b27c2becb51eaee4790c05339509da44765d76d44c1b5b500d31873",
+      "capturedAt": "2026-12-14T21:06:08.115Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-35",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNode1.webp",
+      "sha256": "9cae060d69af9adb6cff3f9f48be4234ff6c124c1197d5b22f2a025147b13daf",
+      "capturedAt": "2026-12-14T21:06:08.161Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-36",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable1.webp",
+      "sha256": "8555c24b3e0ff298b0ee98fc428cd6f89a96800e8a65ff2986ef0fb22da9845b",
+      "capturedAt": "2026-12-14T21:06:08.224Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-37",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable2.webp",
+      "sha256": "fa9792d9f9c16dfd1691300ec4c89540676b1123d8db2a21245f28c4ed11d8d5",
+      "capturedAt": "2026-12-14T21:06:08.275Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-38",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable3.webp",
+      "sha256": "d08df32a6bd57a1d2bac677c499bccae3a4c870e252a29f39fc50928bf797b89",
+      "capturedAt": "2026-12-14T21:06:08.335Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-39",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable4.webp",
+      "sha256": "a358e7183c897dde41ae85f06d045b018926d0b98c55f9014d37e748ee2389e5",
+      "capturedAt": "2026-12-14T21:06:08.392Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-40",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable5.webp",
+      "sha256": "e38d283ee38989a830e29433bad1d37fa7501a92a291690e13bd17c982f0f5b5",
+      "capturedAt": "2026-12-14T21:06:08.448Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-41",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable6.webp",
+      "sha256": "30d1f0ae40c8af1ebcd94981b8d80c3d725a3f72098d98869cea97f63761a3d0",
+      "capturedAt": "2026-12-14T21:06:08.516Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-42",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable7.webp",
+      "sha256": "eafb0359206df36a0e02fb23ed44553cd9bc8928e782bb17d7c7a5866da6fdd1",
+      "capturedAt": "2026-12-14T21:06:08.569Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-43",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable8.webp",
+      "sha256": "2822671ded7e3043f71fd836610a06ec038f8e3224eca73cd08aef0b01a600ea",
+      "capturedAt": "2026-12-14T21:06:08.621Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-44",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DesertBiome.webp",
+      "sha256": "b84dcf58792aec8e7f2fb31586b6a766fa58af38a0d01c8df3efc595885dde7f",
+      "capturedAt": "2026-12-14T21:06:08.673Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-45",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DisablingMasterAlva.webp",
+      "sha256": "212500b54c4ecf63f9ffe6ca7a075bfdd202b40fee9372ff72990135f5e7e4e1",
+      "capturedAt": "2026-12-14T21:06:08.729Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-46",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/EssenceNode1.webp",
+      "sha256": "d581da5bfb737a6d021e38527f4fecb531e2fd3ffb17a267249ffcd645e9bb1e",
+      "capturedAt": "2026-12-14T21:06:08.782Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-47",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionDannig.webp",
+      "sha256": "0a2583ff5cd7f5417c65183faa57483557031ac81483330b470e1f2db723012d",
+      "capturedAt": "2026-12-14T21:06:08.834Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-48",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNode1.webp",
+      "sha256": "be9dfb4db8ef7b5d99f3617dcba35d97ca6526ddd327286e1d776a18b053c84b",
+      "capturedAt": "2026-12-14T21:06:08.886Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-49",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNotable1.webp",
+      "sha256": "882e596559c82ca032aab4cc5df9f2270c6e652e22cd46022a9d5c50e9861bf4",
+      "capturedAt": "2026-12-14T21:06:08.942Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-50",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNotable2.webp",
+      "sha256": "be55e0e83aa892fc2ee35b5d8015fef0b28c7bd58cc082d70ba234bfff44053a",
+      "capturedAt": "2026-12-14T21:06:08.996Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-51",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNotable3.webp",
+      "sha256": "262ab418f7d6cc8bb171b7a83dbfc01d28387f83d2becc77646b2ca282da22db",
+      "capturedAt": "2026-12-14T21:06:09.044Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-52",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNotable4.webp",
+      "sha256": "d3135e0441b4eb203b4ee5e6678892dbf0a2a321ac4cbb6f89734293622255d5",
+      "capturedAt": "2026-12-14T21:06:09.101Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-53",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNotable5.webp",
+      "sha256": "4f6a3f3486439f023bc6ae7156e9d75f30934da024f144447240ac15c7ed8221",
+      "capturedAt": "2026-12-14T21:06:09.154Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-54",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionSpawnMissingLife.webp",
+      "sha256": "4d2a4100f354398d69ecd23f6fea0ce3e15bfb652860ece7bf8c70807cbb07c1",
+      "capturedAt": "2026-12-14T21:06:09.207Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-55",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ExtremeArchaeology.webp",
+      "sha256": "b15d028047cab0c5eb45b7cf8a96b7d796c94dabe449bda0e1be1f2b2098a098",
+      "capturedAt": "2026-12-14T21:06:09.257Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-56",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ForestBiome.webp",
+      "sha256": "949286a5cc6b119a2965a417395cdfff396406606e87a8e27bcfcef5817d066e",
+      "capturedAt": "2026-12-14T21:06:09.312Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-57",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/GrassBiome.webp",
+      "sha256": "7a705fde44062e38e3587938694d52fe7e50c30ce149b543e53bf28e3035d90d",
+      "capturedAt": "2026-12-14T21:06:09.364Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-58",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ItemQuantityandRarity.webp",
+      "sha256": "e67b4eec5d096b0bbc919dea4c80c0429033397e11a6075d1caba0f4697cac1e",
+      "capturedAt": "2026-12-14T21:06:09.412Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-59",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/KiracNotable4.webp",
+      "sha256": "61234ec3c2e3a09dad8e76c2cce00ea9b4db882b43ba077c15896708bca0c211",
+      "capturedAt": "2026-12-14T21:06:09.462Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-60",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/MapsAdditionalBreaches.webp",
+      "sha256": "cc444d29c9388e04f79c38cabf2ecacda56e298bb398022ee0d40a69cd64ca62",
+      "capturedAt": "2026-12-14T21:06:09.519Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-61",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ModifierTier.webp",
+      "sha256": "a8dc7d8653001e1093efa7022e89853d2ab8c693b264237d1a4a6f9903ef1edb",
+      "capturedAt": "2026-12-14T21:06:09.572Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-62",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/MountainBiome.webp",
+      "sha256": "65435113e654954590e438797a587121999d62a1c6f7805ecf83837b03ffd26e",
+      "capturedAt": "2026-12-14T21:06:09.627Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-63",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RareBreachMonsterBlessing.webp",
+      "sha256": "0331fb90442c0a355b60ba86fd27600e08defcf51b846335f3221426464d9516",
+      "capturedAt": "2026-12-14T21:06:09.676Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-64",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RareMonstersnode.webp",
+      "sha256": "b7177e7c2a5c7ef6e232b729b90b1665ad8f0c946c8c7d25225faf18b2bcd1e5",
+      "capturedAt": "2026-12-14T21:06:09.730Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-65",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RareMonstersnotable.webp",
+      "sha256": "386cfa8e14ed2db47f314a22f1dfc6f0221046633e0857b782538f4fcd7bf258",
+      "capturedAt": "2026-12-14T21:06:09.800Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-66",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/Ritual.webp",
+      "sha256": "1da6f1f0be650eeffea7144c20c4b219d94b2fc3aa795dcb0f340e5151f9bac8",
+      "capturedAt": "2026-12-14T21:06:09.863Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-67",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualChanceBloodFilledVessel.webp",
+      "sha256": "7818addbd6f49d970fca7fdd0cedd5f14fb418fa66b78f5d060e165701f4aa45",
+      "capturedAt": "2026-12-14T21:06:09.913Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-68",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualNode1.webp",
+      "sha256": "c80cbed19c0093e139bb2dba1594d6638095312cfb733c38477f1daeb74113c4",
+      "capturedAt": "2026-12-14T21:06:09.961Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-69",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualNotable.webp",
+      "sha256": "fd873e059cb7f780f9fd38b954b383fbea0a4df4215203430205261b03f56e63",
+      "capturedAt": "2026-12-14T21:06:10.013Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-70",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualNotable1.webp",
+      "sha256": "206b853138d468bb57d1735f7da963e7356dec00be4b5fe2a7b2fdc34dd58269",
+      "capturedAt": "2026-12-14T21:06:10.067Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-71",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualNotable2.webp",
+      "sha256": "ae5cf059c2cd67e436342398a48139674eb953886796333354be0550903c3a21",
+      "capturedAt": "2026-12-14T21:06:10.118Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-72",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualNotable3.webp",
+      "sha256": "e2e7a4b8a9e777332498d400191049ad84412fde68790423a632f7e121ff3365",
+      "capturedAt": "2026-12-14T21:06:10.374Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-73",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualNotable4.webp",
+      "sha256": "11d2f547771d81a66f6619d8873ac76e32b9c19574e2bd371be326e353902f27",
+      "capturedAt": "2026-12-14T21:06:10.423Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-74",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualReduceRerollCost.webp",
+      "sha256": "78d4022b4239e2b39458bcf15e8fc5272ed30a1a988fe7bba27b3cfe5df66bd8",
+      "capturedAt": "2026-12-14T21:06:10.484Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-75",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/RitualReducedCostDeferRewards.webp",
+      "sha256": "18603fe37ad425e497827b05b9ed12fbb3858662361378db39a4ea1d547b311c",
+      "capturedAt": "2026-12-14T21:06:10.548Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-76",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/ShrinesNode.webp",
+      "sha256": "91cd6c34604a6f3e38ea5eda0ed9f88208bf42d29d5e0a977df873618d475a34",
+      "capturedAt": "2026-12-14T21:06:10.632Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-77",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/StoneCircles.webp",
+      "sha256": "c73bd5ead06cd92606dfb05526709e266da84a85284e108668a3e5a71016b470",
+      "capturedAt": "2026-12-14T21:06:10.701Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-78",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/StrongboxNotable1.webp",
+      "sha256": "f021da842752fdf1f7174b6682eb3f0ddf5cd7656d66a96ca51c9a5d8fa8a6a6",
+      "capturedAt": "2026-12-14T21:06:10.755Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-79",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/SwampBiome.webp",
+      "sha256": "0c5be1eae28c5dc6536bb6727b240c364fc7a82a61ff2b6074d37bc803487578",
+      "capturedAt": "2026-12-14T21:06:10.813Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-80",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/WaterBiome.webp",
+      "sha256": "13d69054aeca3207de1b77adfbd2ddfe64596362a997eb1dfca3204cd8c5e5c0",
+      "capturedAt": "2026-12-14T21:06:10.874Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-81",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/WheelofDisablingBreach.webp",
+      "sha256": "794e2635c2627a05a67c97059155156b47bbb148c32214c1af730586679a7fe4",
+      "capturedAt": "2026-12-14T21:06:10.925Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-82",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/WheelofDisablingRitual.webp",
+      "sha256": "f9b18687ce5b4ff6635a1f23961a70d65ccf2a9069118d5fd22c9027abbffba2",
+      "capturedAt": "2026-12-14T21:06:10.976Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-83",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/Blood2.webp",
+      "sha256": "97b3190e37d0a0e2df4b9d8addacd5d7a9b4df35763b2b2ad9c3c1a995db91c4",
+      "capturedAt": "2026-12-14T21:06:11.025Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-84",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/Gemling/GemlingSkillsAdditionalSupport.webp",
+      "sha256": "45cda0afe1df3d13efed86d400a5c351e55fd16e321ca41a6d24265a2e8ddb16",
+      "capturedAt": "2026-12-14T21:06:11.083Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-85",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/LightningDamagenode.webp",
+      "sha256": "dabc7bf4ff8385f61b4bc3959e76ace1c9a34abe19da44a14481bc2a0eb734cf",
+      "capturedAt": "2026-12-14T21:06:11.129Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-86",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/MasteryBlank.webp",
+      "sha256": "7ab285a42f587ede1e21d46d961d2249243345264c6a03171622c5e756ab2030",
+      "capturedAt": "2026-12-14T21:06:11.180Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "atlas/icon-87",
+      "provider": "artwork",
+      "url": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/StreamOfConsciousnessKeystone.webp",
+      "sha256": "ae0d398e42ad20291958de374b656cf5c5b886fe790259e59cf8f9bd309e98a4",
+      "capturedAt": "2026-12-14T21:06:11.232Z",
+      "status": 200,
+      "features": [
+        "atlas"
+      ]
+    }
+  ],
+  "review": {
+    "schemaVersion": 1,
+    "candidateFingerprint": "b7c70f07ed1f89e55835148d9667a351e4eafd4f17457a5b224973621634eb4a",
+    "targetPatch": "1.0.0",
+    "scope": {
+      "complete": true,
+      "officialUrl": "https://pathofexile2.com/community/post/683",
+      "reviewer": "Gemini 4 Neon (agent)",
+      "reason": "PoE2 1.0.0 Atlas tree overhaul from RePoE 1.0.0.2.8 Atlas.json (281 nodes, 300 edges), all 47 choice nodes curated from poe2db.tw/us/Atlas_passive_skill with hidden internal stats omitted, and 88/88 WebP icons mirrored from cdn.poe2db.tw/image/."
+    },
+    "sourceReviews": [
+      {
+        "feature": "atlas",
+        "provider": "repoe",
+        "hash": "e3103f3cf63505d2816e699500e5201f365564502e88bb907dff0dfa9d3174f3",
+        "targetPatch": "1.0.0",
+        "status": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "evidence": "RePoE PoE2 1.0.0.2.8 passive_skill_trees/Atlas.json (sha256 16e28874e4bb...) reflects the 1.0 Atlas overhaul (281 passives, 300 edges)."
+      },
+      {
+        "feature": "atlas",
+        "provider": "poe2db",
+        "hash": "e8adcad360f3d95d8a754de54824b6aa1878c60e2ca7759e9a2892c92c943171",
+        "targetPatch": "1.0.0",
+        "status": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "evidence": "Curated all 47 1.0 choice/selector nodes from poe2db.tw/us/Atlas_passive_skill, bound to Atlas.json sha256 with internal hidden stat lines omitted."
+      },
+      {
+        "feature": "atlas",
+        "provider": "artwork",
+        "hash": "3f2e285d6c727d75f1c3115c324120540f7fb1d4ff024eb27aab8edab1b7e4fc",
+        "targetPatch": "1.0.0",
+        "status": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "evidence": "All 88/88 Atlas 1.0 passive icons mirrored cleanly as WebP from cdn.poe2db.tw/image/."
+      }
+    ],
+    "mechanics": [
+      {
+        "feature": "atlas",
+        "status": "verified",
+        "kind": "changed",
+        "agent": "Gemini 4 Neon (agent)",
+        "developer": "natedunn",
+        "evidence": "PoE2 1.0 overhauled the Atlas tree (575 -> 281 nodes, 47 choice nodes including Grass/Water/Forest Mastery and updated Endgame subtrees). Viewer schema and choice rendering remain compatible; approved by developer."
+      }
+    ],
+    "ledger": [
+      {
+        "id": "poe2-1-0-atlas-overhaul-sha",
+        "feature": "atlas",
+        "officialUrl": "https://pathofexile2.com/community/post/683",
+        "description": "Atlas tree snapshot updated to RePoE 1.0.0.2.8 Atlas.json",
+        "status": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "evidence": "Verified sha256 16e28874e4bbe3b46a130966bee257de4d716cfdafe226b77bd3173dcb1d0d9c in public/atlas-trees/v2/tree.json",
+        "artifact": "public/atlas-trees/v2/tree.json",
+        "path": [
+          "source",
+          "sha256"
+        ],
+        "operator": "equal",
+        "expected": "16e28874e4bbe3b46a130966bee257de4d716cfdafe226b77bd3173dcb1d0d9c"
+      },
+      {
+        "id": "poe2-1-0-atlas-grass-mastery-choices",
+        "feature": "atlas",
+        "officialUrl": "https://pathofexile2.com/community/post/683",
+        "description": "New 1.0 Grass Mastery choice node options present in curated options.json",
+        "status": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "evidence": "Verified node 717 Grass Mastery in shared/fixtures/atlas/options.json and public/atlas-trees/v2/tree.json",
+        "artifact": "shared/fixtures/atlas/options.json",
+        "path": [
+          "nodes",
+          "717",
+          "name"
+        ],
+        "operator": "equal",
+        "expected": "Grass Mastery"
+      }
+    ],
+    "issueReviews": [
+      {
+        "ids": [
+          "raw/atlas/atlas/Atlas.json/art",
+          "raw/atlas/atlas/Atlas.json/groups",
+          "raw/atlas/atlas/Atlas.json/orbit_radii",
+          "raw/atlas/atlas/Atlas.json/roots",
+          "raw/atlas/atlas/Atlas.json/skills_per_orbit",
+          "raw/atlas/atlas/Atlas.json/title",
+          "raw/atlas/atlas/Atlas.json/passives/182",
+          "raw/atlas/atlas/Atlas.json/passives/317",
+          "raw/atlas/atlas/Atlas.json/passives/379",
+          "raw/atlas/atlas/Atlas.json/passives/717",
+          "raw/atlas/atlas/Atlas.json/passives/965",
+          "raw/atlas/atlas/Atlas.json/passives/1126",
+          "raw/atlas/atlas/Atlas.json/passives/1242",
+          "raw/atlas/atlas/Atlas.json/passives/1621",
+          "raw/atlas/atlas/Atlas.json/passives/1686",
+          "raw/atlas/atlas/Atlas.json/passives/1948",
+          "raw/atlas/atlas/Atlas.json/passives/1963",
+          "raw/atlas/atlas/Atlas.json/passives/2098",
+          "raw/atlas/atlas/Atlas.json/passives/2270",
+          "raw/atlas/atlas/Atlas.json/passives/2311",
+          "raw/atlas/atlas/Atlas.json/passives/2427",
+          "raw/atlas/atlas/Atlas.json/passives/2479",
+          "raw/atlas/atlas/Atlas.json/passives/2691",
+          "raw/atlas/atlas/Atlas.json/passives/3240",
+          "raw/atlas/atlas/Atlas.json/passives/3570",
+          "raw/atlas/atlas/Atlas.json/passives/4050",
+          "raw/atlas/atlas/Atlas.json/passives/4357",
+          "raw/atlas/atlas/Atlas.json/passives/4414",
+          "raw/atlas/atlas/Atlas.json/passives/4871",
+          "raw/atlas/atlas/Atlas.json/passives/5401",
+          "raw/atlas/atlas/Atlas.json/passives/5477",
+          "raw/atlas/atlas/Atlas.json/passives/5892",
+          "raw/atlas/atlas/Atlas.json/passives/5933",
+          "raw/atlas/atlas/Atlas.json/passives/6151",
+          "raw/atlas/atlas/Atlas.json/passives/6847",
+          "raw/atlas/atlas/Atlas.json/passives/7074",
+          "raw/atlas/atlas/Atlas.json/passives/7110",
+          "raw/atlas/atlas/Atlas.json/passives/7610",
+          "raw/atlas/atlas/Atlas.json/passives/8064",
+          "raw/atlas/atlas/Atlas.json/passives/8652",
+          "raw/atlas/atlas/Atlas.json/passives/9153",
+          "raw/atlas/atlas/Atlas.json/passives/9360",
+          "raw/atlas/atlas/Atlas.json/passives/9419",
+          "raw/atlas/atlas/Atlas.json/passives/9447",
+          "raw/atlas/atlas/Atlas.json/passives/9471",
+          "raw/atlas/atlas/Atlas.json/passives/9667",
+          "raw/atlas/atlas/Atlas.json/passives/9735",
+          "raw/atlas/atlas/Atlas.json/passives/10544",
+          "raw/atlas/atlas/Atlas.json/passives/10745",
+          "raw/atlas/atlas/Atlas.json/passives/10793",
+          "raw/atlas/atlas/Atlas.json/passives/10989",
+          "raw/atlas/atlas/Atlas.json/passives/11083",
+          "raw/atlas/atlas/Atlas.json/passives/11295",
+          "raw/atlas/atlas/Atlas.json/passives/11918",
+          "raw/atlas/atlas/Atlas.json/passives/12042",
+          "raw/atlas/atlas/Atlas.json/passives/12090",
+          "raw/atlas/atlas/Atlas.json/passives/12119",
+          "raw/atlas/atlas/Atlas.json/passives/13222",
+          "raw/atlas/atlas/Atlas.json/passives/13553",
+          "raw/atlas/atlas/Atlas.json/passives/13563",
+          "raw/atlas/atlas/Atlas.json/passives/13672",
+          "raw/atlas/atlas/Atlas.json/passives/13784",
+          "raw/atlas/atlas/Atlas.json/passives/13897",
+          "raw/atlas/atlas/Atlas.json/passives/14166",
+          "raw/atlas/atlas/Atlas.json/passives/14255",
+          "raw/atlas/atlas/Atlas.json/passives/14472",
+          "raw/atlas/atlas/Atlas.json/passives/14731",
+          "raw/atlas/atlas/Atlas.json/passives/14747",
+          "raw/atlas/atlas/Atlas.json/passives/14783",
+          "raw/atlas/atlas/Atlas.json/passives/15208",
+          "raw/atlas/atlas/Atlas.json/passives/15334",
+          "raw/atlas/atlas/Atlas.json/passives/15391",
+          "raw/atlas/atlas/Atlas.json/passives/15399",
+          "raw/atlas/atlas/Atlas.json/passives/15444",
+          "raw/atlas/atlas/Atlas.json/passives/16035",
+          "raw/atlas/atlas/Atlas.json/passives/16211",
+          "raw/atlas/atlas/Atlas.json/passives/16378",
+          "raw/atlas/atlas/Atlas.json/passives/16491",
+          "raw/atlas/atlas/Atlas.json/passives/16576",
+          "raw/atlas/atlas/Atlas.json/passives/16758",
+          "raw/atlas/atlas/Atlas.json/passives/16895",
+          "raw/atlas/atlas/Atlas.json/passives/16962",
+          "raw/atlas/atlas/Atlas.json/passives/17073",
+          "raw/atlas/atlas/Atlas.json/passives/17096",
+          "raw/atlas/atlas/Atlas.json/passives/17452",
+          "raw/atlas/atlas/Atlas.json/passives/17695",
+          "raw/atlas/atlas/Atlas.json/passives/17779",
+          "raw/atlas/atlas/Atlas.json/passives/17995",
+          "raw/atlas/atlas/Atlas.json/passives/18154",
+          "raw/atlas/atlas/Atlas.json/passives/18339",
+          "raw/atlas/atlas/Atlas.json/passives/18365",
+          "raw/atlas/atlas/Atlas.json/passives/18492",
+          "raw/atlas/atlas/Atlas.json/passives/18733",
+          "raw/atlas/atlas/Atlas.json/passives/18741",
+          "raw/atlas/atlas/Atlas.json/passives/18887",
+          "raw/atlas/atlas/Atlas.json/passives/20023",
+          "raw/atlas/atlas/Atlas.json/passives/20160",
+          "raw/atlas/atlas/Atlas.json/passives/20223",
+          "raw/atlas/atlas/Atlas.json/passives/20254",
+          "raw/atlas/atlas/Atlas.json/passives/20479",
+          "raw/atlas/atlas/Atlas.json/passives/20973",
+          "raw/atlas/atlas/Atlas.json/passives/21252",
+          "raw/atlas/atlas/Atlas.json/passives/21420",
+          "raw/atlas/atlas/Atlas.json/passives/21512",
+          "raw/atlas/atlas/Atlas.json/passives/21690",
+          "raw/atlas/atlas/Atlas.json/passives/22380",
+          "raw/atlas/atlas/Atlas.json/passives/22753",
+          "raw/atlas/atlas/Atlas.json/passives/22997",
+          "raw/atlas/atlas/Atlas.json/passives/23554",
+          "raw/atlas/atlas/Atlas.json/passives/23851",
+          "raw/atlas/atlas/Atlas.json/passives/24392",
+          "raw/atlas/atlas/Atlas.json/passives/24536",
+          "raw/atlas/atlas/Atlas.json/passives/24620",
+          "raw/atlas/atlas/Atlas.json/passives/24869",
+          "raw/atlas/atlas/Atlas.json/passives/24877",
+          "raw/atlas/atlas/Atlas.json/passives/25005",
+          "raw/atlas/atlas/Atlas.json/passives/25235",
+          "raw/atlas/atlas/Atlas.json/passives/25339",
+          "raw/atlas/atlas/Atlas.json/passives/25524",
+          "raw/atlas/atlas/Atlas.json/passives/25547",
+          "raw/atlas/atlas/Atlas.json/passives/25571",
+          "raw/atlas/atlas/Atlas.json/passives/25703",
+          "raw/atlas/atlas/Atlas.json/passives/25768",
+          "raw/atlas/atlas/Atlas.json/passives/25844",
+          "raw/atlas/atlas/Atlas.json/passives/26077",
+          "raw/atlas/atlas/Atlas.json/passives/26230",
+          "raw/atlas/atlas/Atlas.json/passives/26306",
+          "raw/atlas/atlas/Atlas.json/passives/26375",
+          "raw/atlas/atlas/Atlas.json/passives/26531",
+          "raw/atlas/atlas/Atlas.json/passives/26782",
+          "raw/atlas/atlas/Atlas.json/passives/26988",
+          "raw/atlas/atlas/Atlas.json/passives/27231",
+          "raw/atlas/atlas/Atlas.json/passives/27588",
+          "raw/atlas/atlas/Atlas.json/passives/28090",
+          "raw/atlas/atlas/Atlas.json/passives/28372",
+          "raw/atlas/atlas/Atlas.json/passives/28472",
+          "raw/atlas/atlas/Atlas.json/passives/28712",
+          "raw/atlas/atlas/Atlas.json/passives/28832",
+          "raw/atlas/atlas/Atlas.json/passives/29154",
+          "raw/atlas/atlas/Atlas.json/passives/29194",
+          "raw/atlas/atlas/Atlas.json/passives/29245",
+          "raw/atlas/atlas/Atlas.json/passives/29987",
+          "raw/atlas/atlas/Atlas.json/passives/30270",
+          "raw/atlas/atlas/Atlas.json/passives/30679",
+          "raw/atlas/atlas/Atlas.json/passives/31048",
+          "raw/atlas/atlas/Atlas.json/passives/31156",
+          "raw/atlas/atlas/Atlas.json/passives/32210",
+          "raw/atlas/atlas/Atlas.json/passives/32649",
+          "raw/atlas/atlas/Atlas.json/passives/33009",
+          "raw/atlas/atlas/Atlas.json/passives/33010",
+          "raw/atlas/atlas/Atlas.json/passives/33248",
+          "raw/atlas/atlas/Atlas.json/passives/33554",
+          "raw/atlas/atlas/Atlas.json/passives/33910",
+          "raw/atlas/atlas/Atlas.json/passives/34344",
+          "raw/atlas/atlas/Atlas.json/passives/35272",
+          "raw/atlas/atlas/Atlas.json/passives/35292",
+          "raw/atlas/atlas/Atlas.json/passives/35469",
+          "raw/atlas/atlas/Atlas.json/passives/35619",
+          "raw/atlas/atlas/Atlas.json/passives/35678",
+          "raw/atlas/atlas/Atlas.json/passives/35886",
+          "raw/atlas/atlas/Atlas.json/passives/35968",
+          "raw/atlas/atlas/Atlas.json/passives/36527",
+          "raw/atlas/atlas/Atlas.json/passives/36773",
+          "raw/atlas/atlas/Atlas.json/passives/36793",
+          "raw/atlas/atlas/Atlas.json/passives/37138",
+          "raw/atlas/atlas/Atlas.json/passives/37467",
+          "raw/atlas/atlas/Atlas.json/passives/38378",
+          "raw/atlas/atlas/Atlas.json/passives/39054",
+          "raw/atlas/atlas/Atlas.json/passives/39067",
+          "raw/atlas/atlas/Atlas.json/passives/39487",
+          "raw/atlas/atlas/Atlas.json/passives/39508",
+          "raw/atlas/atlas/Atlas.json/passives/39561",
+          "raw/atlas/atlas/Atlas.json/passives/39795",
+          "raw/atlas/atlas/Atlas.json/passives/40290",
+          "raw/atlas/atlas/Atlas.json/passives/40563",
+          "raw/atlas/atlas/Atlas.json/passives/40651",
+          "raw/atlas/atlas/Atlas.json/passives/41045",
+          "raw/atlas/atlas/Atlas.json/passives/41094",
+          "raw/atlas/atlas/Atlas.json/passives/41113",
+          "raw/atlas/atlas/Atlas.json/passives/41292",
+          "raw/atlas/atlas/Atlas.json/passives/41515",
+          "raw/atlas/atlas/Atlas.json/passives/41958",
+          "raw/atlas/atlas/Atlas.json/passives/42673",
+          "raw/atlas/atlas/Atlas.json/passives/43159",
+          "raw/atlas/atlas/Atlas.json/passives/43314",
+          "raw/atlas/atlas/Atlas.json/passives/43434",
+          "raw/atlas/atlas/Atlas.json/passives/43672",
+          "raw/atlas/atlas/Atlas.json/passives/43912",
+          "raw/atlas/atlas/Atlas.json/passives/45387",
+          "raw/atlas/atlas/Atlas.json/passives/45535",
+          "raw/atlas/atlas/Atlas.json/passives/45795",
+          "raw/atlas/atlas/Atlas.json/passives/45796",
+          "raw/atlas/atlas/Atlas.json/passives/45829",
+          "raw/atlas/atlas/Atlas.json/passives/46056",
+          "raw/atlas/atlas/Atlas.json/passives/46509",
+          "raw/atlas/atlas/Atlas.json/passives/46849",
+          "raw/atlas/atlas/Atlas.json/passives/47144",
+          "raw/atlas/atlas/Atlas.json/passives/47296",
+          "raw/atlas/atlas/Atlas.json/passives/47355",
+          "raw/atlas/atlas/Atlas.json/passives/47897",
+          "raw/atlas/atlas/Atlas.json/passives/48183",
+          "raw/atlas/atlas/Atlas.json/passives/48255",
+          "raw/atlas/atlas/Atlas.json/passives/48293",
+          "raw/atlas/atlas/Atlas.json/passives/49430",
+          "raw/atlas/atlas/Atlas.json/passives/49887",
+          "raw/atlas/atlas/Atlas.json/passives/50279",
+          "raw/atlas/atlas/Atlas.json/passives/50623",
+          "raw/atlas/atlas/Atlas.json/passives/50672",
+          "raw/atlas/atlas/Atlas.json/passives/50796",
+          "raw/atlas/atlas/Atlas.json/passives/50899",
+          "raw/atlas/atlas/Atlas.json/passives/51877",
+          "raw/atlas/atlas/Atlas.json/passives/52081",
+          "raw/atlas/atlas/Atlas.json/passives/52474",
+          "raw/atlas/atlas/Atlas.json/passives/52475",
+          "raw/atlas/atlas/Atlas.json/passives/52664",
+          "raw/atlas/atlas/Atlas.json/passives/52868",
+          "raw/atlas/atlas/Atlas.json/passives/52933",
+          "raw/atlas/atlas/Atlas.json/passives/52982",
+          "raw/atlas/atlas/Atlas.json/passives/53033",
+          "raw/atlas/atlas/Atlas.json/passives/53148",
+          "raw/atlas/atlas/Atlas.json/passives/53248",
+          "raw/atlas/atlas/Atlas.json/passives/53343",
+          "raw/atlas/atlas/Atlas.json/passives/53378",
+          "raw/atlas/atlas/Atlas.json/passives/53394",
+          "raw/atlas/atlas/Atlas.json/passives/53605",
+          "raw/atlas/atlas/Atlas.json/passives/53609",
+          "raw/atlas/atlas/Atlas.json/passives/54111",
+          "raw/atlas/atlas/Atlas.json/passives/54245",
+          "raw/atlas/atlas/Atlas.json/passives/54341",
+          "raw/atlas/atlas/Atlas.json/passives/55157",
+          "raw/atlas/atlas/Atlas.json/passives/55251",
+          "raw/atlas/atlas/Atlas.json/passives/55418",
+          "raw/atlas/atlas/Atlas.json/passives/55675",
+          "raw/atlas/atlas/Atlas.json/passives/55797",
+          "raw/atlas/atlas/Atlas.json/passives/56019",
+          "raw/atlas/atlas/Atlas.json/passives/56053",
+          "raw/atlas/atlas/Atlas.json/passives/56321",
+          "raw/atlas/atlas/Atlas.json/passives/56566",
+          "raw/atlas/atlas/Atlas.json/passives/56570",
+          "raw/atlas/atlas/Atlas.json/passives/56668",
+          "raw/atlas/atlas/Atlas.json/passives/56804",
+          "raw/atlas/atlas/Atlas.json/passives/57107",
+          "raw/atlas/atlas/Atlas.json/passives/57157",
+          "raw/atlas/atlas/Atlas.json/passives/57514",
+          "raw/atlas/atlas/Atlas.json/passives/57558",
+          "raw/atlas/atlas/Atlas.json/passives/57669",
+          "raw/atlas/atlas/Atlas.json/passives/58273",
+          "raw/atlas/atlas/Atlas.json/passives/58461",
+          "raw/atlas/atlas/Atlas.json/passives/58666",
+          "raw/atlas/atlas/Atlas.json/passives/58856",
+          "raw/atlas/atlas/Atlas.json/passives/58867",
+          "raw/atlas/atlas/Atlas.json/passives/59620",
+          "raw/atlas/atlas/Atlas.json/passives/59654",
+          "raw/atlas/atlas/Atlas.json/passives/59707",
+          "raw/atlas/atlas/Atlas.json/passives/59726",
+          "raw/atlas/atlas/Atlas.json/passives/59874",
+          "raw/atlas/atlas/Atlas.json/passives/60870",
+          "raw/atlas/atlas/Atlas.json/passives/60900",
+          "raw/atlas/atlas/Atlas.json/passives/61491",
+          "raw/atlas/atlas/Atlas.json/passives/62042",
+          "raw/atlas/atlas/Atlas.json/passives/62081",
+          "raw/atlas/atlas/Atlas.json/passives/62149",
+          "raw/atlas/atlas/Atlas.json/passives/62361",
+          "raw/atlas/atlas/Atlas.json/passives/62418",
+          "raw/atlas/atlas/Atlas.json/passives/62471",
+          "raw/atlas/atlas/Atlas.json/passives/62548",
+          "raw/atlas/atlas/Atlas.json/passives/62587",
+          "raw/atlas/atlas/Atlas.json/passives/62606",
+          "raw/atlas/atlas/Atlas.json/passives/62781",
+          "raw/atlas/atlas/Atlas.json/passives/62860",
+          "raw/atlas/atlas/Atlas.json/passives/62943",
+          "raw/atlas/atlas/Atlas.json/passives/62996",
+          "raw/atlas/atlas/Atlas.json/passives/63159",
+          "raw/atlas/atlas/Atlas.json/passives/63183",
+          "raw/atlas/atlas/Atlas.json/passives/63227",
+          "raw/atlas/atlas/Atlas.json/passives/63372",
+          "raw/atlas/atlas/Atlas.json/passives/63540",
+          "raw/atlas/atlas/Atlas.json/passives/63809",
+          "raw/atlas/atlas/Atlas.json/passives/63810",
+          "raw/atlas/atlas/Atlas.json/passives/63846",
+          "raw/atlas/atlas/Atlas.json/passives/64039",
+          "raw/atlas/atlas/Atlas.json/passives/64253",
+          "raw/atlas/atlas/Atlas.json/passives/64675",
+          "raw/atlas/atlas/Atlas.json/passives/64838",
+          "raw/atlas/atlas/Atlas.json/passives/64878",
+          "raw/atlas/atlas/Atlas.json/passives/64959",
+          "raw/atlas/atlas/Atlas.json/passives/65378",
+          "raw/atlas/atlas/options.json/source",
+          "raw/atlas/atlas/options.json/nodes/182",
+          "raw/atlas/atlas/options.json/nodes/379",
+          "raw/atlas/atlas/options.json/nodes/717",
+          "raw/atlas/atlas/options.json/nodes/965",
+          "raw/atlas/atlas/options.json/nodes/1242",
+          "raw/atlas/atlas/options.json/nodes/2427",
+          "raw/atlas/atlas/options.json/nodes/4871",
+          "raw/atlas/atlas/options.json/nodes/5401",
+          "raw/atlas/atlas/options.json/nodes/6151",
+          "raw/atlas/atlas/options.json/nodes/8652",
+          "raw/atlas/atlas/options.json/nodes/12090",
+          "raw/atlas/atlas/options.json/nodes/14472",
+          "raw/atlas/atlas/options.json/nodes/16758",
+          "raw/atlas/atlas/options.json/nodes/20223",
+          "raw/atlas/atlas/options.json/nodes/21420",
+          "raw/atlas/atlas/options.json/nodes/24620",
+          "raw/atlas/atlas/options.json/nodes/25524",
+          "raw/atlas/atlas/options.json/nodes/26531",
+          "raw/atlas/atlas/options.json/nodes/26988",
+          "raw/atlas/atlas/options.json/nodes/30270",
+          "raw/atlas/atlas/options.json/nodes/32649",
+          "raw/atlas/atlas/options.json/nodes/35272",
+          "raw/atlas/atlas/options.json/nodes/35469",
+          "raw/atlas/atlas/options.json/nodes/35678",
+          "raw/atlas/atlas/options.json/nodes/36527",
+          "raw/atlas/atlas/options.json/nodes/39487",
+          "raw/atlas/atlas/options.json/nodes/39561",
+          "raw/atlas/atlas/options.json/nodes/39795",
+          "raw/atlas/atlas/options.json/nodes/42673",
+          "raw/atlas/atlas/options.json/nodes/45387",
+          "raw/atlas/atlas/options.json/nodes/45795",
+          "raw/atlas/atlas/options.json/nodes/45829",
+          "raw/atlas/atlas/options.json/nodes/49430",
+          "raw/atlas/atlas/options.json/nodes/51877",
+          "raw/atlas/atlas/options.json/nodes/52474",
+          "raw/atlas/atlas/options.json/nodes/52933",
+          "raw/atlas/atlas/options.json/nodes/54111",
+          "raw/atlas/atlas/options.json/nodes/54245",
+          "raw/atlas/atlas/options.json/nodes/54341",
+          "raw/atlas/atlas/options.json/nodes/55675",
+          "raw/atlas/atlas/options.json/nodes/57514",
+          "raw/atlas/atlas/options.json/nodes/62587",
+          "raw/atlas/atlas/options.json/nodes/63810",
+          "raw/atlas/atlas/options.json/nodes/63846",
+          "raw/atlas/atlas/options.json/nodes/64253",
+          "raw/atlas/atlas/options.json/nodes/64675",
+          "raw/atlas/atlas/options.json/nodes/64838"
+        ],
+        "disposition": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "reason": "PoE2 1.0.0 Atlas.json, curated 47-node options.json, and 88 mirrored WebP icons.",
+        "evidence": "All 90 frozen sources verified."
+      },
+      {
+        "ids": [
+          "artifact/public/atlas-trees/v2/art.json",
+          "artifact/public/atlas-trees/v2/tree.json",
+          "artifact/shared/fixtures/atlas/Atlas.json",
+          "artifact/shared/fixtures/atlas/options.json",
+          "artifact/public/atlas-trees/v2/icons/0331fb90442c0a355b60.webp",
+          "artifact/public/atlas-trees/v2/icons/062ee10524fc6ff52f0a.webp",
+          "artifact/public/atlas-trees/v2/icons/0a2583ff5cd7f5417c65.webp",
+          "artifact/public/atlas-trees/v2/icons/0c5be1eae28c5dc6536b.webp",
+          "artifact/public/atlas-trees/v2/icons/107edadf1467417c8309.webp",
+          "artifact/public/atlas-trees/v2/icons/10803f114e2aab88f7ea.webp",
+          "artifact/public/atlas-trees/v2/icons/11d2f547771d81a66f66.webp",
+          "artifact/public/atlas-trees/v2/icons/13d69054aeca3207de1b.webp",
+          "artifact/public/atlas-trees/v2/icons/18603fe37ad425e49782.webp",
+          "artifact/public/atlas-trees/v2/icons/1934d14fdc0f5e9b03bd.webp",
+          "artifact/public/atlas-trees/v2/icons/1da6f1f0be650eeffea7.webp",
+          "artifact/public/atlas-trees/v2/icons/206b853138d468bb57d1.webp",
+          "artifact/public/atlas-trees/v2/icons/212500b54c4ecf63f9ff.webp",
+          "artifact/public/atlas-trees/v2/icons/262ab418f7d6cc8bb171.webp",
+          "artifact/public/atlas-trees/v2/icons/2698b4d935d5432aaf07.webp",
+          "artifact/public/atlas-trees/v2/icons/26ac7f003f7c59a86fa3.webp",
+          "artifact/public/atlas-trees/v2/icons/2822671ded7e3043f71f.webp",
+          "artifact/public/atlas-trees/v2/icons/29e03afda537476c6e92.webp",
+          "artifact/public/atlas-trees/v2/icons/2ecd89a586a71c8293ee.webp",
+          "artifact/public/atlas-trees/v2/icons/30c6a49304731fce64d9.webp",
+          "artifact/public/atlas-trees/v2/icons/30d1f0ae40c8af1ebcd9.webp",
+          "artifact/public/atlas-trees/v2/icons/386cfa8e14ed2db47f31.webp",
+          "artifact/public/atlas-trees/v2/icons/3adea77f299082f599b7.webp",
+          "artifact/public/atlas-trees/v2/icons/3b2784d4518ce1716c11.webp",
+          "artifact/public/atlas-trees/v2/icons/3f6afbd44cdecc924e90.webp",
+          "artifact/public/atlas-trees/v2/icons/45cda0afe1df3d13efed.webp",
+          "artifact/public/atlas-trees/v2/icons/46560b4cc5d372b67f45.webp",
+          "artifact/public/atlas-trees/v2/icons/49ddcffeb2b08591f87f.webp",
+          "artifact/public/atlas-trees/v2/icons/4a63bcd909307b3af338.webp",
+          "artifact/public/atlas-trees/v2/icons/4d2a4100f354398d69ec.webp",
+          "artifact/public/atlas-trees/v2/icons/4f6a3f3486439f023bc6.webp",
+          "artifact/public/atlas-trees/v2/icons/61234ec3c2e3a09dad8e.webp",
+          "artifact/public/atlas-trees/v2/icons/65435113e654954590e4.webp",
+          "artifact/public/atlas-trees/v2/icons/65faa124b5cc1b4cabdd.webp",
+          "artifact/public/atlas-trees/v2/icons/6626164035a7c87d23cc.webp",
+          "artifact/public/atlas-trees/v2/icons/72d9735355d7648c6fd7.webp",
+          "artifact/public/atlas-trees/v2/icons/7818addbd6f49d970fca.webp",
+          "artifact/public/atlas-trees/v2/icons/78d4022b4239e2b39458.webp",
+          "artifact/public/atlas-trees/v2/icons/78d4f8eb5ca2ca59b0d6.webp",
+          "artifact/public/atlas-trees/v2/icons/794e2635c2627a05a67c.webp",
+          "artifact/public/atlas-trees/v2/icons/7a705fde44062e38e358.webp",
+          "artifact/public/atlas-trees/v2/icons/7ab285a42f587ede1e21.webp",
+          "artifact/public/atlas-trees/v2/icons/7d3a8430cf24c3a1bfb3.webp",
+          "artifact/public/atlas-trees/v2/icons/7d94b6bcb0c64f49daf4.webp",
+          "artifact/public/atlas-trees/v2/icons/838ae913858859d74d57.webp",
+          "artifact/public/atlas-trees/v2/icons/8555c24b3e0ff298b0ee.webp",
+          "artifact/public/atlas-trees/v2/icons/882e596559c82ca032aa.webp",
+          "artifact/public/atlas-trees/v2/icons/8a0ce0a97973c2ea3726.webp",
+          "artifact/public/atlas-trees/v2/icons/900342a72af3fcf7a3e4.webp",
+          "artifact/public/atlas-trees/v2/icons/91cd6c34604a6f3e38ea.webp",
+          "artifact/public/atlas-trees/v2/icons/93cebbb975ed588c0623.webp",
+          "artifact/public/atlas-trees/v2/icons/949286a5cc6b119a2965.webp",
+          "artifact/public/atlas-trees/v2/icons/97b3190e37d0a0e2df4b.webp",
+          "artifact/public/atlas-trees/v2/icons/9cae060d69af9adb6cff.webp",
+          "artifact/public/atlas-trees/v2/icons/a358e7183c897dde41ae.webp",
+          "artifact/public/atlas-trees/v2/icons/a8dc7d8653001e1093ef.webp",
+          "artifact/public/atlas-trees/v2/icons/ae0d398e42ad20291958.webp",
+          "artifact/public/atlas-trees/v2/icons/ae48b417229e385ed768.webp",
+          "artifact/public/atlas-trees/v2/icons/ae5cf059c2cd67e43634.webp",
+          "artifact/public/atlas-trees/v2/icons/b15d028047cab0c5eb45.webp",
+          "artifact/public/atlas-trees/v2/icons/b15f1a9877827903c521.webp",
+          "artifact/public/atlas-trees/v2/icons/b1c0051e1eea55f4301c.webp",
+          "artifact/public/atlas-trees/v2/icons/b7177e7c2a5c7ef6e232.webp",
+          "artifact/public/atlas-trees/v2/icons/b84dcf58792aec8e7f2f.webp",
+          "artifact/public/atlas-trees/v2/icons/bc4aec610c7ac8146f78.webp",
+          "artifact/public/atlas-trees/v2/icons/be55e0e83aa892fc2ee3.webp",
+          "artifact/public/atlas-trees/v2/icons/be9dfb4db8ef7b5d99f3.webp",
+          "artifact/public/atlas-trees/v2/icons/c44b4172304bf4b526e2.webp",
+          "artifact/public/atlas-trees/v2/icons/c73bd5ead06cd92606df.webp",
+          "artifact/public/atlas-trees/v2/icons/c80cbed19c0093e139bb.webp",
+          "artifact/public/atlas-trees/v2/icons/cc444d29c9388e04f79c.webp",
+          "artifact/public/atlas-trees/v2/icons/d08df32a6bd57a1d2bac.webp",
+          "artifact/public/atlas-trees/v2/icons/d3135e0441b4eb203b4e.webp",
+          "artifact/public/atlas-trees/v2/icons/d41c9ebe3b27c2becb51.webp",
+          "artifact/public/atlas-trees/v2/icons/d581da5bfb737a6d021e.webp",
+          "artifact/public/atlas-trees/v2/icons/dabc7bf4ff8385f61b4b.webp",
+          "artifact/public/atlas-trees/v2/icons/e2e7a4b8a9e777332498.webp",
+          "artifact/public/atlas-trees/v2/icons/e38d283ee38989a830e2.webp",
+          "artifact/public/atlas-trees/v2/icons/e3a4cf4b32f002d19734.webp",
+          "artifact/public/atlas-trees/v2/icons/e67b4eec5d096b0bbc91.webp",
+          "artifact/public/atlas-trees/v2/icons/eaeac60231532a0c6b3d.webp",
+          "artifact/public/atlas-trees/v2/icons/eafb0359206df36a0e02.webp",
+          "artifact/public/atlas-trees/v2/icons/eb0a7d1df0d07b7c6f74.webp",
+          "artifact/public/atlas-trees/v2/icons/f021da842752fdf1f717.webp",
+          "artifact/public/atlas-trees/v2/icons/f3a2bd484f8d3bab44a1.webp",
+          "artifact/public/atlas-trees/v2/icons/f9b18687ce5b4ff6635a.webp",
+          "artifact/public/atlas-trees/v2/icons/fa9792d9f9c16dfd1691.webp",
+          "artifact/public/atlas-trees/v2/icons/fd873e059cb7f780f9fd.webp",
+          "diff/effects/added/ArmourExplosionPlayer",
+          "diff/effects/added/GalvanicShardsAmmoPlayer",
+          "diff/effects/added/GalvanicShardsPlayer",
+          "diff/effects/added/ShockburstRoundsAmmoPlayer",
+          "diff/effects/added/ShockburstRoundsPlayer",
+          "diff/effects/added/SupportCatharsisPlayer",
+          "diff/effects/added/SupportPoisonSpores",
+          "diff/effects/added/TriggeredLivingLightningPlayer",
+          "diff/effects/added/TriggeredLivingLightningPlayerTwo",
+          "diff/effects/added/TriggeredPoisonSporesPustule",
+          "diff/effects/added/TriggeredSparkEmpowerPlayer"
+        ],
+        "disposition": "verified",
+        "reviewer": "Gemini 4 Neon (agent)",
+        "reason": "Updated immutable Atlas tree snapshot (281 nodes, 300 edges, 88 icons) and fixtures for PoE2 1.0.",
+        "evidence": "All 49 domain test files (263 tests) pass including shared/atlas-tree.test.ts."
+      }
+    ]
+  },
+  "tests": {
+    "schemaVersion": 1,
+    "candidateFingerprint": "b7c70f07ed1f89e55835148d9667a351e4eafd4f17457a5b224973621634eb4a",
+    "command": "vitest run shared --maxWorkers=2",
+    "passed": true
+  },
+  "runtime": {
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "packages": {
+      "Pillow": "11.3.0",
+      "zstandard": "0.25.0",
+      "lupa": "2.8"
+    }
+  },
+  "generatorHashes": {
+    "scripts/build-abyssal-lich.py": "7f51d868b05f82be4379fd28aac94bfccabf3907287eeb97244b2b5221034ed1",
+    "scripts/build-ascendancy-assets.py": "8ede107490afcd2020e842444304e85d95676eab5834a40a62bc7e65d3a6d4fa",
+    "scripts/build-atlas-assets.py": "a34dcd47699a9acd516902fded1a8fac7ccb8fffa480d0b69911dddbeabf9763",
+    "scripts/build-gem-compatibility.py": "758f3cc651f006b7b89c850632f253c65c23291b9664c27fd9fe03687b8f0c66",
+    "scripts/build-gem-headers.py": "3d1f56c7cedef8c86d8de48300d21f3409faef2bef2d302898944b2d10b158c4",
+    "scripts/build-gem-search-index.py": "b43a9f6f1e5ff4029091d30ec48502097c2a66c8b92f7c05ba6190dfcf950266",
+    "scripts/build-genesis-assets.py": "187cc5a1b984bd05923dc12d41efb2c3a79b3bbf4f6b391326596b7b866ab069",
+    "scripts/build-item-node-references.py": "ea7c93131a9baa2c44d20bb1c979c4eea9cb0c520047c4ec2c7a35805ed6ee11",
+    "scripts/build-passive-explorer-assets.py": "bf68e6ef45b762da23d73103797502fa2e9c884e1474a0a8ed7ac97aa8de3ebb",
+    "scripts/build-tree-assets.py": "5882a3c35d4ad18412ac03d016382b64fd96c23f7389edaee6e97849dcaafc09",
+    "scripts/data_sources.py": "96f17c56f465e8d82e6b6772ef8eb993689135b5de8f7e90f455c33b40a4a001",
+    "scripts/repoe_tree.py": "2e847b79bc84817c048ce7c6d2899719262734b2b36fbc6a7a16385bd96c1d73",
+    "scripts/snapshot-poe2db.py": "3a73ccac079312bcf7ebf65dc7e59b7bd52ab613daf36aa269d97cb6ba1b63e9",
+    "scripts/tree_loader.py": "4e29d56927035d0b7437e851025a51405fc62d3a652f8993e9835b684f7fe9df",
+    "scripts/update-ascendancy-backgrounds.py": "661fd393dbe6a18ade5f581abdde6d62398eb77ac7caef703c5374b7809e7ebc",
+    "scripts/update-augment-modifiers.py": "146eb9aadea23c77eec5e74ae33a71f6fc08d66d968e073cbf4f220f06598a57",
+    "scripts/update-catalog.py": "bd5494f7efd2e40bd324117a73faea06be96de5b7774562974bb02b6e992cd3e",
+    "scripts/update-class-art.py": "d9cb2d9c27152992fc9b53fab6bcc33247353084c9545bd7abf72ce4a427f9c7",
+    "scripts/update-equipment-art.py": "76c4d67f7b3e3dd15d4dd7e752cfcc6ed8760c549dc5e326a7fc2f7db95c2fa1",
+    "scripts/update-gem-art.py": "092c9d69d927b30553d7ba74d4d4363f2c64961db6ae6624ac0a3543ae036125",
+    "scripts/update-gem-effects.py": "821b956f37886f868767f2fc9cb28cd00f378fa980bbb411278eb77c28e098c9",
+    "scripts/update-gem-keywords.py": "25639110538137dc054a5ba29096b2c1d34a1ebd1896f69adbdf30364dc1888a",
+    "scripts/update-gem-name-aliases.py": "5898ec8c82c6cc33537515e04728c7072dbe3ad4853af6a7b42785842d8e7818",
+    "scripts/update-item-registry.py": "12520e370fde6e3cbd4d45ffb91cb1874d4e071ad390968d9359b3652c08ea7d",
+    "scripts/update-socket-art.py": "870d7dc74e8cb6d2da327f5537fa25b008b83c7d70a6962f24f45a0a969db675",
+    "scripts/update-tree-art.py": "464b7844c67336159099f9d71dd7ec7804b414212447cc693f6f171ef6b920e3",
+    "scripts/update-tree-unseen.py": "0716b7396cfeb83e4d9da356e0185cde86c72bd6704472adfac6c3919e7c9b8e"
+  }
+}
