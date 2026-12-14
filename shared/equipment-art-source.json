@@ -1,9 +1,13 @@
 {
   "source": "https://repoe-fork.github.io/poe2/",
   "sha256": {
-    "base_items": "c95315f5198e37c162b154c167a4c2c7deed98d751c628e7fd4327286e430a9f",
-    "uniques": "66b7ef63b533f79eb315e979dc30aa643b205dd82a7625f00d419e73ec0ddfd6"
+    "base_items": "cf6aed517c5380a1db83e53ca60b4f90dccfcfbffa70f2017b65788e7ce6617c",
+    "uniques": "89dcee30f09789d98a90082c5bce7a20b90c770126b801fb1c7a381131c053de"
   },
   "artworkOwner": "Grinding Gear Games",
-  "failedDownloads": []
+  "failedDownloads": [
+    "3db5822c208ca75c774c.webp",
+    "645cf36fb7b46fef744b.webp",
+    "8d30d54f8c316485838c.webp"
+  ]
 }

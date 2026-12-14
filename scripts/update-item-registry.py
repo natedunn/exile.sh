@@ -60,7 +60,15 @@ def mod_text(text):
 
 
 def item_class(text):
-    return {'UtilityFlask': 'Charm', 'LifeFlask': 'Life Flask', 'ManaFlask': 'Mana Flask', 'TrapTool': 'Trap Tool'}.get(text, text)
+    return {
+        'UtilityFlask': 'Charm',
+        'LifeFlask': 'Life Flask',
+        'ManaFlask': 'Mana Flask',
+        'TrapTool': 'Trap Tool',
+        'TowerShield': 'Tower Shield',
+        'CrestShield': 'Crest Shield',
+        'AssassinCoin': 'Coin',
+    }.get(text, text)
 
 
 def slug(text):
@@ -82,6 +90,7 @@ raw_uniques = json.loads(sources[REPOE + 'uniques.min.json'])
 raw_augments = json.loads(sources[REPOE + 'augments.min.json'])
 visible_names = set()
 base_hints = {}
+base_hints_by_id = {}
 for name in files['Bases']:
     for match in re.finditer(r'itemBases\["([^"]+)"\] = \{\n(.*?)\n\}', sources[POB + 'Bases/' + name], re.S):
         name_match = re.search(r'\bname = "([^"]+)"', match[2])
@@ -95,12 +104,15 @@ for name in files['Bases']:
             requirements = { {'str': 'strength', 'dex': 'dexterity', 'int': 'intelligence'}.get(k, k): int(v) for k, v in re.findall(r'(\w+) = (\d+)', req[1] if req else '') }
             armour = re.search(r'\barmour = \{([^}]*)\}', match[2])
             stats = {k: float(v) for k, v in re.findall(r'(\w+) = ([\d.]+)', armour[1] if armour else '')}
-            base_hints.setdefault(base_name, []).append({
+            entry = {
                 'armour': stats,
                 'tags': {tag for tag in hint if not tag.startswith('genesis_tree_')},
                 'implicits': json.loads(implicit[1]).split('\n') if implicit else [],
                 'requirements': requirements,
-            })
+            }
+            base_hints.setdefault(base_name, []).append(entry)
+            if match[1].startswith('Metadata/'):
+                base_hints_by_id[match[1]] = entry
 
 mod_ids = set()
 veiled_ids = set()
@@ -135,12 +147,19 @@ for key, value in raw_mods.items():
         if 'is_essence_only' in value
         else (not has_spawn_weight and (key in essence_mod_ids or key.startswith('Essence')))
     )
+    # In 1.0, jewel corruption-upgrade mods carry default=1 in RePoE despite
+    # applying only to jewels; gate them to jewel bases so they do not leak.
+    eligibility = (
+        [{'tag': 'jewel', 'allowed': True}, {'tag': 'default', 'allowed': False}]
+        if key.startswith('CorruptionUpgradeJewel')
+        else [{'tag': w['tag'], 'allowed': w['weight'] > 0} for w in value['spawn_weights']]
+    )
     mods[key] = {
         'id': key, 'name': value['name'], 'text': mod_text(value['text']),
         'level': value['required_level'], 'affix': 'corrupted' if sacrifice else value['generation_type'],
         'groups': value['groups'], 'tags': value['implicit_tags'],
         'addsTags': value['adds_tags'], 'domain': value['domain'],
-        'eligibility': [{'tag': w['tag'], 'allowed': w['weight'] > 0} for w in value['spawn_weights']],
+        'eligibility': eligibility,
         'source': 'sacrifice' if sacrifice else 'essence' if is_essence_only else (
             'desecrated' if value['domain'] == 'desecrated' or key in veiled_ids else (
                 'corruption' if value['generation_type'] == 'corrupted' else (
@@ -210,14 +229,20 @@ for match in re.finditer(r'\["([^"]+)"\] = \{ name = "([^"]+)", type = "([^"]+)"
 
 # Augment slots name item-class families; map each onto catalogue classes.
 MARTIAL = ['One Hand Sword', 'One Hand Axe', 'One Hand Mace', 'Claw', 'Dagger', 'Spear', 'Flail', 'Two Hand Sword', 'Two Hand Axe', 'Two Hand Mace', 'Warstaff', 'Bow', 'Crossbow', 'Talisman']
-ARMOUR = ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Shield', 'Buckler', 'Focus']
+ARMOUR = ['Helmet', 'Body Armour', 'Gloves', 'Boots', 'Tower Shield', 'Targe', 'Crest Shield', 'Shield', 'Buckler', 'Focus']
 CASTER = ['Wand', 'Staff']
 AUGMENT_SLOTS = {
     'All': MARTIAL + CASTER + ['Sceptre'] + ARMOUR, 'Armour': ARMOUR,
     'Martial Weapon': MARTIAL, 'Caster Weapon': CASTER + ['Sceptre'], 'Wand or Staff': CASTER,
     'Martial Or Caster Weapon': MARTIAL + CASTER + ['Sceptre'],
     'Martial Weapon Wand or Staff': MARTIAL + CASTER,
-    'Shield or Buckler': ['Shield', 'Buckler'], 'Quarterstaff': ['Warstaff'],
+    'Shield': ['Tower Shield', 'Targe', 'Crest Shield', 'Shield', 'Buckler'],
+    'Shield or Buckler': ['Tower Shield', 'Targe', 'Crest Shield', 'Shield', 'Buckler'],
+    'Buckler or Targe': ['Buckler', 'Targe'],
+    'Non-parrying Shields': ['Tower Shield', 'Crest Shield'],
+    'Sword': ['One Hand Sword', 'Two Hand Sword'],
+    'Trap': ['Trap Tool'],
+    'Quarterstaff': ['Warstaff'],
     'Maces or Talisman': ['One Hand Mace', 'Two Hand Mace', 'Talisman'],
     'One Hand Mace or Quarterstaff': ['One Hand Mace', 'Warstaff'],
     'Quarterstaff or Spear': ['Warstaff', 'Spear'],
@@ -304,18 +329,23 @@ for key, value in raw_bases.items():
     if value['name'] not in visible_names or value.get('release_state') != 'released':
         accounting.add('base', key, 'excluded', 'Not in PoB visible allowlist or not released', releaseState=value.get('release_state'), name=value['name'])
         continue
-    if value['domain'] not in ['item', 'flask', 'misc', 'jewel', 'abyss_jewel']:
+    if value['domain'] not in ['item', 'flask', 'misc', 'jewel', 'abyss_jewel', 'assassin_coin']:
         accounting.add('base', key, 'excluded', 'Unsupported base domain', domain=value['domain'])
         continue
-    if not any(set(value['tags']) == hint['tags'] for hint in base_hints[value['name']]):
+    exact_hint = base_hints_by_id.get(key)
+    if not exact_hint and not any(set(value['tags']) == hint['tags'] for hint in base_hints[value['name']]):
         accounting.add('base', key, 'excluded', 'Tags do not match a PoB definition', tags=value['tags'])
         continue
     image = value.get('visual_identity', {}).get('dds_file', '')
-    same_name = [b for b in raw_bases.values() if b['name'] == value['name'] and b.get('release_state') == 'released' and any(set(b['tags']) == hint['tags'] for hint in base_hints[value['name']])]
+    same_name = [
+        b for bk, b in raw_bases.items()
+        if b['name'] == value['name'] and b.get('release_state') == 'released'
+        and (bk in base_hints_by_id or any(set(b['tags']) == hint['tags'] for hint in base_hints[value['name']]))
+    ]
     item_slug = 'base-' + slug(value['name']) + ('-' + slug(key.split('/')[-1]) if len(same_name) > 1 else '')
     if item_slug in bases:
         raise ValueError('Duplicate base slug: ' + item_slug)
-    hint = matching_hint(value)
+    hint = exact_hint or matching_hint(value)
     if not hint:
         accounting.add('base', key, 'unknown', 'Ambiguous PoB definition')
         base_diagnostics.append({'id': key, 'reason': 'Ambiguous PoB definition'})

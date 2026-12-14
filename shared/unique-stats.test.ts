@@ -48,7 +48,8 @@ describe("unique stats", () => {
       label: "Physical damage",
       value: "(113–153) to (188–255)",
     })
-    expect(rows).toContainEqual({ label: "Attacks per second", value: "1.32" })
+    // PoE2 1.0 updated Lioneye's Glare base bow attack speed (1.32 -> 1.26).
+    expect(rows).toContainEqual({ label: "Attacks per second", value: "1.26" })
   })
 
   it("leaves modifiers on jewellery to the character", () => {
