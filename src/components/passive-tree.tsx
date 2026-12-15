@@ -1805,7 +1805,7 @@ function TreeMapRenderer({
               }}
               data-search-callout={Boolean(attention) || undefined}
               data-attention={attention?.glowing || undefined}
-              className="[--inspection-max-height:min(400px,var(--available-height))] data-[attention=true]:border-focus data-[attention=true]:shadow-attention [&_[data-slot=popover-title]]:text-tooltip-heading [&_[data-slot=popover-title]]:leading-[1.1] [&_[data-slot=tree-lines]>li]:text-sm [&_ol]:text-sm [&_section_p]:text-sm [&>p]:mt-1.5 [&>p]:text-xs [&>p]:leading-normal [&>p]:text-ink-muted"
+              className="data-[attention=true]:border-focus data-[attention=true]:shadow-attention [&_[data-slot=popover-title]]:text-tooltip-heading [&_[data-slot=popover-title]]:leading-[1.1] [&_[data-slot=tree-lines]>li]:text-sm [&_ol]:text-sm [&_section_p]:text-sm [&>p]:mt-1.5 [&>p]:text-xs [&>p]:leading-normal [&>p]:text-ink-muted"
               data-held={held || Boolean(attention) || touchInspect}
               data-hover-only={!held && !attention && !touchInspect}
               positionerClassName="[--tree-pin-border:var(--color-tree-pin-border)] [--inspection-border:var(--tree-pin-border)]"
@@ -1813,7 +1813,11 @@ function TreeMapRenderer({
               side="top"
               sideOffset={28}
               collisionPadding={12}
-              collisionAvoidance={{ side: "flip", align: "shift" }}
+              collisionAvoidance={{
+                side: "flip",
+                align: "shift",
+                fallbackAxisSide: "end",
+              }}
               positionMethod="fixed"
               anchor={() => inspectionAnchor.current}
               initialFocus={false}
