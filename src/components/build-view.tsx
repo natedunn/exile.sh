@@ -261,7 +261,7 @@ function SectionNav({
   return (
     <nav
       className={cn(
-        "group/nav sticky top-0 z-5 -mx-(--shell-gutter) min-w-0 border-b border-rule-strong bg-paper transition-shadow duration-220 ease-out",
+        "group/nav sticky top-0 z-5 -mx-(--shell-gutter) min-w-0 border-b border-rule bg-paper transition-shadow duration-220 ease-out",
         buildNavHeightClass,
         "data-pinned:z-50 data-pinned:shadow-nav-pinned"
       )}
@@ -314,7 +314,7 @@ function SectionNav({
         >
           <a
             href="#"
-            className="group/identity relative isolate flex h-full w-max max-w-75 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-l border-rule-strong pl-4 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus max-lg:max-w-55 max-sm:pl-3"
+            className="group/identity relative isolate flex h-full w-max max-w-75 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-l border-rule pl-4 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus max-lg:max-w-55 max-sm:pl-3"
             title="Back to top"
             aria-label="Go to top"
             onClick={(event) => {
