@@ -135,10 +135,11 @@ for key, value in raw_mods.items():
     if value['generation_type'] not in ['prefix', 'suffix', 'corrupted', 'instilled'] and not sacrifice:
         accounting.add('mod', key, 'excluded', 'Unsupported generation type', generationType=value['generation_type'], domain=value['domain'])
         continue
-    if value['domain'] not in ['item', 'flask', 'misc', 'jewel', 'abyss_jewel', 'desecrated']:
+    if value['domain'] not in ['item', 'flask', 'misc', 'jewel', 'abyss_jewel', 'desecrated', 'assassin_coin']:
         accounting.add('mod', key, 'excluded', 'Unsupported domain', domain=value['domain'])
         continue
-    if (key not in mod_ids and not sacrifice) or not value.get('text') or 'UNUSED' in key.upper():
+    assassin_coin = value['domain'] == 'assassin_coin'
+    if (key not in mod_ids and not sacrifice and not assassin_coin) or not value.get('text') or 'UNUSED' in key.upper():
         accounting.add('mod', key, 'excluded', 'Missing PoB ID, untranslated text or UNUSED identity', inPob=key in mod_ids, hasText=bool(value.get('text')), unused='UNUSED' in key.upper())
         continue
     accounting.add('mod', key, 'imported')
@@ -199,7 +200,7 @@ def essence_outcomes(mod_id, affix):
     three_way = lambda key: all(part in raw_mods[key]['stats'][0]['id'] for part in ('armour', 'evasion', 'energy_shield'))
     found = sorted(
         key for key, value in mods.items()
-        if value['source'] == 'normal' and value['affix'] == affix and same_roll(key, raw_mods[key]) and not three_way(key)
+        if value['source'] == 'normal' and value['domain'] == 'item' and value['affix'] == affix and same_roll(key, raw_mods[key]) and not three_way(key)
     )
     # Some outcomes exist only on essences (Perfect Essence of the Infinite's
     # "% increased Strength"). They carry no base weights, so all are kept.
@@ -478,30 +479,49 @@ if missing_unique_names:
 
     for item_name in missing_unique_names:
         card = poe2db_cards.get(item_name)
-        if not card:
-            continue
-        base_name = card['baseName']
         art_options = unique_art[item_name]
-        art = next((a for a in art_options if base_name.lower() in a['visual_identity'].get('dds_file', '').lower()), art_options[0])
-        image = art['visual_identity'].get('dds_file', '')
-        candidates = by_name.get(base_name, [])
-        resolved_class = item_class(candidates[0]['item_class']) if candidates else item_class(art['item_class'])
-        item_slug = 'unique-' + slug(item_name) + '-' + slug(base_name)
-        if item_slug in uniques:
-            continue
-        effects = [{'text': line, 'variants': []} for line in card['implicits'] + card['explicits']]
-        accounting.add('provisionalUnique', item_name, 'imported', output=item_slug, source='poe2db')
-        uniques[item_slug] = {
-            'slug': item_slug, 'kind': 'unique', 'name': item_name, 'baseName': base_name,
-            'baseSlug': 'base-' + slug(base_name) if 'base-' + slug(base_name) in bases else None,
-            'itemClass': resolved_class,
-            'image': REPOE + image.replace('.dds', '.webp') if image else '',
-            'variants': [{'id': 0, 'name': 'Current'}], 'complex': False,
-            'implicitCount': len(card['implicits']), 'modifiers': effects,
-            'metadata': [],
-            'provisional': {'source': 'poe2db'},
-        }
-        provisional_count += 1
+        if card:
+            base_name = card['baseName']
+            art = next((a for a in art_options if base_name.lower() in a['visual_identity'].get('dds_file', '').lower()), art_options[0])
+            image = art['visual_identity'].get('dds_file', '')
+            candidates = by_name.get(base_name, [])
+            resolved_class = item_class(candidates[0]['item_class']) if candidates else item_class(art['item_class'])
+            item_slug = 'unique-' + slug(item_name) + '-' + slug(base_name)
+            if item_slug in uniques:
+                continue
+            effects = [{'text': line, 'variants': []} for line in card['implicits'] + card['explicits']]
+            accounting.add('provisionalUnique', item_name, 'imported', output=item_slug, source='poe2db')
+            uniques[item_slug] = {
+                'slug': item_slug, 'kind': 'unique', 'name': item_name, 'baseName': base_name,
+                'baseSlug': 'base-' + slug(base_name) if 'base-' + slug(base_name) in bases else None,
+                'itemClass': resolved_class,
+                'image': REPOE + image.replace('.dds', '.webp') if image else '',
+                'variants': [{'id': 0, 'name': 'Current'}], 'complex': False,
+                'implicitCount': len(card['implicits']), 'modifiers': effects,
+                'metadata': [],
+                'provisional': {'source': 'poe2db'},
+            }
+            provisional_count += 1
+        else:
+            art = art_options[0]
+            resolved_class = item_class(art['item_class'])
+            base_name = resolved_class
+            image = art['visual_identity'].get('dds_file', '')
+            item_slug = 'unique-' + slug(item_name) + '-' + slug(base_name)
+            if item_slug in uniques:
+                continue
+            accounting.add('provisionalUnique', item_name, 'imported', output=item_slug, source='repoe')
+            uniques[item_slug] = {
+                'slug': item_slug, 'kind': 'unique', 'name': item_name, 'baseName': base_name,
+                'baseSlug': None,
+                'itemClass': resolved_class,
+                'image': REPOE + image.replace('.dds', '.webp') if image else '',
+                'variants': [{'id': 0, 'name': 'Current'}], 'complex': False,
+                'implicitCount': 0, 'modifiers': [],
+                'metadata': [],
+                'provisional': {'source': 'repoe'},
+            }
+            provisional_count += 1
 
 # Recipe edges are reviewed separately; base name similarity is never evidence
 # that a particular unique can be upgraded to a form.

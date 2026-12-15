@@ -16,7 +16,9 @@ import { AugmentSocket } from "./augment-tooltip"
 import { Popover, PopoverTrigger } from "./ui/popover"
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs"
 import {
+  COIN_SLOTS,
   describeEquipment,
+  equipmentCoinSlots,
   equipmentJewelSlots,
   EQUIPMENT_SLOTS,
 } from "../../shared/equipment"
@@ -344,9 +346,14 @@ function EquipmentDisplayContent({
     ...set3Slots,
   ])
   const jewelSlots = new Set(equipmentJewelSlots(build, gear))
+  const coinSlots = equipmentCoinSlots(build, gear)
+  const coinSlotSet = new Set(coinSlots)
+  const showCoins =
+    coinSlots.length > 0 || build.ascendancy.toLowerCase() === "assassin"
   const extras = equipped.filter(
     (s) =>
       !known.has(s.name) &&
+      !coinSlotSet.has(s) &&
       !(
         jewelSlots.has(s) &&
         [...known].some((name) => s.name.startsWith(`${name} Jewel Socket `))
@@ -407,6 +414,29 @@ function EquipmentDisplayContent({
           </div>
         </div>
       </div>
+      {showCoins && (
+        <section data-slot="equipment-coins" className="mt-7">
+          <h3 className="mb-4 font-display text-xl">Prospero&apos;s Coins</h3>
+          <div className="grid grid-cols-[repeat(auto-fill,128px)] gap-4">
+            {COIN_SLOTS.map((slot, index) => {
+              const matched =
+                coinSlots.find((s) => s.name === slot.name) ??
+                coinSlots.at(index)
+              return (
+                <GearSlot
+                  key={`${slot.name}-${gear.id}`}
+                  name={matched?.name ?? slot.name}
+                  label={slot.label}
+                  area={slot.area}
+                  {...(matched
+                    ? slotItem(matched.name)
+                    : { item: undefined, missing: false })}
+                />
+              )
+            })}
+          </div>
+        </section>
+      )}
       {extras.length > 0 && (
         <section data-slot="equipment-extras" className="mt-7">
           <h3 className="mb-4 font-display text-xl">Additional equipment</h3>

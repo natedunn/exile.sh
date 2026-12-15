@@ -9,6 +9,7 @@ import {
   Hand,
   Footprints,
   Circle,
+  Coins,
   Shirt,
 } from "lucide-react"
 
@@ -27,11 +28,13 @@ export function SlotIcon({ slot }: { slot: string }) {
               ? FlaskConical
               : slot.includes("Ring")
                 ? Circle
-                : slot.includes("Charm") ||
-                    slot === "Amulet" ||
-                    slot === "Jewel"
-                  ? Gem
-                  : Shield
+                : slot.includes("Coin")
+                  ? Coins
+                  : slot.includes("Charm") ||
+                      slot === "Amulet" ||
+                      slot === "Jewel"
+                    ? Gem
+                    : Shield
   return <Icon aria-hidden="true" />
 }
 export function ItemArtwork({
