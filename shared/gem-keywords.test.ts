@@ -96,4 +96,20 @@ describe("gem keyword matching", () => {
       key: "Empowered",
     })
   })
+
+  it("links Lesser/Moderate/Greater Affinity to AffinityModifier instead of Trinity Affinity", () => {
+    expect(matches("Grants a random Lesser Affinity")).toEqual([
+      { label: "Lesser Affinity", key: "AffinityModifier" },
+    ])
+    expect(matches("Grants a random Moderate Affinity")).toEqual([
+      { label: "Moderate Affinity", key: "AffinityModifier" },
+    ])
+    expect(matches("Grants (0-1) random Greater Affinity")).toEqual([
+      { label: "Greater Affinity", key: "AffinityModifier" },
+    ])
+    expect(matches("Gain Fire Affinity")).toContainEqual({
+      label: "Affinity",
+      key: "Affinity",
+    })
+  })
 })

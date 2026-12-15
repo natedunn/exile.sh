@@ -128,6 +128,14 @@ export function keywordIndex(data: KeywordData): KeywordIndex {
     aliases.set(`${type} charge`, "Charges")
     aliases.set(`${type} charges`, "Charges")
   }
+  // PoE2 1.0 Affinity modifiers ("Lesser/Moderate/Greater Affinity") are item
+  // modifiers (AffinityModifier), distinct from Trinity's Affinity buff.
+  for (const tier of ["lesser", "moderate", "greater"]) {
+    aliases.set(`${tier} affinity`, "AffinityModifier")
+    aliases.set(`${tier} affinities`, "AffinityModifier")
+  }
+  aliases.set("affinity modifier", "AffinityModifier")
+  aliases.set("affinity modifiers", "AffinityModifier")
   // Last, so a keyword's own name cannot bring an unlinked label back.
   for (const name of unlinked) aliases.delete(name)
   for (const [name, key] of Object.entries(relinked)) aliases.set(name, key)
