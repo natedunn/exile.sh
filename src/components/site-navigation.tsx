@@ -6,10 +6,10 @@ import {
   Gem,
   Menu,
   Newspaper,
-  Network,
   Settings,
   Sword,
   UserRound,
+  Waypoints,
   XIcon,
 } from "lucide-react"
 import { Link } from "@tanstack/react-router"
@@ -56,11 +56,11 @@ export function SiteNavigation({ filters }: { filters: Filters }) {
   // Both presentations use the same destinations as the site grows.
   const destinations = [
     { label: "Economy", to: "/economy", icon: ChartLine },
-    { label: "Build Bin", to: "/build-bin", icon: Box },
     { label: "Gems", to: "/gems", icon: Gem },
     { label: "Items", to: "/items", icon: Sword },
-    { label: "Trees", to: "/trees", icon: Network },
+    { label: "Trees", to: "/trees", icon: Waypoints },
     { label: "Keywords", to: "/keywords", icon: BookOpen },
+    { label: "Build Bin", to: "/build-bin", icon: Box },
     { label: "Patch Notes", to: "/patch-notes", icon: Newspaper },
   ] as const
   return (

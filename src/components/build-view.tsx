@@ -18,14 +18,13 @@ import {
   ArrowUp,
   Check,
   Copy,
-  Diamond,
   Download,
   Gem,
   Info,
   Link2,
   ScrollText,
   Shield,
-  Swords,
+  Sword,
   Waypoints,
 } from "lucide-react"
 import { Button } from "./ui/button"
@@ -63,10 +62,10 @@ import { ItemTreeVersionProvider } from "./item-reference-tooltip"
 import { cn } from "cn"
 
 const sections = [
-  { id: "equipment", label: "Equipment", icon: Swords },
+  { id: "equipment", label: "Equipment", icon: Sword },
   { id: "skills", label: "Skills", icon: Gem },
   { id: "tree", label: "Trees", icon: Waypoints },
-  { id: "jewels", label: "Jewels", icon: Diamond },
+  { id: "jewels", label: "Jewels", icon: Gem },
   { id: "notes", label: "Notes", icon: ScrollText },
 ] as const
 type SectionId = (typeof sections)[number]["id"]
@@ -262,81 +261,17 @@ function SectionNav({
   return (
     <nav
       className={cn(
-        "group/nav sticky top-0 z-5 min-w-0 border-b border-rule-strong bg-paper transition-shadow duration-220 ease-out",
+        "group/nav sticky top-0 z-5 -mx-(--shell-gutter) min-w-0 border-b border-rule-strong bg-paper transition-shadow duration-220 ease-out",
         buildNavHeightClass,
         "data-pinned:z-50 data-pinned:shadow-nav-pinned"
       )}
       aria-label="Build sections"
       data-pinned={pinned || undefined}
     >
-      {/* The build's identity leads the strip and returns the reader to the
-          masthead; the section list follows the main navigation's styling. */}
-      <div className="flex h-full items-center px-[var(--shell-gutter)] transition-[padding-left] duration-320 ease-out group-data-pinned/nav:pl-0 motion-reduce:transition-none">
-        <div
-          data-testid="build-nav-identity-reveal"
-          className="grid h-full shrink-0 [transform:translateX(-18px)] grid-cols-[0fr] opacity-0 transition-[grid-template-columns,margin-right,opacity,transform] [transition-duration:320ms,320ms,220ms,320ms] ease-out group-data-pinned/nav:mr-8 group-data-pinned/nav:[transform:translateX(0)] group-data-pinned/nav:grid-cols-[1fr] group-data-pinned/nav:opacity-100 motion-reduce:transition-none max-lg:group-data-pinned/nav:mr-4"
-          inert={!pinned}
-          aria-hidden={!pinned}
-        >
-          <div className="min-w-0 overflow-hidden">
-            {/* The identity closes with a hairline before the list, like the
-                frame's dividers, and the whole block is the link back to the
-                top. */}
-            <a
-              href="#"
-              className="group/identity relative isolate flex h-full w-max max-w-75 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-r border-rule-strong pr-4 pl-[min(var(--shell-gutter),16px)] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus max-lg:max-w-55 max-sm:pr-3"
-              title="Back to top"
-              aria-label="Go to top"
-              onClick={(event) => {
-                if (
-                  event.defaultPrevented ||
-                  event.button !== 0 ||
-                  event.metaKey ||
-                  event.ctrlKey ||
-                  event.shiftKey ||
-                  event.altKey
-                )
-                  return
-                event.preventDefault()
-                scrollToTop()
-              }}
-            >
-              {portrait ? (
-                <img
-                  src={portrait}
-                  alt=""
-                  width={36}
-                  height={36}
-                  className="size-9 shrink-0 rounded-full border border-rule-strong bg-surface object-cover"
-                />
-              ) : (
-                <span
-                  className="grid size-9 shrink-0 place-items-center rounded-full border border-rule-strong bg-surface text-brand [&>svg]:size-4"
-                  aria-hidden="true"
-                >
-                  <Shield />
-                </span>
-              )}
-              <span className="flex min-w-0 flex-col gap-0.5 max-sm:hidden">
-                <strong className="truncate text-sm font-medium text-ink">
-                  {build.ascendancy || build.className}
-                </strong>
-                <span className="truncate font-mono text-label text-ink-muted">
-                  Level {build.level} · {build.className}
-                </span>
-              </span>
-              {/* Native-size dither cells form the rising edge and texture
-                  the bronze fill. */}
-              <span
-                className="pointer-events-none absolute inset-0 z-1 flex [transform:translateY(calc(100%+48px))] items-center justify-center gap-2.5 bg-brand text-sm leading-[1.2] font-semibold text-paper transition-transform duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/identity:[transform:translateY(0)] group-focus-visible/identity:[transform:translateY(0)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-12 before:h-12 before:rotate-180 before:bg-brand before:[mask-image:var(--dither-fade-y)] before:[mask-size:auto] before:[mask-position:center] before:[mask-repeat:repeat-x] before:content-[''] after:pointer-events-none after:absolute after:inset-0 after:bg-scrim/20 after:[mask-image:var(--dither-fade-y)] after:[mask-size:auto] after:[mask-position:center] after:[mask-repeat:repeat-x] after:content-[''] motion-reduce:transition-none max-sm:gap-0 [&>*]:relative [&>*]:z-1 [&>svg]:size-4.5 [&>svg]:shrink-0"
-                aria-hidden="true"
-              >
-                <ArrowUp />
-                <span className="max-sm:hidden">Go to top</span>
-              </span>
-            </a>
-          </div>
-        </div>
+      {/* Section links stay anchored on the left; the build identity and
+          back-to-top link fade in on the right when scrolled so nothing
+          shifts. */}
+      <div className="flex h-full items-center px-(--shell-gutter)">
         {/* The list matches the masthead: icon labels with a tinted plate
             on the current section. */}
         <ul
@@ -371,6 +306,64 @@ function SectionNav({
             </li>
           ))}
         </ul>
+        <div
+          data-testid="build-nav-identity-reveal"
+          className="ml-auto flex h-full shrink-0 [transform:translateX(12px)] items-center opacity-0 transition-[opacity,transform] duration-220 ease-out group-data-pinned/nav:[transform:translateX(0)] group-data-pinned/nav:opacity-100 motion-reduce:transition-none"
+          inert={!pinned}
+          aria-hidden={!pinned}
+        >
+          <a
+            href="#"
+            className="group/identity relative isolate flex h-full w-max max-w-75 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-l border-rule-strong pl-4 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus max-lg:max-w-55 max-sm:pl-3"
+            title="Back to top"
+            aria-label="Go to top"
+            onClick={(event) => {
+              if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return
+              event.preventDefault()
+              scrollToTop()
+            }}
+          >
+            {portrait ? (
+              <img
+                src={portrait}
+                alt=""
+                width={36}
+                height={36}
+                className="size-9 shrink-0 rounded-full border border-rule-strong bg-surface object-cover"
+              />
+            ) : (
+              <span
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-rule-strong bg-surface text-brand [&>svg]:size-4"
+                aria-hidden="true"
+              >
+                <Shield />
+              </span>
+            )}
+            <span className="flex min-w-0 flex-col gap-0.5 max-sm:hidden">
+              <strong className="truncate text-sm font-medium text-ink">
+                {build.ascendancy || build.className}
+              </strong>
+              <span className="truncate font-mono text-label text-ink-muted">
+                Level {build.level} · {build.className}
+              </span>
+            </span>
+            <span
+              className="pointer-events-none absolute inset-0 z-1 flex [transform:translateY(100%)] items-center justify-center gap-2 bg-brand text-sm leading-[1.2] font-semibold text-paper transition-transform duration-220 ease-out group-hover/identity:[transform:translateY(0)] group-focus-visible/identity:[transform:translateY(0)] motion-reduce:transition-none max-sm:gap-0 [&>svg]:size-4.5 [&>svg]:shrink-0"
+              aria-hidden="true"
+            >
+              <ArrowUp />
+              <span className="max-sm:hidden">Go to top</span>
+            </span>
+          </a>
+        </div>
       </div>
     </nav>
   )
@@ -523,13 +516,10 @@ export function BuildView({
             emblem beside a serif title over a mono meta line, the portrait
             dithered into the right of the frame, and the actions anchored
             to its bottom edge. */}
-        <PageHeading className="max-lg:flex-wrap">
+        <PageHeading className="overflow-hidden max-lg:flex-wrap">
           <div className="relative z-1 flex min-w-0 flex-1 items-center gap-6 max-sm:gap-4">
-            {/* The class emblem under a dithered bronze glow. The glow is
-                used at its native 640px so the cells stay crisp; the
-                masthead clips whatever spills past the frame. */}
             <div
-              className="relative z-1 grid size-21 shrink-0 place-items-center rounded-full border border-rule-strong bg-surface text-brand before:pointer-events-none before:absolute before:top-1/2 before:left-1/2 before:-z-1 before:size-160 before:-translate-x-1/2 before:-translate-y-1/2 before:bg-brand before:[mask-image:var(--dither-glow)] before:[mask-size:auto] before:[mask-position:center] before:[mask-repeat:no-repeat] before:opacity-8 before:content-[''] max-sm:hidden [&>svg]:size-8"
+              className="relative z-1 grid size-21 shrink-0 place-items-center rounded-full border border-rule-strong bg-surface text-brand max-sm:hidden [&>svg]:size-8"
               aria-hidden="true"
             >
               {portrait ? (
@@ -603,12 +593,10 @@ export function BuildView({
             </Button>
           </div>
         </PageHeading>
-        {/* A section strip runs under the masthead and sticks to the top of
-            the viewport; the sections stack below at full width. */}
-        {/* Sections run flush to the content column: the outer insets that
-            once reached a frame collapse to nothing. */}
+        {/* A section strip runs flush across the frame under the masthead and
+            sticks to the top of the viewport; the sections stack below. */}
+        <SectionNav build={build} portrait={portrait} />
         <div className="relative min-w-0 [--shell-gutter:0px]">
-          <SectionNav build={build} portrait={portrait} />
           <div className="min-w-0">
             <BuildSection id="equipment">
               <BuildSectionStrip>

@@ -76,14 +76,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         data-testid="site-header"
         className={cn(
           navigationHeight,
-          "relative shrink-0 border-b border-rule"
+          "relative shrink-0 border-b border-rule bg-paper"
         )}
       >
         <Masthead className="h-full" />
       </header>
       <main
         id="main"
-        className="relative isolate flex w-full min-w-0 flex-1 flex-col px-(--shell-gutter) before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-1 before:h-30 before:bg-brand before:[mask-image:var(--dither-fade-y-short)] before:[mask-size:auto] before:[mask-repeat:repeat-x] before:opacity-6 before:content-['']"
+        className="relative isolate flex w-full min-w-0 flex-1 flex-col bg-paper px-(--shell-gutter)"
       >
         {children}
       </main>

@@ -25,6 +25,7 @@ export function equipmentCoinSlots(
     if (!item) return false
     return (
       describeEquipment(item).artwork?.itemClass === "Coin" ||
+      describeEquipment(item).artwork?.itemClass === "AssassinCoin" ||
       /\bProspero's Coin\b/i.test(item.text) ||
       /^Item Class:\s*Coin$/im.test(item.text)
     )

@@ -5,7 +5,15 @@ from data_sources import build_root
 import concurrent.futures, hashlib, json, pathlib, urllib.request
 ROOT = build_root(__file__)
 SOURCE = 'https://repoe-fork.github.io/poe2/'
-CLASSES = {'Body Armour','Helmet','Gloves','Boots','Shield','Buckler','Focus','One Hand Mace','Two Hand Mace','Warstaff','Spear','Bow','Crossbow','Talisman','Ring','Amulet','Staff','Belt','Wand','Sceptre','Quiver','LifeFlask','ManaFlask','UtilityFlask','Jewel'}
+CLASSES = {
+    'Body Armour', 'Helmet', 'Gloves', 'Boots',
+    'Shield', 'TowerShield', 'Targe', 'CrestShield', 'Buckler', 'Focus',
+    'One Hand Mace', 'Two Hand Mace', 'One Hand Sword', 'Two Hand Sword',
+    'One Hand Axe', 'Two Hand Axe', 'Claw', 'Dagger', 'Flail', 'TrapTool',
+    'Warstaff', 'Spear', 'Bow', 'Crossbow', 'Talisman', 'Staff', 'Wand', 'Sceptre', 'Quiver',
+    'Ring', 'Amulet', 'Belt', 'AssassinCoin', 'FishingRod',
+    'LifeFlask', 'ManaFlask', 'UtilityFlask', 'Jewel',
+}
 art_dir = ROOT / 'public/equipment'
 art_dir.mkdir(exist_ok=True)
 raw = {name: urllib.request.urlopen(SOURCE+name+'.min.json',timeout=30).read() for name in ['base_items','uniques']}
