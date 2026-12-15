@@ -7,7 +7,9 @@ import { readDataJson } from "./data-test-files"
 import { keywordIndex } from "../src/lib/gem-keywords"
 import {
   buildKeywordDirectory,
+  buildKeywordSourceMembership,
   findKeywordConnections,
+  KEYWORD_CATEGORIES,
   searchKeywords,
 } from "./keywords"
 
@@ -86,5 +88,31 @@ describe("keyword directory and cross-reference index", () => {
     expect(connections.gems.length).toBeGreaterThan(0)
     expect(connections.passives.length).toBeGreaterThan(0)
     expect(connections.relatedKeywords.length).toBeGreaterThan(0)
+  })
+
+  it("classifies keywords into topical categories automatically", () => {
+    const counts = new Map<string, number>()
+    for (const entry of directory.entries) {
+      counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1)
+    }
+    for (const { id } of KEYWORD_CATEGORIES) {
+      expect(counts.get(id) ?? 0).toBeGreaterThan(0)
+    }
+    expect(directory.byKey.get("Ignite")?.category).toBe("ailments")
+    expect(directory.byKey.get("AffinityModifier")?.category).toBe("items")
+    expect(directory.byKey.get("AbyssalDepths")?.category).toBe("endgame")
+  })
+
+  it("builds single-pass source membership sets across gems, uniques, and passives", () => {
+    const membership = buildKeywordSourceMembership(index, {
+      gems,
+      items,
+      modifiers,
+      passiveNodes: Object.values(passiveTree.nodes),
+    })
+    expect(membership.gems?.has("BloodGround")).toBe(true)
+    expect(membership.passives?.has("BloodGround")).toBe(true)
+    expect(membership.uniques?.has("AffinityModifier")).toBe(true)
+    expect(membership.modifiers?.size).toBeGreaterThan(20)
   })
 })
