@@ -66,8 +66,8 @@ function KeywordsIndexPage() {
   const visible = search.page * PAGE_SIZE
 
   return (
-    <div className="min-w-0">
-      <PageHeading>
+    <div className="flex min-w-0 flex-1 flex-col">
+      <PageHeading className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)]">
         <PageHeadingCopy>
           <PageTitle>Keywords</PageTitle>
           <PageMeta>

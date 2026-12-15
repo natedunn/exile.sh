@@ -28,6 +28,7 @@ export type KeywordDirectory = {
 export type TreeNodeSource = {
   id: string
   name?: string
+  icon?: string
   stats?: string[]
   options?: { name?: string; stats?: string[] }[]
   notable?: boolean
@@ -57,6 +58,7 @@ export type KeywordConnections = {
   passives: {
     id: string
     name: string
+    icon: string
     ascendancy: string
     notable: boolean
     keystone: boolean
@@ -65,6 +67,7 @@ export type KeywordConnections = {
   atlasNodes: {
     id: string
     name: string
+    icon: string
     subtree: string
     notable: boolean
     keystone: boolean
@@ -337,6 +340,7 @@ export function findKeywordConnections(
       passives.push({
         id: node.id,
         name: node.name,
+        icon: node.icon ?? "",
         ascendancy: node.ascendancy ?? "",
         notable: Boolean(node.notable),
         keystone: Boolean(node.keystone),
@@ -367,6 +371,7 @@ export function findKeywordConnections(
       atlasNodes.push({
         id: node.id,
         name: node.name,
+        icon: node.icon ?? "",
         subtree: node.atlasSubtree ?? "",
         notable: Boolean(node.notable),
         keystone: Boolean(node.keystone),
