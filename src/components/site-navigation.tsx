@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import {
+  BookOpen,
   Box,
   ChartLine,
   Gem,
@@ -59,6 +60,7 @@ export function SiteNavigation({ filters }: { filters: Filters }) {
     { label: "Gems", to: "/gems", icon: Gem },
     { label: "Items", to: "/items", icon: Sword },
     { label: "Trees", to: "/trees", icon: Network },
+    { label: "Keywords", to: "/keywords", icon: BookOpen },
     { label: "Patch Notes", to: "/patch-notes", icon: Newspaper },
   ] as const
   return (
