@@ -1,3 +1,4 @@
+import { cn } from "cn"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
 import { useDeferredValue, useMemo } from "react"
@@ -119,12 +120,15 @@ function KeywordsIndexPage() {
           </div>
           <ul className={framedGrid}>
             {results.slice(0, visible).map((entry) => (
-              <li key={entry.slug} className={framedCell}>
+              <li
+                key={entry.slug}
+                className={cn(framedCell, "flex min-w-0 items-stretch")}
+              >
                 <Link
                   to="/keywords/$slug"
                   params={{ slug: entry.slug }}
                   search={{ q: "", page: 1 }}
-                  className="flex min-w-0 flex-1 flex-col gap-1.5 px-4 py-3.5 transition-colors duration-120 hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="flex h-full min-w-0 flex-1 flex-col gap-1.5 px-4 py-3.5 transition-colors duration-120 hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <span className="text-sm font-medium text-ink">
                     {entry.term}
