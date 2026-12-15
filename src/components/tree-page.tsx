@@ -9,6 +9,7 @@ import {
 import {
   validateAscendancySearch,
   validatePassiveSearch,
+  validateStaticTreeSearch,
 } from "../lib/tree-search"
 import type { TreeSearch } from "../lib/tree-search"
 import type { TreeType } from "./passive-tree"
@@ -54,21 +55,25 @@ export function TreePage({ type }: { type: TreeType }) {
     return () => window.removeEventListener("storage", restore)
   }, [])
   const activeAscendancy = search.ascendancy ?? savedAscendancy
-  // Only the passive and ascendancy pages keep URL state; the validators drop
-  // defaults, None and an unseen flag without Oracle.
-  const update = (next: TreeSearch) => {
+  const update = (next: TreeSearch, replace = false) => {
     const to =
       type === "passive"
         ? "/trees/passive"
         : type === "ascendancy"
           ? "/trees/ascendancies"
-          : undefined
-    if (!to) return
+          : type === "atlas"
+            ? "/trees/atlas"
+            : "/trees/genesis"
     const validate =
-      type === "passive" ? validatePassiveSearch : validateAscendancySearch
+      type === "passive"
+        ? validatePassiveSearch
+        : type === "ascendancy"
+          ? validateAscendancySearch
+          : validateStaticTreeSearch
     void navigate({
       to,
       search: validate({ ...search, ...next }),
+      replace,
       resetScroll: false,
     })
   }
@@ -152,6 +157,10 @@ export function TreePage({ type }: { type: TreeType }) {
         onSectionChange={changeAscendancy}
         showUnseen={search.unseen === true}
         onShowUnseenChange={changeUnseen}
+        initialQuery={search.q}
+        onQuerySync={(q) => update({ q: q || undefined }, true)}
+        initialNodeId={search.node}
+        onSelectNode={(node) => update({ node }, true)}
       />
     </section>
   )

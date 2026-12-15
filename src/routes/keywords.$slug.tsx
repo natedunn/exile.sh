@@ -448,7 +448,10 @@ function KeywordDetailPage() {
                           {node.ascendancy ? (
                             <Link
                               to="/trees/ascendancies"
-                              search={{ ascendancy: node.ascendancy }}
+                              search={{
+                                ascendancy: node.ascendancy,
+                                node: node.id,
+                              }}
                               className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                             >
                               {cardContent}
@@ -456,6 +459,7 @@ function KeywordDetailPage() {
                           ) : (
                             <Link
                               to="/trees/passive"
+                              search={{ node: node.id }}
                               className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                             >
                               {cardContent}
@@ -491,6 +495,7 @@ function KeywordDetailPage() {
                         >
                           <Link
                             to="/trees/atlas"
+                            search={{ node: node.id }}
                             className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                           >
                             <NodeIcon

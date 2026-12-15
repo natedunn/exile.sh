@@ -30,6 +30,14 @@ export type TreeSearchOptions = {
   searchHotkey?: boolean
   /** Show clickable results below the input. Defaults to true. */
   showSearchResults?: boolean
+  /** Initial search query (e.g. from URL ?q=). */
+  initialQuery?: string
+  /** Called when the search query changes, to sync ?q= in the URL. */
+  onQuerySync?: (query: string) => void
+  /** Node ID to reveal and highlight on load (e.g. from URL ?node=). */
+  initialNodeId?: string
+  /** Called when a user selects a node from search, to sync ?node= in the URL. */
+  onSelectNode?: (nodeId: string) => void
 }
 
 export function TreeSearch({
@@ -41,6 +49,7 @@ export function TreeSearch({
   searching = false,
   searchHotkey = true,
   showSearchResults = true,
+  defaultOpen = false,
 }: TreeSearchOptions & {
   searching?: boolean
   artwork?: Record<string, string>
@@ -48,8 +57,9 @@ export function TreeSearch({
   onQueryChange: (query: string) => void
   results: TreeNode[]
   onSelect: (node: TreeNode) => void
+  defaultOpen?: boolean
 }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
   const root = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)

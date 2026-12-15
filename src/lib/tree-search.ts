@@ -7,6 +7,8 @@ export type TreeSearch = {
   version?: TreeVersion
   ascendancy?: string
   unseen?: true
+  q?: string
+  node?: string
 }
 
 function readVersion(value: unknown) {
@@ -25,12 +27,35 @@ function readAscendancy(search: Record<string, unknown>) {
     : undefined
 }
 
+function readQuery(value: unknown) {
+  if (typeof value !== "string") return undefined
+  const trimmed = value.trim().slice(0, 120)
+  return trimmed || undefined
+}
+
+function readNode(value: unknown) {
+  if (typeof value !== "string" && typeof value !== "number") return undefined
+  const text = String(value).trim()
+  return /^[a-zA-Z0-9_-]{1,64}$/.test(text) ? text : undefined
+}
+
+export function validateStaticTreeSearch(
+  search: Record<string, unknown>
+): TreeSearch {
+  return {
+    q: readQuery(search.q),
+    node: readNode(search.node),
+  }
+}
+
 export function validateAscendancySearch(
   search: Record<string, unknown>
 ): TreeSearch {
   return {
     version: readVersion(search.version),
     ascendancy: readAscendancy(search),
+    q: readQuery(search.q),
+    node: readNode(search.node),
   }
 }
 

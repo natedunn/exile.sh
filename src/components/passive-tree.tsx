@@ -652,10 +652,11 @@ function TreeMapRenderer({
   showSearchResults = true,
   pinningEnabled = true,
   initialNodeId,
+  initialQuery,
+  onQuerySync,
+  onSelectNode,
 }: TreeSearchOptions &
   TooltipPinOptions & {
-    /** Node to reveal when opening from an allocated-passive card. */
-    initialNodeId?: string
     treeType?: TreeType
     mode?: "interactive" | "preview" | "ascendancy"
     /** Stable full geometry for camera bounds, independent of visibility filters. */
@@ -1291,7 +1292,12 @@ function TreeMapRenderer({
           artwork={combinedArtwork}
           searchHotkey={searchHotkey}
           showSearchResults={showSearchResults}
-          onSelect={selectTreeNode}
+          initialQuery={initialQuery}
+          onQuerySync={onQuerySync}
+          onSelect={(match) => {
+            selectTreeNode(match)
+            onSelectNode?.(match.baseId ?? match.id)
+          }}
         />
       )}
       {mode !== "preview" && (
@@ -2327,6 +2333,10 @@ function TreeExplorerContent({
           searchable={panelOptions.searchable}
           searchHotkey={panelOptions.searchHotkey}
           showSearchResults={panelOptions.showSearchResults}
+          initialQuery={panelOptions.initialQuery}
+          onQuerySync={panelOptions.onQuerySync}
+          initialNodeId={panelOptions.initialNodeId}
+          onSelectNode={panelOptions.onSelectNode}
           options={
             panelOptions.showPanel !== false &&
             panelOptions.showVersionSelector !== false
