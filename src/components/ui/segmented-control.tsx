@@ -3,7 +3,8 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 
-/* A bordered row of buttons for changing a value in place. */
+/* A bordered row of buttons for changing a value in place, as tall as
+   every other form control; its buttons fill it. */
 function SegmentedControl({
   className,
   ...props
@@ -12,7 +13,7 @@ function SegmentedControl({
     <div
       data-slot="segmented-control"
       className={cn(
-        "inline-flex border border-rule-strong bg-surface [&>*+*]:border-l [&>*+*]:border-rule-strong",
+        "inline-flex h-control border border-rule-strong bg-surface [&>*]:h-full [&>*+*]:border-l [&>*+*]:border-rule-strong",
         className
       )}
       {...props}

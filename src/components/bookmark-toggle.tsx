@@ -7,7 +7,9 @@ export function BookmarkToggle({
   name,
   bookmarked,
   onBookmarkedChange,
+  className,
 }: {
+  className?: string
   /** What the button bookmarks, for its accessible name. */
   name: string
   bookmarked: boolean
@@ -19,7 +21,10 @@ export function BookmarkToggle({
       variant="ghost"
       size="icon"
       // One step above the card's own hover, so it reads on a hovered card.
-      className="mr-2 self-center hover:bg-rule aria-pressed:bg-notice aria-pressed:text-brand aria-pressed:hover:bg-rule"
+      className={cn(
+        "mr-2 self-center hover:bg-rule aria-pressed:bg-notice aria-pressed:text-brand aria-pressed:hover:bg-rule",
+        className
+      )}
       aria-label={`${bookmarked ? "Remove" : "Add"} ${name} ${bookmarked ? "from" : "to"} bookmarks`}
       aria-pressed={bookmarked}
       onClick={onBookmarkedChange}

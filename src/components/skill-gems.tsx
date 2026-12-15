@@ -448,7 +448,9 @@ function SkillGemsContent({
   )
 }
 
-function GemTags({
+/* A gem's type then its tags, as small badges under its name. Shared by
+   the build page and the gems lists. */
+export function GemTags({
   reference,
   support,
   tooltip = false,

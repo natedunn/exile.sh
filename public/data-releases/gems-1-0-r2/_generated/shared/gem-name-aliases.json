@@ -1,0 +1,109 @@
+{
+  "revision": "3d6df1a6600976d50131baa5698e606f31e51db5",
+  "aliases": {
+    "command: {0} ": [
+      "CommandSquireLeapSlamPlayer",
+      "CommandSquireShieldWallPlayer",
+      "CommandSquireWarcryPlayer"
+    ],
+    "compose requiem": [
+      "CrossbowRequiemAmmoPlayer"
+    ],
+    "fire spell on melee hit": [
+      "MetaCastFireSpellOnHitPlayer"
+    ],
+    "grasp of darkness": [
+      "EngulfedInDarknessFromHitWithChaosSkillsPlayer"
+    ],
+    "honourbound": [
+      "HonourboundBladeEmpowermentPlayer"
+    ],
+    "load armour piercing rounds": [
+      "ArmourPiercingBoltsAmmoPlayer"
+    ],
+    "load explosive shot": [
+      "ExplosiveShotAmmoPlayer"
+    ],
+    "load fragmentation rounds": [
+      "FragmentationRoundsAmmoPlayer"
+    ],
+    "load galvanic rounds": [
+      "GalvanicRoundsAmmoPlayer"
+    ],
+    "load glacial bolt": [
+      "GlacialBoltAmmoPlayer"
+    ],
+    "load graven stakes": [
+      "GravenStakesAmmoPlayer"
+    ],
+    "load hailstorm rounds": [
+      "HailstormRoundsAmmoPlayer"
+    ],
+    "load high velocity rounds": [
+      "HighVelocityRoundsAmmoPlayer"
+    ],
+    "load ice shards": [
+      "IceShardsAmmoPlayer"
+    ],
+    "load incendiary shot": [
+      "IncendiaryShotAmmoPlayer"
+    ],
+    "load permafrost bolts": [
+      "PermafrostBoltsAmmoPlayer"
+    ],
+    "load plasma blast": [
+      "PlasmaBlastAmmoPlayer"
+    ],
+    "load rapid shot": [
+      "RapidShotAmmoPlayer"
+    ],
+    "load shockburst shards": [
+      "ShockburstShardsAmmoPlayer"
+    ],
+    "load siege cascade": [
+      "SiegeCascadeAmmoPlayer"
+    ],
+    "load stormblast bolts": [
+      "StormblastBoltsAmmoPlayer"
+    ],
+    "moonbeam": [
+      "TriggeredMoonbeamFromPowerChargePlayer"
+    ],
+    "poison pustule": [
+      "TriggeredToxicPustuleOnPoisonPlayer"
+    ],
+    "skeletal arsonist minion": [
+      "SummonSkeletalArsonistsPlayer"
+    ],
+    "skeletal brute minion": [
+      "SummonSkeletalBrutesPlayer"
+    ],
+    "skeletal cleric minion": [
+      "SummonSkeletalClericsPlayer"
+    ],
+    "skeletal frost mage minion": [
+      "SummonSkeletalFrostMagesPlayer"
+    ],
+    "skeletal reaver minion": [
+      "SummonSkeletalReaversPlayer"
+    ],
+    "skeletal sniper minion": [
+      "SummonSkeletalSnipersPlayer"
+    ],
+    "skeletal storm mage minion": [
+      "SummonSkeletalStormMagesPlayer"
+    ],
+    "skeletal warrior minion": [
+      "SummonSkeletalWarriorsPlayer"
+    ],
+    "spectre: {0} ": [
+      "SummonSpectrePlayer"
+    ],
+    "spirits of ngamahu": [
+      "SummonSpiritOfNgamahuPlayer"
+    ],
+    "summon demon magus": [
+      "DemonMagusPlayer"
+    ]
+  }
+}

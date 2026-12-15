@@ -1,7 +1,5 @@
-import { Link } from "@tanstack/react-router"
-import { ArrowRight, Gem, Star } from "lucide-react"
-import { StatusDot } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Gem, Star } from "lucide-react"
+import { SidebarGroup, sidebarItem } from "@/components/ui/page-layout"
 import { Field, FieldLabel } from "@/components/ui/field"
 import {
   Select,
@@ -19,7 +17,7 @@ import { HOUR } from "../../../shared/economy"
 import type { ItemRow } from "../../../shared/economy"
 import type { Filters } from "../../lib/economy-filters"
 import { ago, utc } from "../../lib/format"
-import { Icon, iconFrame } from "./icon"
+import { Icon } from "./icon"
 
 export type CategoryOption = {
   category: string
@@ -69,10 +67,7 @@ export function CategoryPicker({ f, patch, options }: Props) {
           (category) => ({ label: category, value: category })
         )}
       >
-        <SelectTrigger
-          aria-labelledby="category-label"
-          className="w-full max-lg:min-h-11"
-        >
+        <SelectTrigger aria-labelledby="category-label" className="w-full">
           <SelectValue>{label(current)}</SelectValue>
         </SelectTrigger>
         <SelectContent className="min-w-max">
@@ -88,115 +83,89 @@ export function CategoryPicker({ f, patch, options }: Props) {
   )
 }
 
-/* One category row: the active one carries a bronze bar and a dot screen
-   that fades out to the right. */
-function CategoryButton({
-  active,
-  ...props
-}: React.ComponentProps<typeof Button> & { active: boolean }) {
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      active={active}
-      aria-pressed={active}
-      className="relative flex h-auto min-h-10.5 w-full items-center justify-between gap-2 rounded-none border-0 py-1 pr-3 pl-[var(--shell-gutter)] text-left text-sm text-ink-muted hover:bg-notice-strong hover:text-ink focus-visible:bg-notice-strong focus-visible:text-ink data-active:bg-notice data-active:text-ink data-active:before:pointer-events-none data-active:before:absolute data-active:before:inset-0 data-active:before:dot-screen data-active:before:mask-[linear-gradient(to_right,black,transparent_90%)] data-active:before:text-brand data-active:before:opacity-32 data-active:before:content-[''] data-active:after:absolute data-active:after:inset-y-0 data-active:after:left-0 data-active:after:w-0.75 data-active:after:bg-brand data-active:after:content-[''] data-active:hover:bg-notice-strong data-active:focus-visible:bg-notice-strong [&_small]:text-ink-faint data-active:[&_small]:text-brand [&_svg]:block"
-      {...props}
-    />
-  )
-}
-
-export function CategorySidebar({
+/* Categories as sidebar filters; the active one is pressed. */
+export function CategoryGroup({
   f,
   patch,
   options,
+  favoriteCount,
+}: Props & { favoriteCount: number }) {
+  return (
+    <SidebarGroup label="Categories" data-testid="categories">
+      <li>
+        <button
+          type="button"
+          className={sidebarItem}
+          aria-pressed={f.favorites}
+          onClick={() => patch({ favorites: true, category: "All currencies" })}
+        >
+          <Star aria-hidden="true" />
+          <span>Watchlist</span>
+          <small>{favoriteCount}</small>
+        </button>
+      </li>
+      {options.map(({ category, count, mostTraded }) => (
+        <li key={category}>
+          <button
+            type="button"
+            className={sidebarItem}
+            aria-pressed={!f.favorites && f.category === category}
+            onClick={() => patch({ category, favorites: false })}
+          >
+            {mostTraded ? (
+              <Icon
+                key={mostTraded.id}
+                id={mostTraded.id}
+                size="sm"
+                className="shrink-0"
+              />
+            ) : (
+              <Gem aria-hidden="true" />
+            )}
+            <span>{category}</span>
+            <small>{count}</small>
+          </button>
+        </li>
+      ))}
+    </SidebarGroup>
+  )
+}
+
+/* When the source hour was last fetched, relative to the end of that hour,
+   which is when its trades were complete. Before hydration there is no
+   clock, so show the hour itself. */
+export function Freshness({
   hour,
   now,
-  favoriteCount,
   delayNotice,
-}: Props & {
+}: {
   hour: number
   now: number
-  favoriteCount: number
   delayNotice?: string
 }) {
   return (
-    <aside
-      data-testid="categories"
-      className="sticky top-0 w-full min-w-0 max-lg:hidden"
-    >
-      {/* Freshness strip: as tall as the search strip beside it (its
-          padding plus the field) so the two rules meet at the divider. */}
-      <div className="grid min-h-22.25 content-center gap-0.5 border-b border-rule-strong px-[var(--shell-gutter)] mono-label text-ink-muted">
-        <span className="text-ink-faint">Last fetched</span>
-        {/* Relative to the end of the source hour, which is when its trades
-            were complete. Before hydration there is no clock, so show the
-            hour itself. */}
-        {!now ? (
-          utc(hour)
-        ) : delayNotice ? (
-          <Tooltip>
-            <TooltipTrigger
-              delay={0}
-              render={
-                <button
-                  type="button"
-                  className="cursor-pointer justify-self-start border-0 bg-transparent p-0 mono-label text-brand-ink underline decoration-dotted underline-offset-4"
-                />
-              }
-            >
-              {ago((hour + HOUR) * 1000, now)}
-            </TooltipTrigger>
-            <TooltipContent side="bottom">{delayNotice}</TooltipContent>
-          </Tooltip>
-        ) : (
-          ago((hour + HOUR) * 1000, now)
-        )}
-      </div>
-      <nav
-        aria-label="Currency categories"
-        className="flex flex-col gap-0.5 py-3"
-      >
-        <CategoryButton
-          active={f.favorites}
-          onClick={() => patch({ favorites: true, category: "All currencies" })}
-        >
-          <span className="flex min-w-0 items-center gap-3">
-            <span className={iconFrame({ size: "category" })}>
-              <Star size={18} />
-            </span>
-            Watchlist
-          </span>
-          <small className="mono-label">{favoriteCount}</small>
-        </CategoryButton>
-        {options.map(({ category, count, mostTraded }) => (
-          <CategoryButton
-            key={category}
-            active={!f.favorites && f.category === category}
-            onClick={() => patch({ category, favorites: false })}
+    <p className="grid gap-1 px-3 mono-label text-ink-muted max-lg:hidden">
+      <span className="text-ink-faint">Last fetched</span>
+      {!now ? (
+        utc(hour)
+      ) : delayNotice ? (
+        <Tooltip>
+          <TooltipTrigger
+            delay={0}
+            render={
+              <button
+                type="button"
+                className="cursor-pointer justify-self-start border-0 bg-transparent p-0 mono-label text-brand-ink underline decoration-dotted underline-offset-4"
+              />
+            }
           >
-            <span className="flex min-w-0 items-center gap-3">
-              {mostTraded && (
-                <Icon key={mostTraded.id} id={mostTraded.id} size="category" />
-              )}
-              {category}
-            </span>
-            <small className="mono-label">{count}</small>
-          </CategoryButton>
-        ))}
-      </nav>
-      {/* Source note; not shown in the current layout. */}
-      <div className="hidden">
-        <StatusDot />
-        <strong>Source: GGG Currency Exchange</strong>
-        <p>
-          Completed trades from GGG's official Currency Exchange. Updated hourly
-          when collection is running.
-        </p>
-        <Link to="/methodology" search={f}>
-          How prices work <ArrowRight size={12} />
-        </Link>
-      </div>
-    </aside>
+            {ago((hour + HOUR) * 1000, now)}
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{delayNotice}</TooltipContent>
+        </Tooltip>
+      ) : (
+        ago((hour + HOUR) * 1000, now)
+      )}
+    </p>
   )
 }

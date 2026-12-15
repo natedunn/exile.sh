@@ -1,9 +1,9 @@
 import * as React from "react"
 import { cn } from "cn"
-import { GemSectionTitle } from "../gem-section"
+import { SectionTitle } from "../ui/section"
 
-/* The build page's sections: each opens with the gem and currency pages'
- * title voice, a bronze label trailed by a hairline, then splits into its
+/* The build page's sections: each opens with the site's section title,
+ * then splits into its
  * content and a column of the figures that belong to it, with a hairline
  * between. Rules run frame to frame, so the content takes the shell gutter
  * on its outer edge. Under the lg breakpoint the two columns stack. */
@@ -16,7 +16,7 @@ export const buildScrollMarginClass =
 export const buildSectionMainClass =
   "min-w-0 pt-4 pr-6 pb-8 pl-[var(--shell-gutter)] max-lg:px-[var(--shell-gutter)]"
 export const buildSectionAsideClass =
-  "sticky top-15 min-w-0 pt-4 pr-[var(--shell-gutter)] pb-8 pl-6 lg:-mt-11 max-lg:static max-lg:border-t max-lg:border-rule-strong max-lg:px-[var(--shell-gutter)]"
+  "sticky top-15 min-w-0 pt-4 pr-[var(--shell-gutter)] pb-8 pl-6 lg:-mt-13 max-lg:static max-lg:border-t max-lg:border-rule-strong max-lg:px-[var(--shell-gutter)]"
 
 function BuildSection({
   className,
@@ -50,7 +50,7 @@ function BuildSectionStrip({
     <header
       data-slot="build-section-strip"
       className={cn(
-        "relative flex min-h-9 flex-wrap items-center gap-x-4 gap-y-3 px-[var(--shell-gutter)] pt-8",
+        "relative flex min-h-9 flex-wrap items-center gap-x-4 gap-y-3 px-[var(--shell-gutter)] pt-10",
         !full &&
           "lg:pr-111 lg:before:pointer-events-none lg:before:absolute lg:before:inset-y-0 lg:before:right-105 lg:before:border-l lg:before:border-rule-strong lg:before:content-['']",
         className
@@ -65,9 +65,9 @@ function BuildSectionTitle({
   ...props
 }: React.ComponentProps<"h2">) {
   return (
-    <GemSectionTitle
+    <SectionTitle
       data-slot="build-section-title"
-      className={cn("min-w-0 flex-1 basis-48 px-0", className)}
+      className={cn("min-w-0 flex-1 basis-48", className)}
       {...props}
     />
   )

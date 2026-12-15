@@ -10,7 +10,16 @@ import { attackDamagePercent, gemScaling } from "../../shared/gem-scaling"
 import { GemScalingSection } from "../components/gem-scaling"
 import { CompatibleGems } from "../components/compatible-gems"
 import { EffectList } from "../components/effect-list"
-import { GemSection, GemSectionTitle } from "../components/gem-section"
+import { Section, SectionHeader, SectionTitle } from "../components/ui/section"
+import {
+  AsideSection,
+  AsideTitle,
+  PageAside,
+  PageColumns,
+  PageContents,
+  PageMain,
+  PageSidebar,
+} from "../components/ui/page-layout"
 import {
   GemKeywordProvider,
   GemKeywordText,
@@ -40,6 +49,8 @@ import {
   TooltipTrigger,
 } from "../components/ui/tooltip"
 import {
+  PageActions,
+  PageBack,
   PageHeading,
   PageHeadingCopy,
   PageTitle,
@@ -188,11 +199,14 @@ function GemDetailPage() {
   )
   // Back to the list with its level and quality, but never a query: `q`
   // is not carried onto gem pages.
+  // The list's filters come back with the reader, but not its query.
   const listSearch = {
     q: "",
     level: search.level,
     quality: search.quality,
     page: 1,
+    kind: search.kind,
+    tags: search.tags,
   }
   const reference = page.reference
   const { favorites, toggleFavorite } = useGemBookmarks()
@@ -460,17 +474,24 @@ function GemDetailPage() {
         ),
       }
     })
+  const contents = [
+    { id: "gem-description", label: "Description" },
+    { id: "gem-effects", label: "Effects" },
+    ...(scaling && scaling.charts.length > 0
+      ? [{ id: "gem-scaling", label: "Level scaling" }]
+      : []),
+    {
+      id: "compatible-gems",
+      label: reference.support ? "Compatible skills" : "Compatible supports",
+    },
+  ]
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <PageHeading className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)] pt-12 max-lg:flex-wrap">
-        <Link
-          to="/gems"
-          search={listSearch}
-          className="absolute top-4 left-[var(--shell-gutter)] z-2 mono-label text-ink-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        >
-          ← All gems
-        </Link>
-        <div className="relative z-1 flex min-w-0 items-end gap-8 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+      <PageHeading>
+        <PageBack to="/gems" search={listSearch} className="basis-full">
+          All gems
+        </PageBack>
+        <div className="flex min-w-0 items-end gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
           {reference.image && (
             <ReferenceArt key={reference.image} src={reference.image} />
           )}
@@ -490,8 +511,7 @@ function GemDetailPage() {
             )}
           </PageHeadingCopy>
         </div>
-        {/* Grouped so the pair stays together when the heading wraps. */}
-        <div className="relative z-1 flex shrink-0 items-center gap-3">
+        <PageActions>
           <BookmarkButton
             bookmarked={favorites.includes(reference.gameId)}
             onClick={() => toggleFavorite(reference.gameId)}
@@ -499,7 +519,7 @@ function GemDetailPage() {
           <Button
             type="button"
             variant="outline"
-            className="relative z-1 shrink-0 bg-paper"
+            className="shrink-0 bg-paper"
             onClick={() => void copyLink()}
           >
             <Copy aria-hidden="true" />
@@ -509,22 +529,150 @@ function GemDetailPage() {
                 ? "Couldn’t copy link"
                 : "Copy link"}
           </Button>
-        </div>
+        </PageActions>
       </PageHeading>
       <GemKeywordProvider>
-        <div className="-mx-[var(--shell-gutter)] grid min-w-0 flex-1 lg:grid-cols-[minmax(0,1fr)_420px]">
-          <div className="min-w-0 lg:border-r lg:border-rule-strong">
-            <GemSection
+        <PageColumns layout="sidebar-aside">
+          <PageSidebar>
+            <PageContents items={contents} />
+          </PageSidebar>
+          <PageAside sticky>
+            {!reference.support && (
+              <AsideSection aria-labelledby="gem-controls-title">
+                <AsideTitle id="gem-controls-title">Level & quality</AsideTitle>
+                <div
+                  data-slot="gem-controls"
+                  className="grid grid-cols-[auto] justify-start justify-items-start gap-x-6 gap-y-5 max-xl:grid-cols-[auto_auto] max-sm:grid-cols-[auto] max-sm:gap-x-4"
+                >
+                  <Field>
+                    <div className="flex items-center justify-between gap-2">
+                      <FieldLabel htmlFor="detail-gem-level">Level</FieldLabel>
+                      <Button
+                        type="button"
+                        variant="link"
+                        size="bare"
+                        className="mono-label text-label underline"
+                        aria-label="Unset gem level"
+                        disabled={level === null}
+                        onClick={() => setLevel(null)}
+                      >
+                        Unset
+                      </Button>
+                    </div>
+                    <NumberStepper
+                      id="detail-gem-level"
+                      label="Gem level"
+                      value={level}
+                      rangeLabel={`1–${rangeEnd}`}
+                      min={1}
+                      max={40}
+                      onValueChange={setLevel}
+                      onClear={() => setLevel(null)}
+                      externalClear
+                      zeroUnsets
+                      compact
+                    />
+                  </Field>
+                  <Field>
+                    <div className="flex items-center justify-between gap-2">
+                      <FieldLabel htmlFor="detail-gem-quality">
+                        Quality
+                      </FieldLabel>
+                      <Button
+                        type="button"
+                        variant="link"
+                        size="bare"
+                        className="mono-label text-label underline"
+                        aria-label="Unset gem quality"
+                        disabled={quality === null}
+                        onClick={() => setQuality(null)}
+                      >
+                        Unset
+                      </Button>
+                    </div>
+                    <NumberStepper
+                      id="detail-gem-quality"
+                      label="Gem quality"
+                      value={quality}
+                      rangeLabel="1–20"
+                      min={1}
+                      max={62}
+                      suffix="%"
+                      onValueChange={setQuality}
+                      onClear={() => setQuality(null)}
+                      externalClear
+                      zeroUnsets
+                      compact
+                    />
+                  </Field>
+                  <Toggle
+                    variant="outline"
+                    pressed={search.advancedQuality === 1}
+                    onPressedChange={setAdvancedQuality}
+                    className="col-span-full h-10 gap-2 px-3 mono-label text-label text-ink-muted aria-pressed:border-brand-deep aria-pressed:bg-notice aria-pressed:text-brand"
+                  >
+                    {search.advancedQuality === 1 ? (
+                      <Check aria-hidden="true" />
+                    ) : (
+                      <Square aria-hidden="true" />
+                    )}
+                    Advanced Thaumaturgy
+                  </Toggle>
+                </div>
+              </AsideSection>
+            )}
+            <AsideSection aria-labelledby="gem-stats-title">
+              <AsideTitle id="gem-stats-title">Gem stats</AsideTitle>
+              <TooltipProvider delay={0}>
+                <StatsBody data-slot="gem-properties">
+                  {(
+                    [
+                      ["Properties", propertyRows],
+                      ["Requirements", requirementRows],
+                    ] as const
+                  ).map(
+                    ([title, rows]) =>
+                      rows.length > 0 && (
+                        <StatsSection key={title}>
+                          <StatsHeading>{title}</StatsHeading>
+                          <StatsList>
+                            {rows.map(({ label, value, delta, tone }) => (
+                              <StatsRow key={label} label={label}>
+                                <span className={tone && toneClass[tone]}>
+                                  {value}
+                                </span>
+                                {delta && (
+                                  <span className="ml-2">
+                                    <GemLevelDelta
+                                      text={`(${delta})`}
+                                      slot="gem-property-delta"
+                                    />
+                                  </span>
+                                )}
+                              </StatsRow>
+                            ))}
+                          </StatsList>
+                        </StatsSection>
+                      )
+                  )}
+                </StatsBody>
+              </TooltipProvider>
+            </AsideSection>
+          </PageAside>
+          <PageMain>
+            <Section
+              id="gem-description"
               aria-labelledby="gem-description-title"
-              className="border-b-0 pb-0"
             >
-              <GemSectionTitle id="gem-description-title">
-                Description
-              </GemSectionTitle>
+              <SectionHeader>
+                <SectionTitle id="gem-description-title">
+                  Description
+                </SectionTitle>
+              </SectionHeader>
               <TooltipProvider delay={0}>
                 <p
                   data-slot="gem-description"
-                  className="mt-2 px-[var(--shell-gutter)] font-display text-xl leading-relaxed text-ink-soft"
+                  className="max-w-3xl font-display text-xl leading-relaxed text-ink-soft"
                 >
                   <GemKeywordText
                     sourceSkillId={skillId}
@@ -535,23 +683,20 @@ function GemDetailPage() {
                   />
                 </p>
               </TooltipProvider>
-            </GemSection>
-            <GemSection
-              aria-labelledby="gem-effects-title"
-              className="px-[var(--shell-gutter)]"
-            >
-              <GemSectionTitle id="gem-effects-title" className="px-0">
-                Effects
-              </GemSectionTitle>
+            </Section>
+            <Section id="gem-effects" aria-labelledby="gem-effects-title">
+              <SectionHeader>
+                <SectionTitle id="gem-effects-title">Effects</SectionTitle>
+              </SectionHeader>
               <TooltipProvider delay={0}>
                 {effectSets.length > 0 ? (
                   effectSets.map((set) => (
                     <div
                       key={set.id}
                       data-slot="gem-effect-set"
-                      className="mt-8 first-of-type:mt-4"
+                      className="mt-8 first-of-type:mt-0"
                     >
-                      <h3 className="font-display text-xl leading-tight text-ink">
+                      <h3 className="text-lg font-medium text-ink">
                         {set.label}
                         {!reference.support && (
                           <span className="ml-1 mono-label text-ink-muted">
@@ -664,12 +809,12 @@ function GemDetailPage() {
                 )}
               </TooltipProvider>
               {effectSets.some((set) => set.partial) && (
-                <p className="mt-4 text-xs text-ink-muted">
+                <p className="mt-6 text-xs text-ink-muted">
                   Some values require additional context or are unavailable in
                   this reference.
                 </p>
               )}
-            </GemSection>
+            </Section>
             {scaling && (
               <GemScalingSection
                 scaling={scaling}
@@ -683,136 +828,8 @@ function GemDetailPage() {
               references={page.compatible}
               search={listSearch}
             />
-          </div>
-          <div className="min-w-0 max-lg:order-first">
-            {!reference.support && (
-              <GemSection aria-labelledby="gem-controls-title" className="py-6">
-                <GemSectionTitle id="gem-controls-title">
-                  Level & quality
-                </GemSectionTitle>
-                <div
-                  data-slot="gem-controls"
-                  className="mt-3 grid grid-cols-[auto_auto] justify-start justify-items-start gap-x-6 gap-y-5 px-[var(--shell-gutter)] max-sm:gap-x-4"
-                >
-                  <Field>
-                    <div className="flex items-center justify-between gap-2">
-                      <FieldLabel htmlFor="detail-gem-level">Level</FieldLabel>
-                      <Button
-                        type="button"
-                        variant="link"
-                        size="bare"
-                        className="mono-label text-label underline"
-                        aria-label="Unset gem level"
-                        disabled={level === null}
-                        onClick={() => setLevel(null)}
-                      >
-                        Unset
-                      </Button>
-                    </div>
-                    <NumberStepper
-                      id="detail-gem-level"
-                      label="Gem level"
-                      value={level}
-                      rangeLabel={`1–${rangeEnd}`}
-                      min={1}
-                      max={40}
-                      onValueChange={setLevel}
-                      onClear={() => setLevel(null)}
-                      externalClear
-                      zeroUnsets
-                      compact
-                    />
-                  </Field>
-                  <Field>
-                    <div className="flex items-center justify-between gap-2">
-                      <FieldLabel htmlFor="detail-gem-quality">
-                        Quality
-                      </FieldLabel>
-                      <Button
-                        type="button"
-                        variant="link"
-                        size="bare"
-                        className="mono-label text-label underline"
-                        aria-label="Unset gem quality"
-                        disabled={quality === null}
-                        onClick={() => setQuality(null)}
-                      >
-                        Unset
-                      </Button>
-                    </div>
-                    <NumberStepper
-                      id="detail-gem-quality"
-                      label="Gem quality"
-                      value={quality}
-                      rangeLabel="1–20"
-                      min={1}
-                      max={62}
-                      suffix="%"
-                      onValueChange={setQuality}
-                      onClear={() => setQuality(null)}
-                      externalClear
-                      zeroUnsets
-                      compact
-                    />
-                  </Field>
-                  <Toggle
-                    variant="outline"
-                    pressed={search.advancedQuality === 1}
-                    onPressedChange={setAdvancedQuality}
-                    className="col-span-2 h-10 gap-2 px-3 mono-label text-label text-ink-muted aria-pressed:border-brand-deep aria-pressed:bg-notice aria-pressed:text-brand"
-                  >
-                    {search.advancedQuality === 1 ? (
-                      <Check aria-hidden="true" />
-                    ) : (
-                      <Square aria-hidden="true" />
-                    )}
-                    Advanced Thaumaturgy
-                  </Toggle>
-                </div>
-              </GemSection>
-            )}
-            <GemSection aria-labelledby="gem-stats-title" className="pt-6">
-              <GemSectionTitle id="gem-stats-title">Gem stats</GemSectionTitle>
-              <TooltipProvider delay={0}>
-                <StatsBody
-                  data-slot="gem-properties"
-                  className="mt-3 px-[var(--shell-gutter)]"
-                >
-                  {(
-                    [
-                      ["Properties", propertyRows],
-                      ["Requirements", requirementRows],
-                    ] as const
-                  ).map(
-                    ([title, rows]) =>
-                      rows.length > 0 && (
-                        <StatsSection key={title}>
-                          <StatsHeading>{title}</StatsHeading>
-                          <StatsList>
-                            {rows.map(({ label, value, delta, tone }) => (
-                              <StatsRow key={label} label={label}>
-                                <span className={tone && toneClass[tone]}>
-                                  {value}
-                                </span>
-                                {delta && (
-                                  <span className="ml-2">
-                                    <GemLevelDelta
-                                      text={`(${delta})`}
-                                      slot="gem-property-delta"
-                                    />
-                                  </span>
-                                )}
-                              </StatsRow>
-                            ))}
-                          </StatsList>
-                        </StatsSection>
-                      )
-                  )}
-                </StatsBody>
-              </TooltipProvider>
-            </GemSection>
-          </div>
-        </div>
+          </PageMain>
+        </PageColumns>
       </GemKeywordProvider>
     </div>
   )

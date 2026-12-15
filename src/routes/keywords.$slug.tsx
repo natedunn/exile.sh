@@ -28,11 +28,24 @@ import { EmptyState } from "../components/ui/empty-state"
 import { Note } from "../components/ui/note"
 import { textLink } from "../components/ui/link-styles"
 import {
+  PageBack,
   PageHeading,
   PageHeadingCopy,
   PageTitle,
   PageMeta,
 } from "../components/ui/page-heading"
+import {
+  PageColumns,
+  PageContents,
+  PageMain,
+  PageSidebar,
+} from "../components/ui/page-layout"
+import {
+  Section,
+  SectionCount,
+  SectionHeader,
+  SectionTitle,
+} from "../components/ui/section"
 import { GemResult } from "../components/gem-result"
 import { ItemResult } from "../components/item-result"
 import { TooltipPinScope } from "../components/tooltip-pins"
@@ -103,25 +116,6 @@ export const Route = createFileRoute("/keywords/$slug")({
   ),
   component: KeywordDetailPage,
 })
-
-function SectionHeader({
-  id,
-  title,
-  count,
-}: {
-  id: string
-  title: string
-  count: number
-}) {
-  return (
-    <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h2 id={id} className="font-display text-2xl text-ink">
-        {title}
-      </h2>
-      <p className="font-mono text-label text-ink-muted">{count}</p>
-    </div>
-  )
-}
 
 function NodeIcon({
   src,
@@ -261,18 +255,73 @@ function KeywordDetailPage() {
       ].filter((part): part is string => Boolean(part))
     : []
 
+  const contentSections = [
+    { id: "keyword-definition", label: "Definition" },
+    ...(connections && connections.gems.length > 0
+      ? [{ id: "keyword-gems", label: `Gems (${connections.gems.length})` }]
+      : []),
+    ...(connections && connections.uniques.length > 0
+      ? [
+          {
+            id: "keyword-uniques",
+            label: `Uniques (${connections.uniques.length})`,
+          },
+        ]
+      : []),
+    ...(connections && connections.passives.length > 0
+      ? [
+          {
+            id: "keyword-passives",
+            label: `Passives (${connections.passives.length})`,
+          },
+        ]
+      : []),
+    ...(connections && connections.atlasNodes.length > 0
+      ? [
+          {
+            id: "keyword-atlas",
+            label: `Atlas (${connections.atlasNodes.length})`,
+          },
+        ]
+      : []),
+    ...(connections && connections.bases.length > 0
+      ? [
+          {
+            id: "keyword-bases",
+            label: `Base items (${connections.bases.length})`,
+          },
+        ]
+      : []),
+    ...(connections && connections.augments.length > 0
+      ? [
+          {
+            id: "keyword-augments",
+            label: `Augments (${connections.augments.length})`,
+          },
+        ]
+      : []),
+    ...(connections && connections.modifiers.length > 0
+      ? [
+          {
+            id: "keyword-modifiers",
+            label: `Modifiers (${connections.modifiers.length})`,
+          },
+        ]
+      : []),
+  ]
+
   return (
     <GemKeywordProvider>
       <TooltipPinScope resetKey={`keyword:${slug}`}>
         <div className="flex min-w-0 flex-1 flex-col">
-          <PageHeading className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)] pt-12">
-            <Link
+          <PageHeading>
+            <PageBack
               to="/keywords"
               search={{ q: "", page: 1 }}
-              className="absolute top-4 left-[var(--shell-gutter)] z-2 mono-label text-ink-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              className="basis-full"
             >
-              ← All keywords
-            </Link>
+              All keywords
+            </PageBack>
             <PageHeadingCopy className="max-w-3xl">
               <PageTitle>{entry?.term ?? meta.term}</PageTitle>
               <PageMeta>
@@ -302,217 +351,163 @@ function KeywordDetailPage() {
               </Button>
             </Note>
           ) : (
-            <div className="mt-8 flex min-w-0 flex-col gap-10 pb-12">
-              <section aria-labelledby="keyword-definition-title">
-                <h2
-                  id="keyword-definition-title"
-                  className="mb-3 font-display text-2xl text-ink"
+            <PageColumns layout="sidebar">
+              <PageSidebar>
+                <PageContents items={contentSections} />
+              </PageSidebar>
+              <PageMain>
+                <Section
+                  id="keyword-definition"
+                  aria-labelledby="keyword-definition-title"
                 >
-                  Definition
-                </h2>
-                <div className="border border-rule-strong bg-surface p-5">
-                  <p className="max-w-prose text-base leading-relaxed whitespace-pre-line text-ink">
-                    <GemKeywordText
-                      text={entry?.plainDefinition ?? meta.description}
-                      excludeKey={entry?.key ?? meta.key}
-                    />
-                  </p>
-                  {connections && connections.relatedKeywords.length > 0 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-                      <span className="mono-label mr-1 text-ink-muted">
-                        Related
-                      </span>
-                      {connections.relatedKeywords.map(({ entry: related }) => (
-                        <Link
-                          key={related.slug}
-                          to="/keywords/$slug"
-                          params={{ slug: related.slug }}
-                          search={{ q: "", page: 1 }}
-                          className="rounded border border-rule-strong bg-paper-deep px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-120 hover:border-brand hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                        >
-                          {related.term}
-                        </Link>
+                  <SectionHeader>
+                    <SectionTitle id="keyword-definition-title">
+                      Definition
+                    </SectionTitle>
+                  </SectionHeader>
+                  <div className="border border-rule-strong bg-surface p-5">
+                    <p className="max-w-prose text-base leading-relaxed whitespace-pre-line text-ink">
+                      <GemKeywordText
+                        text={entry?.plainDefinition ?? meta.description}
+                        excludeKey={entry?.key ?? meta.key}
+                      />
+                    </p>
+                    {connections && connections.relatedKeywords.length > 0 && (
+                      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
+                        <span className="mono-label mr-1 text-ink-muted">
+                          Related
+                        </span>
+                        {connections.relatedKeywords.map(
+                          ({ entry: related }) => (
+                            <Link
+                              key={related.slug}
+                              to="/keywords/$slug"
+                              params={{ slug: related.slug }}
+                              search={{ q: "", page: 1 }}
+                              className="rounded border border-rule-strong bg-paper-deep px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-120 hover:border-brand hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                            >
+                              {related.term}
+                            </Link>
+                          )
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </Section>
+
+                {connections && connections.gems.length > 0 && (
+                  <Section id="keyword-gems" aria-labelledby="keyword-gems-title">
+                    <SectionHeader>
+                      <SectionTitle id="keyword-gems-title">
+                        Gems
+                        <SectionCount>{connections.gems.length}</SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.gems.map(({ gem, slug: gemRouteSlug }) => (
+                        <GemResult
+                          key={gem.skillId}
+                          reference={gem}
+                          slug={gemRouteSlug}
+                          level="1"
+                          quality="0"
+                          search={defaultGemSearch}
+                          bookmarked={gemFavoriteSet.has(gemRouteSlug)}
+                          onBookmarkedChange={() =>
+                            toggleGemFavorite(gemRouteSlug)
+                          }
+                          className={framedCell}
+                        />
                       ))}
-                    </div>
-                  )}
-                </div>
-              </section>
+                    </ul>
+                  </Section>
+                )}
 
-              {connections && connections.gems.length > 0 && (
-                <section aria-labelledby="keyword-gems-title">
-                  <SectionHeader
-                    id="keyword-gems-title"
-                    title="Gems"
-                    count={connections.gems.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.gems.map(({ gem, slug: gemRouteSlug }) => (
-                      <GemResult
-                        key={gem.skillId}
-                        reference={gem}
-                        slug={gemRouteSlug}
-                        level="1"
-                        quality="0"
-                        search={defaultGemSearch}
-                        bookmarked={gemFavoriteSet.has(gemRouteSlug)}
-                        onBookmarkedChange={() =>
-                          toggleGemFavorite(gemRouteSlug)
-                        }
-                        className={framedCell}
-                      />
-                    ))}
-                  </ul>
-                </section>
-              )}
+                {connections && connections.uniques.length > 0 && (
+                  <Section
+                    id="keyword-uniques"
+                    aria-labelledby="keyword-uniques-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="keyword-uniques-title">
+                        Uniques
+                        <SectionCount>
+                          {connections.uniques.length}
+                        </SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.uniques.map(({ item }) => (
+                        <ItemResult
+                          key={item.slug}
+                          item={item}
+                          base={
+                            item.baseSlug && itemsQuery.data
+                              ? itemBySlug(itemsQuery.data, item.baseSlug)
+                              : undefined
+                          }
+                          search={{
+                            q: "",
+                            kind: "unique",
+                            itemClass: "",
+                            page: 1,
+                          }}
+                          bookmarked={itemFavoriteSet.has(item.slug)}
+                          onBookmarkedChange={() =>
+                            toggleItemFavorite(item.slug)
+                          }
+                          className={framedCell}
+                        />
+                      ))}
+                    </ul>
+                  </Section>
+                )}
 
-              {connections && connections.uniques.length > 0 && (
-                <section aria-labelledby="keyword-uniques-title">
-                  <SectionHeader
-                    id="keyword-uniques-title"
-                    title="Uniques"
-                    count={connections.uniques.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.uniques.map(({ item }) => (
-                      <ItemResult
-                        key={item.slug}
-                        item={item}
-                        base={
-                          item.baseSlug && itemsQuery.data
-                            ? itemBySlug(itemsQuery.data, item.baseSlug)
-                            : undefined
-                        }
-                        search={{ q: "", kind: "unique", itemClass: "", page: 1 }}
-                        bookmarked={itemFavoriteSet.has(item.slug)}
-                        onBookmarkedChange={() => toggleItemFavorite(item.slug)}
-                        className={framedCell}
-                      />
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {connections && connections.passives.length > 0 && (
-                <section aria-labelledby="keyword-passives-title">
-                  <SectionHeader
-                    id="keyword-passives-title"
-                    title="Passive & Ascendancy nodes"
-                    count={connections.passives.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.passives.map((node) => {
-                      const artPath = node.icon
-                        ? passiveArtQuery.data?.[node.icon]
-                        : undefined
-                      const artUrl = artPath ? dataAssetUrl(artPath) : undefined
-                      const cardContent = (
-                        <>
-                          <NodeIcon
-                            src={artUrl}
-                            emphasized={
-                              node.keystone ||
-                              node.notable ||
-                              Boolean(node.ascendancy)
-                            }
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="text-sm font-medium text-ink">
-                                {node.name}
-                              </span>
-                              {node.ascendancy ? (
-                                <Badge variant="outline">
-                                  {node.ascendancy}
-                                </Badge>
-                              ) : node.keystone ? (
-                                <Badge variant="outline">Keystone</Badge>
-                              ) : node.notable ? (
-                                <Badge variant="outline">Notable</Badge>
-                              ) : null}
-                            </div>
-                            <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-ink-muted">
-                              {node.matchedLines.map((line, i) => (
-                                <li key={i}>{line}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        </>
-                      )
-                      return (
-                        <li
-                          key={node.id}
-                          className={cn(
-                            framedCell,
-                            "flex min-w-0 items-stretch transition-colors duration-120 hover:bg-hover"
-                          )}
-                        >
-                          {node.ascendancy ? (
-                            <Link
-                              to="/trees/ascendancies"
-                              search={{
-                                ascendancy: node.ascendancy,
-                                node: node.id,
-                              }}
-                              className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                            >
-                              {cardContent}
-                            </Link>
-                          ) : (
-                            <Link
-                              to="/trees/passive"
-                              search={{ node: node.id }}
-                              className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                            >
-                              {cardContent}
-                            </Link>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </section>
-              )}
-
-              {connections && connections.atlasNodes.length > 0 && (
-                <section aria-labelledby="keyword-atlas-title">
-                  <SectionHeader
-                    id="keyword-atlas-title"
-                    title="Atlas nodes"
-                    count={connections.atlasNodes.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.atlasNodes.map((node) => {
-                      const artPath = node.icon
-                        ? atlasArtQuery.data?.[node.icon]
-                        : undefined
-                      const artUrl = artPath ? dataAssetUrl(artPath) : undefined
-                      return (
-                        <li
-                          key={node.id}
-                          className={cn(
-                            framedCell,
-                            "flex min-w-0 items-stretch transition-colors duration-120 hover:bg-hover"
-                          )}
-                        >
-                          <Link
-                            to="/trees/atlas"
-                            search={{ node: node.id }}
-                            className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                          >
+                {connections && connections.passives.length > 0 && (
+                  <Section
+                    id="keyword-passives"
+                    aria-labelledby="keyword-passives-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="keyword-passives-title">
+                        Passive &amp; Ascendancy nodes
+                        <SectionCount>
+                          {connections.passives.length}
+                        </SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.passives.map((node) => {
+                        const artPath = node.icon
+                          ? passiveArtQuery.data?.[node.icon]
+                          : undefined
+                        const artUrl = artPath
+                          ? dataAssetUrl(artPath)
+                          : undefined
+                        const cardContent = (
+                          <>
                             <NodeIcon
                               src={artUrl}
-                              emphasized={node.keystone || node.notable}
+                              emphasized={
+                                node.keystone ||
+                                node.notable ||
+                                Boolean(node.ascendancy)
+                              }
                             />
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="text-sm font-medium text-ink">
                                   {node.name}
                                 </span>
-                                {node.subtree && (
+                                {node.ascendancy ? (
                                   <Badge variant="outline">
-                                    {node.subtree}
+                                    {node.ascendancy}
                                   </Badge>
-                                )}
+                                ) : node.keystone ? (
+                                  <Badge variant="outline">Keystone</Badge>
+                                ) : node.notable ? (
+                                  <Badge variant="outline">Notable</Badge>
+                                ) : null}
                               </div>
                               <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-ink-muted">
                                 {node.matchedLines.map((line, i) => (
@@ -520,113 +515,229 @@ function KeywordDetailPage() {
                                 ))}
                               </ul>
                             </div>
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </section>
-              )}
+                          </>
+                        )
+                        return (
+                          <li
+                            key={node.id}
+                            className={cn(
+                              framedCell,
+                              "flex min-w-0 items-stretch transition-colors duration-120 hover:bg-hover"
+                            )}
+                          >
+                            {node.ascendancy ? (
+                              <Link
+                                to="/trees/ascendancies"
+                                search={{
+                                  ascendancy: node.ascendancy,
+                                  node: node.id,
+                                }}
+                                className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                              >
+                                {cardContent}
+                              </Link>
+                            ) : (
+                              <Link
+                                to="/trees/passive"
+                                search={{ node: node.id }}
+                                className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                              >
+                                {cardContent}
+                              </Link>
+                            )}
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </Section>
+                )}
 
-              {connections && connections.bases.length > 0 && (
-                <section aria-labelledby="keyword-bases-title">
-                  <SectionHeader
-                    id="keyword-bases-title"
-                    title="Base items"
-                    count={connections.bases.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.bases.map(({ item }) => (
-                      <ItemResult
-                        key={item.slug}
-                        item={item}
-                        search={{ q: "", kind: "base", itemClass: "", page: 1 }}
-                        bookmarked={itemFavoriteSet.has(item.slug)}
-                        onBookmarkedChange={() => toggleItemFavorite(item.slug)}
-                        className={framedCell}
-                      />
-                    ))}
-                  </ul>
-                </section>
-              )}
+                {connections && connections.atlasNodes.length > 0 && (
+                  <Section
+                    id="keyword-atlas"
+                    aria-labelledby="keyword-atlas-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="keyword-atlas-title">
+                        Atlas nodes
+                        <SectionCount>
+                          {connections.atlasNodes.length}
+                        </SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.atlasNodes.map((node) => {
+                        const artPath = node.icon
+                          ? atlasArtQuery.data?.[node.icon]
+                          : undefined
+                        const artUrl = artPath
+                          ? dataAssetUrl(artPath)
+                          : undefined
+                        return (
+                          <li
+                            key={node.id}
+                            className={cn(
+                              framedCell,
+                              "flex min-w-0 items-stretch transition-colors duration-120 hover:bg-hover"
+                            )}
+                          >
+                            <Link
+                              to="/trees/atlas"
+                              search={{ node: node.id }}
+                              className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                            >
+                              <NodeIcon
+                                src={artUrl}
+                                emphasized={node.keystone || node.notable}
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="text-sm font-medium text-ink">
+                                    {node.name}
+                                  </span>
+                                  {node.subtree && (
+                                    <Badge variant="outline">
+                                      {node.subtree}
+                                    </Badge>
+                                  )}
+                                </div>
+                                <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-ink-muted">
+                                  {node.matchedLines.map((line, i) => (
+                                    <li key={i}>{line}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </Section>
+                )}
 
-              {connections && connections.augments.length > 0 && (
-                <section aria-labelledby="keyword-augments-title">
-                  <SectionHeader
-                    id="keyword-augments-title"
-                    title="Augments"
-                    count={connections.augments.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.augments.map(({ augment, matchedLines }) => (
-                      <li
-                        key={augment.id}
-                        className={cn(
-                          framedCell,
-                          "flex min-w-0 items-start gap-3 px-4 py-3.5"
-                        )}
-                      >
-                        <NodeIcon src={augment.image || undefined} />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-sm font-medium text-ink">
-                              {augment.name}
-                            </span>
-                            <Badge variant="outline">{augment.type}</Badge>
+                {connections && connections.bases.length > 0 && (
+                  <Section
+                    id="keyword-bases"
+                    aria-labelledby="keyword-bases-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="keyword-bases-title">
+                        Base items
+                        <SectionCount>{connections.bases.length}</SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.bases.map(({ item }) => (
+                        <ItemResult
+                          key={item.slug}
+                          item={item}
+                          search={{
+                            q: "",
+                            kind: "base",
+                            itemClass: "",
+                            page: 1,
+                          }}
+                          bookmarked={itemFavoriteSet.has(item.slug)}
+                          onBookmarkedChange={() =>
+                            toggleItemFavorite(item.slug)
+                          }
+                          className={framedCell}
+                        />
+                      ))}
+                    </ul>
+                  </Section>
+                )}
+
+                {connections && connections.augments.length > 0 && (
+                  <Section
+                    id="keyword-augments"
+                    aria-labelledby="keyword-augments-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="keyword-augments-title">
+                        Augments
+                        <SectionCount>
+                          {connections.augments.length}
+                        </SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.augments.map(({ augment, matchedLines }) => (
+                        <li
+                          key={augment.id}
+                          className={cn(
+                            framedCell,
+                            "flex min-w-0 items-start gap-3 px-4 py-3.5"
+                          )}
+                        >
+                          <NodeIcon src={augment.image || undefined} />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-sm font-medium text-ink">
+                                {augment.name}
+                              </span>
+                              <Badge variant="outline">{augment.type}</Badge>
+                            </div>
+                            <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-ink-muted">
+                              {matchedLines.map((line, i) => (
+                                <li key={i}>{line}</li>
+                              ))}
+                            </ul>
                           </div>
-                          <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-ink-muted">
-                            {matchedLines.map((line, i) => (
-                              <li key={i}>{line}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                )}
 
-              {connections && connections.modifiers.length > 0 && (
-                <section aria-labelledby="keyword-modifiers-title">
-                  <SectionHeader
-                    id="keyword-modifiers-title"
-                    title="Item modifiers"
-                    count={connections.modifiers.length}
-                  />
-                  <ul className={framedGrid}>
-                    {connections.modifiers.map((mod) => (
-                      <li
-                        key={mod.id}
-                        className={cn(
-                          framedCell,
-                          "flex min-w-0 flex-col justify-between gap-2 px-4 py-3.5"
-                        )}
-                      >
-                        <span className="text-sm leading-snug text-ink">
-                          {mod.text}
-                        </span>
-                        <span className="flex flex-wrap items-center gap-1.5">
-                          <Badge variant="outline">{mod.affix}</Badge>
-                          {mod.domain === "assassin_coin" && (
-                            <Badge variant="outline">Coin</Badge>
+                {connections && connections.modifiers.length > 0 && (
+                  <Section
+                    id="keyword-modifiers"
+                    aria-labelledby="keyword-modifiers-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="keyword-modifiers-title">
+                        Item modifiers
+                        <SectionCount>
+                          {connections.modifiers.length}
+                        </SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    <ul className={framedGrid}>
+                      {connections.modifiers.map((mod) => (
+                        <li
+                          key={mod.id}
+                          className={cn(
+                            framedCell,
+                            "flex min-w-0 flex-col justify-between gap-2 px-4 py-3.5"
                           )}
-                          {mod.source !== "normal" && (
-                            <Badge variant="outline">{mod.source}</Badge>
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+                        >
+                          <span className="text-sm leading-snug text-ink">
+                            {mod.text}
+                          </span>
+                          <span className="flex flex-wrap items-center gap-1.5">
+                            <Badge variant="outline">{mod.affix}</Badge>
+                            {mod.domain === "assassin_coin" && (
+                              <Badge variant="outline">Coin</Badge>
+                            )}
+                            {mod.source !== "normal" && (
+                              <Badge variant="outline">{mod.source}</Badge>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                )}
 
-              {connections && !loadingSources && totalConnections === 0 && (
-                <EmptyState frame="dashed">
-                  No gems, items, modifiers, or passive nodes in the current
-                  snapshot directly reference this keyword.
-                </EmptyState>
-              )}
-            </div>
+                {connections && !loadingSources && totalConnections === 0 && (
+                  <EmptyState frame="dashed" className="mt-8">
+                    No gems, items, modifiers, or passive nodes in the current
+                    snapshot directly reference this keyword.
+                  </EmptyState>
+                )}
+              </PageMain>
+            </PageColumns>
           )}
         </div>
       </TooltipPinScope>

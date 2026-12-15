@@ -2,7 +2,14 @@ import { lazy, Suspense, useState } from "react"
 import { cn } from "cn"
 import type { GemScaling } from "../../shared/gem-scaling"
 import { formatScalingPoint } from "../lib/gem-display"
-import { GemSection, GemSectionTitle } from "./gem-section"
+import {
+  Section,
+  SectionActions,
+  SectionDescription,
+  SectionHeader,
+  SectionHeading,
+  SectionTitle,
+} from "./ui/section"
 import { SegmentedControl, SegmentedControlItem } from "./ui/segmented-control"
 import { Skeleton } from "./ui/skeleton"
 import {
@@ -25,10 +32,10 @@ function headerUnit(unit: string) {
 }
 
 // The site's ledger tables: mono caps headers, hairline rows, quiet
-// figures, the shell gutter on the outer columns.
+// figures, flush with the column on the outer edges.
 const head = "h-auto py-2.5 align-bottom mono-label font-normal text-ink-muted"
-const firstCell = "pl-[var(--shell-gutter)]"
-const lastCell = "pr-[var(--shell-gutter)]"
+const firstCell = "pl-0"
+const lastCell = "pr-0"
 
 /** How each value that changes with gem level grows, as small multiples
  * with a table view of the same numbers. */
@@ -52,29 +59,37 @@ export function GemScalingSection({
   )
   if (charts.length === 0) return null
   return (
-    <GemSection aria-labelledby="gem-scaling-title" data-slot="gem-scaling">
-      <GemSectionTitle id="gem-scaling-title">Level scaling</GemSectionTitle>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-[var(--shell-gutter)]">
-        <p className="m-0 text-sm text-ink-muted">
-          Every value that changes with gem level, from 1 to {scaling.maxLevel}.
-          Hover a chart to read a level across all of them; click to select it.
-        </p>
-        <SegmentedControl aria-label="Scaling view">
-          {(["chart", "table"] as const).map((value) => (
-            <SegmentedControlItem
-              key={value}
-              className="h-8"
-              active={view === value}
-              aria-pressed={view === value}
-              onClick={() => setView(value)}
-            >
-              {value === "chart" ? "Chart" : "Table"}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
-      </div>
+    <Section
+      id="gem-scaling"
+      aria-labelledby="gem-scaling-title"
+      data-slot="gem-scaling"
+    >
+      <SectionHeader>
+        <SectionHeading>
+          <SectionTitle id="gem-scaling-title">Level scaling</SectionTitle>
+          <SectionDescription>
+            Every value that changes with gem level, from 1 to{" "}
+            {scaling.maxLevel}. Hover a chart to read a level across all of
+            them; click to select it.
+          </SectionDescription>
+        </SectionHeading>
+        <SectionActions>
+          <SegmentedControl aria-label="Scaling view">
+            {(["chart", "table"] as const).map((value) => (
+              <SegmentedControlItem
+                key={value}
+                active={view === value}
+                aria-pressed={view === value}
+                onClick={() => setView(value)}
+              >
+                {value === "chart" ? "Chart" : "Table"}
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+        </SectionActions>
+      </SectionHeader>
       {view === "chart" ? (
-        <div className="mt-4 px-[var(--shell-gutter)]">
+        <div>
           <Suspense
             fallback={
               <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
@@ -93,7 +108,7 @@ export function GemScalingSection({
           </Suspense>
         </div>
       ) : (
-        <div className="mt-4">
+        <div>
           <Table
             data-slot="gem-scaling-table"
             scrollLabel="Level scaling table"
@@ -169,7 +184,7 @@ export function GemScalingSection({
         </div>
       )}
       {scaling.unchanged.length > 0 && (
-        <p className="mt-4 mb-0 px-[var(--shell-gutter)] text-sm text-ink-muted">
+        <p className="mt-6 mb-0 text-sm text-ink-muted">
           The same at every level:{" "}
           {scaling.unchanged.map(({ label, value }, index) => (
             <span key={label}>
@@ -179,6 +194,6 @@ export function GemScalingSection({
           ))}
         </p>
       )}
-    </GemSection>
+    </Section>
   )
 }

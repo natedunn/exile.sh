@@ -13,10 +13,10 @@ export function SettingsHeader({
   children?: ReactNode
 }) {
   return (
-    <header className="grid gap-2 border-b border-rule-strong pb-5">
-      <h2 className="display text-section text-ink">{title}</h2>
+    <header className="grid gap-1.5">
+      <h2 className="font-display text-2xl leading-tight text-ink">{title}</h2>
       {children && (
-        <p className="max-w-2xl text-base leading-relaxed text-ink-muted">
+        <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
           {children}
         </p>
       )}
@@ -38,7 +38,7 @@ export function SettingsGroup({
   return (
     <section aria-labelledby={id} className="grid gap-3">
       <div className="grid gap-1">
-        <h3 id={id} className="font-display text-2xl text-ink">
+        <h3 id={id} className="text-lg font-medium text-ink">
           {title}
         </h3>
         {description && (
@@ -47,7 +47,9 @@ export function SettingsGroup({
           </p>
         )}
       </div>
-      <Panel className="divide-y divide-rule">{children}</Panel>
+      <Panel rule="default" className="divide-y divide-rule rounded">
+        {children}
+      </Panel>
     </section>
   )
 }

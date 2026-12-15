@@ -27,6 +27,8 @@ import { Badge } from "../components/ui/badge"
 import { Note } from "../components/ui/note"
 import { EmptyState } from "../components/ui/empty-state"
 import {
+  PageActions,
+  PageBack,
   PageHeading,
   PageHeadingCopy,
   PageTitle,
@@ -39,7 +41,13 @@ import {
   StatsRow,
   StatsSection,
 } from "../components/build/stats-ledger"
-import { GemSection, GemSectionTitle } from "../components/gem-section"
+import { Section, SectionHeader, SectionTitle } from "../components/ui/section"
+import {
+  PageColumns,
+  PageContents,
+  PageMain,
+  PageSidebar,
+} from "../components/ui/page-layout"
 import { ReferenceArt } from "../components/reference-art"
 import { ReferenceSelect } from "../components/item-registry-controls"
 import { BaseFormSwitch } from "../components/item-base-forms"
@@ -169,15 +177,11 @@ function ItemDetailPage() {
   const image = item?.image ?? meta.image
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <PageHeading className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)] pt-12 max-sm:flex-wrap">
-        <Link
-          to="/items"
-          search={listSearch}
-          className="absolute top-4 left-[var(--shell-gutter)] z-2 mono-label text-ink-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        >
-          ← All items
-        </Link>
-        <div className="relative z-1 flex min-w-0 items-end gap-8 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+      <PageHeading>
+        <PageBack to="/items" search={listSearch} className="basis-full">
+          All items
+        </PageBack>
+        <div className="flex min-w-0 items-end gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
           {image && (
             <ReferenceArt src={image} unique={meta.kind === "unique"} />
           )}
@@ -196,11 +200,12 @@ function ItemDetailPage() {
             )}
           </PageHeadingCopy>
         </div>
-        <BookmarkButton
-          bookmarked={favorites.includes(slug)}
-          onClick={() => toggleFavorite(slug)}
-          className="max-sm:ml-0"
-        />
+        <PageActions>
+          <BookmarkButton
+            bookmarked={favorites.includes(slug)}
+            onClick={() => toggleFavorite(slug)}
+          />
+        </PageActions>
       </PageHeading>
       {catalogue.isError ? (
         <Note className="mt-6" role="alert">
@@ -229,13 +234,38 @@ function ItemDetailPage() {
           </Link>
         </EmptyState>
       ) : (
-        <>
-          {/* Modifiers then base stats, each the full width: a sidebar
-              ledger beside a few modifier lines left most of the page
-              empty, so the ledger's groups sit side by side instead. */}
-          <div className="-mx-[var(--shell-gutter)] min-w-0 border-b border-rule-strong">
+        <PageColumns layout="sidebar">
+          <PageSidebar>
+            <PageContents
+              items={[
+                ...(item.kind === "unique" ||
+                (base ?? item).implicits.length > 0
+                  ? [
+                      {
+                        id: "item-modifiers",
+                        label:
+                          item.kind === "unique" ? "Modifiers" : "Implicits",
+                      },
+                    ]
+                  : []),
+                { id: "item-stats", label: "Stats" },
+                ...(base
+                  ? [
+                      {
+                        id: "modifier-pool",
+                        label:
+                          item.kind === "unique"
+                            ? "Corruption & augments"
+                            : "Modifier pool",
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          </PageSidebar>
+          <PageMain>
             {item.kind === "unique" && item.provisional && (
-              <div className="border-b border-rule px-[var(--shell-gutter)] py-3">
+              <div className="mb-6">
                 {item.provisional.source === "repoe" ? (
                   <Note>
                     Early 1.0 unique from game files (RePoE) — modifiers are
@@ -259,7 +289,7 @@ function ItemDetailPage() {
               </div>
             )}
             {item.kind === "base" && item.itemClass === "Coin" && (
-              <div className="border-b border-rule px-[var(--shell-gutter)] py-3">
+              <div className="mb-6">
                 <Note>
                   Prospero&apos;s Coins are unlocked by the Assassin&apos;s{" "}
                   <strong className="font-medium text-ink">
@@ -303,53 +333,51 @@ function ItemDetailPage() {
                 )
               }
             />
-          </div>
-          {base && (
-            <div className="-mx-[var(--shell-gutter)]">
+            {base && (
               <ItemModifierPool
                 key={base.slug}
                 base={base}
                 unique={item.kind === "unique"}
               />
-            </div>
-          )}
-          <p className="mt-2 pb-10 text-xs leading-relaxed text-ink-muted">
-            Game data and artwork © Grinding Gear Games. References:{" "}
-            <a
-              href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
-              className="text-brand underline"
-            >
-              Path of Building
-            </a>{" "}
-            and{" "}
-            <a
-              href="https://repoe-fork.github.io/poe2/"
-              className="text-brand underline"
-            >
-              RePoE
-            </a>
-            .{" "}
-            <a
-              href={dataAssetUrl("/items/v1/source.json")}
-              className="text-brand underline"
-            >
-              Snapshot sources and coverage
-            </a>
-            .
-            {item.kind === "unique" && item.runeforging && (
-              <>
-                {" "}
-                <a
-                  href={item.runeforging.source}
-                  className="text-brand underline"
-                >
-                  Runeforging recipe source
-                </a>{" "}
-                ({item.runeforging.sourceVersion}).
-              </>
             )}
-          </p>
-        </>
+            <p className="mt-10 border-t border-rule pt-6 text-xs leading-relaxed text-ink-muted">
+              Game data and artwork © Grinding Gear Games. References:{" "}
+              <a
+                href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
+                className="text-brand underline"
+              >
+                Path of Building
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://repoe-fork.github.io/poe2/"
+                className="text-brand underline"
+              >
+                RePoE
+              </a>
+              .{" "}
+              <a
+                href={dataAssetUrl("/items/v1/source.json")}
+                className="text-brand underline"
+              >
+                Snapshot sources and coverage
+              </a>
+              .
+              {item.kind === "unique" && item.runeforging && (
+                <>
+                  {" "}
+                  <a
+                    href={item.runeforging.source}
+                    className="text-brand underline"
+                  >
+                    Runeforging recipe source
+                  </a>{" "}
+                  ({item.runeforging.sourceVersion}).
+                </>
+              )}
+            </p>
+          </PageMain>
+        </PageColumns>
       )}
     </div>
   )
@@ -392,10 +420,12 @@ function UniqueModifiers({
   const explicits = item.complex ? effects : effects.slice(item.implicitCount)
   return (
     <GemKeywordProvider>
-      <GemSection aria-labelledby="item-modifiers-title">
-        <GemSectionTitle id="item-modifiers-title">Modifiers</GemSectionTitle>
+      <Section id="item-modifiers" aria-labelledby="item-modifiers-title">
+        <SectionHeader>
+          <SectionTitle id="item-modifiers-title">Modifiers</SectionTitle>
+        </SectionHeader>
         {item.variants.length > 1 && !item.complex && (
-          <div className="mt-4 max-w-sm px-[var(--shell-gutter)]">
+          <div className="mb-6 max-w-sm">
             <ReferenceSelect
               id="unique-variant"
               label="Variant"
@@ -408,13 +438,10 @@ function UniqueModifiers({
             />
           </div>
         )}
-        <div
-          className="mt-5 px-[var(--shell-gutter)]"
-          data-testid="unique-modifiers"
-        >
+        <div data-testid="unique-modifiers">
           {implicits.length > 0 && (
             <ul
-              className={`${modifierList} mb-4 border-b border-rule pb-4 text-ink`}
+              className={`${modifierList} mb-5 border-b border-rule pb-5 text-ink`}
             >
               {implicits.map((mod, index) => (
                 <li key={`${mod.text}-${index}`}>
@@ -461,7 +488,7 @@ function UniqueModifiers({
             </Note>
           )}
         </div>
-      </GemSection>
+      </Section>
     </GemKeywordProvider>
   )
 }
@@ -469,9 +496,11 @@ function UniqueModifiers({
 function BaseImplicits({ item }: { item: BaseReference }) {
   return (
     <GemKeywordProvider>
-      <GemSection aria-labelledby="item-implicits-title">
-        <GemSectionTitle id="item-implicits-title">Implicits</GemSectionTitle>
-        <div className="mt-5 px-[var(--shell-gutter)]">
+      <Section id="item-modifiers" aria-labelledby="item-implicits-title">
+        <SectionHeader>
+          <SectionTitle id="item-implicits-title">Implicits</SectionTitle>
+        </SectionHeader>
+        <div>
           <ul className={`${modifierList} text-ink`}>
             {item.implicits.map((text, index) => (
               <li key={index} className="whitespace-pre-line">
@@ -480,7 +509,7 @@ function BaseImplicits({ item }: { item: BaseReference }) {
             ))}
           </ul>
         </div>
-      </GemSection>
+      </Section>
     </GemKeywordProvider>
   )
 }
@@ -647,14 +676,16 @@ function BaseLedger({
   ] as const
   const tags = base?.tags.filter((tag) => tag !== "default") ?? []
   return (
-    <GemSection aria-labelledby="item-base-title">
-      <GemSectionTitle id="item-base-title">Stats</GemSectionTitle>
+    <Section id="item-stats" aria-labelledby="item-base-title">
+      <SectionHeader>
+        <SectionTitle id="item-base-title">Stats</SectionTitle>
+      </SectionHeader>
       {formSwitch && (
-        <div className="mt-4 grid px-[var(--shell-gutter)] lg:grid-cols-[minmax(0,26rem)]">
+        <div className="mb-8 grid lg:grid-cols-[minmax(0,26rem)]">
           {formSwitch}
         </div>
       )}
-      <StatsBody className="mt-6 px-[var(--shell-gutter)] lg:grid-cols-4 lg:gap-x-10">
+      <StatsBody className="lg:grid-cols-2 lg:gap-x-10 xl:grid-cols-4">
         {groups.map(
           ([title, list]) =>
             list.length > 0 && (
@@ -751,7 +782,7 @@ function BaseLedger({
           </StatsSection>
         )}
       </StatsBody>
-    </GemSection>
+    </Section>
   )
 }
 

@@ -18,7 +18,7 @@ test("search, unique detail, and return keep the query off item pages", async ({
   await expect(page.getByTestId("modifier-table-corrupted")).toBeVisible()
   await expect(page.getByTestId("modifier-table-prefix")).toHaveCount(0)
   // The list's filters come back, but not its query.
-  await page.getByRole("link", { name: "← All items" }).click()
+  await page.getByRole("link", { name: "All items", exact: true }).click()
   await expect(page.getByLabel("Search items", { exact: true })).toHaveValue("")
   expect(new URL(page.url()).searchParams.has("q")).toBe(false)
 })

@@ -58,7 +58,7 @@ function DisplaySettings() {
             ).map(([value, label, Icon]) => (
               <SegmentedControlItem
                 key={value}
-                className="h-10 gap-2"
+                className="gap-2"
                 active={affixes === value}
                 aria-pressed={affixes === value}
                 onClick={() => setAffixLayout(value)}
@@ -82,7 +82,7 @@ function DisplaySettings() {
             ).map(([value, label, Icon]) => (
               <SegmentedControlItem
                 key={value}
-                className="h-10 gap-2"
+                className="gap-2"
                 active={pool === value}
                 aria-pressed={pool === value}
                 onClick={() => setModifierPoolLayout(value)}

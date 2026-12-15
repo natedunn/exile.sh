@@ -8,13 +8,24 @@ import { useGemCatalogue } from "../lib/use-gem-catalogue"
 import { useGemBookmarks } from "../lib/use-saved-list"
 import { Button } from "./ui/button"
 import { EmptyState } from "./ui/empty-state"
-import { GemSection, GemSectionTitle } from "./gem-section"
+import {
+  Section,
+  SectionCount,
+  SectionHeader,
+  SectionTitle,
+} from "./ui/section"
+import { framedCell } from "./result-grid"
 import { GemResult } from "./gem-result"
 import { ReferenceSearchField } from "./reference-search-field"
 import { Note } from "./ui/note"
 import { TooltipPinScope } from "./tooltip-pins"
 
 const PAGE_SIZE = 60
+
+/* The results grid at two abreast: the page's main column is narrower
+   than the gems index. */
+const pairedGrid =
+  "m-0 mt-6 grid list-none grid-cols-2 gap-3 p-0 max-md:grid-cols-1"
 
 export function CompatibleGems({
   gem,
@@ -54,9 +65,16 @@ export function CompatibleGems({
     : "Compatible support gems"
 
   return (
-    <GemSection aria-labelledby="compatible-gems-title">
-      <GemSectionTitle id="compatible-gems-title">{heading}</GemSectionTitle>
-      <div className="px-[var(--shell-gutter)]">
+    <Section id="compatible-gems" aria-labelledby="compatible-gems-title">
+      <SectionHeader className="mb-4">
+        <SectionTitle id="compatible-gems-title">
+          {heading}
+          {references !== null && (
+            <SectionCount>{results.length} gems</SectionCount>
+          )}
+        </SectionTitle>
+      </SectionHeader>
+      <div>
         <ReferenceSearchField
           label="Search gems"
           placeholder="Name, tag, description, or effect text"
@@ -66,29 +84,30 @@ export function CompatibleGems({
             setQuery(value)
             setPage(1)
           }}
-          className="mt-3"
+          className="max-w-xl"
         />
       </div>
       {references === null ? (
-        <Note className="mx-[var(--shell-gutter)] mt-5" role="status">
+        <Note className="mt-5" role="status">
           Compatibility data is unavailable for this gem.
         </Note>
       ) : (
         <TooltipPinScope maxPinnedTooltips={1}>
           {index.isError && (
-            <Note className="mx-[var(--shell-gutter)] mt-4" role="status">
+            <Note className="mt-4" role="status">
               Effect text could not be loaded. Names, tags, and descriptions
               remain searchable.
             </Note>
           )}
           {results.length ? (
             <>
-              <ul className="mx-[var(--shell-gutter)] mt-4 mb-0 list-none border border-rule-strong bg-surface p-0">
+              <ul className={pairedGrid}>
                 {results
                   .slice(0, page * PAGE_SIZE)
                   .map(({ reference, match }) => (
                     <GemResult
                       key={reference.gameId}
+                      className={framedCell}
                       reference={reference}
                       match={match}
                       level={String(search.level)}
@@ -104,7 +123,7 @@ export function CompatibleGems({
                   ))}
               </ul>
               {page * PAGE_SIZE < results.length && (
-                <div className="px-[var(--shell-gutter)]">
+                <div>
                   <Button
                     variant="outline"
                     className="mt-4 w-full"
@@ -117,15 +136,12 @@ export function CompatibleGems({
               )}
             </>
           ) : (
-            <EmptyState
-              frame="dashed"
-              className="mx-[var(--shell-gutter)] mt-4"
-            >
+            <EmptyState frame="dashed" className="mt-4">
               No compatible gems match that search.
             </EmptyState>
           )}
         </TooltipPinScope>
       )}
-    </GemSection>
+    </Section>
   )
 }

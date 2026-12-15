@@ -14,7 +14,9 @@ export function ReferenceSelect({
   options,
   onChange,
   disabled = false,
+  className,
 }: {
+  className?: string
   id: string
   label: string
   value: string
@@ -23,7 +25,7 @@ export function ReferenceSelect({
   disabled?: boolean
 }) {
   return (
-    <Field>
+    <Field className={className}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select
         disabled={disabled}

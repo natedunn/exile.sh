@@ -73,7 +73,7 @@ function NumberStepper({
         type="button"
         variant="outline"
         size="icon"
-        className={compact ? "h-10 w-9" : "h-11 w-10"}
+        className={cn("h-control", compact ? "w-9" : "w-10")}
         aria-label={`Decrease ${label.toLowerCase()}`}
         disabled={value !== null && value <= min && !zeroUnsets}
         onClick={() => step(-1)}
@@ -81,9 +81,7 @@ function NumberStepper({
         <Minus aria-hidden="true" />
       </Button>
       <InputGroup
-        className={
-          compact ? "h-10 w-18 justify-center" : "h-11 w-20 justify-center"
-        }
+        className={compact ? "w-18 justify-center" : "w-20 justify-center"}
       >
         <InputGroupInput
           id={id}
@@ -131,7 +129,6 @@ function NumberStepper({
           }}
           className={cn(
             "min-w-0 font-mono",
-            compact ? "h-10" : "h-11",
             suffix
               ? cn(
                   value === null ? (compact ? "w-9" : "w-10") : "w-5",
@@ -157,7 +154,7 @@ function NumberStepper({
         type="button"
         variant="outline"
         size="icon"
-        className={compact ? "h-10 w-9" : "h-11 w-10"}
+        className={cn("h-control", compact ? "w-9" : "w-10")}
         aria-label={`Increase ${label.toLowerCase()}`}
         disabled={value !== null && value >= max}
         onClick={() => step(1)}

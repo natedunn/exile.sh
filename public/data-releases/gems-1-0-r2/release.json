@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "gems-1-0-r2",
+  "targetPatch": "1.0.0",
+  "features": [
+    "gems"
+  ],
+  "candidateFingerprint": "f78cd4832d15faa9f97480fdf7d1ee027d92d9a5ca6ffd21af07846952247f4b",
+  "reviewFingerprint": "1fe0c79ef67971c94a4e1a69e0be5cc3b05139c9dd31d2e370c309c6ea98d2d5",
+  "recordPath": "data/releases/gems-1-0-r2.json",
+  "recordSha256": "94c49dc31d934b3e1f9bec9841168ccba365639e03206baf3d124482ed768c84"
+}

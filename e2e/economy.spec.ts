@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 import { readFileSync } from "node:fs"
 
 for (const width of [390, 768, 1440]) {
-  test(`Economy navigation matches the other tab rows at ${width}px`, async ({
+  test(`Tab rows match, and economy views sit in the sidebar at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
@@ -42,49 +42,31 @@ for (const width of [390, 768, 1440]) {
       .getByRole("link", { name: "Equipment", exact: true })
     await expect(buildTab).toBeVisible()
     expect(treeStyle).toEqual(await measurements(buildTab))
+    const desktop = width >= 1000
     for (const route of ["market", "movers"]) {
       await page.goto(`/economy/${route}`)
       const nav = page.getByRole("navigation", { name: "Economy views" })
       const active = nav.locator('[aria-current="page"]')
       await expect(active).toBeVisible()
-      // Compare to the actual tree navigation, not an isolated hard-coded height.
-      expect(await measurements(active)).toEqual(treeStyle)
-      if (width === 1440) {
-        const mainTab = page
-          .getByRole("navigation", { name: "Main navigation" })
-          .locator('[aria-current="page"]')
-        const mainStyle = await measurements(mainTab)
-        expect((await measurements(active)).height).toBe(mainStyle.height)
-        // The selects set the row's height with equal room above and
-        // below; the navigation keeps its own height at the bottom.
-        const selectSpace = await nav.evaluate((element) => {
-          const toolbar = element.parentElement!
-          const selects = element.nextElementSibling!.querySelector(
-            '[data-slot="field"]'
-          )!
-          const row = toolbar.getBoundingClientRect()
-          const fields = selects.getBoundingClientRect()
-          const border = parseFloat(getComputedStyle(toolbar).borderBottomWidth)
-          return {
-            above: fields.top - row.top,
-            below: row.bottom - border - fields.bottom,
-          }
-        })
-        expect(selectSpace.above).toBeGreaterThan(0)
-        expect(
-          Math.abs(selectSpace.above - selectSpace.below)
-        ).toBeLessThanOrEqual(1)
-      }
-      // The tab row sits on the divider, with the active plate inside it.
-      const gap = await nav.evaluate((element) => {
-        const toolbar = element.parentElement!
-        return (
-          toolbar.getBoundingClientRect().bottom -
-          parseFloat(getComputedStyle(toolbar).borderBottomWidth) -
-          element.getBoundingClientRect().bottom
+      // The current view sits on the tinted plate.
+      expect(
+        await active.evaluate((link) => getComputedStyle(link).backgroundColor)
+      ).not.toBe("rgba(0, 0, 0, 0)")
+      const [first, second] = await nav
+        .getByRole("link")
+        .evaluateAll((links) =>
+          links.map((link) => link.getBoundingClientRect().toJSON())
         )
-      })
-      expect(Math.abs(gap)).toBeLessThanOrEqual(1)
+      if (desktop) {
+        // A column beside the content, views stacked.
+        expect(second.top).toBeGreaterThanOrEqual(first.bottom - 1)
+        const main = await page.locator("[data-slot=page-main]").boundingBox()
+        expect(main!.x).toBeGreaterThan(first.right)
+      } else {
+        // One row above the content.
+        expect(Math.abs(second.top - first.top)).toBeLessThanOrEqual(1)
+        expect(second.left).toBeGreaterThan(first.right - 1)
+      }
     }
   })
 }

@@ -7,7 +7,8 @@ import {
   StatsRow,
   StatsSection,
 } from "../components/build/stats-ledger"
-import { GemSection, GemSectionTitle } from "../components/gem-section"
+import { Section } from "../components/ui/section"
+import { AsideSection, AsideTitle } from "../components/ui/page-layout"
 import {
   NotesBar,
   NotesSheet,
@@ -17,7 +18,6 @@ import {
 } from "../components/patch-annotations"
 import { PatchNotesHeading } from "../components/patch-notes-heading"
 import {
-  gutter,
   NewsPage,
   NewsStatus,
   PatchAside,
@@ -59,8 +59,8 @@ export const Route = createFileRoute("/patch-notes/$threadId")({
 /* The post body is the forum's own HTML, so its voice is set from the
    wrapper: measured prose, bronze links, tables that scroll sideways. */
 const postBody = cn(
-  "mt-2 max-w-[80ch] leading-[1.8] wrap-anywhere",
-  // Forum posts open with a stray break; the section title already leads.
+  "max-w-[72ch] text-base leading-[1.8] wrap-anywhere text-ink-soft",
+  // Forum posts open with a stray break; the page heading already leads.
   "[&>:first-child]:mt-0 [&>br:first-child]:hidden [&>br:first-child+*]:mt-0",
   "[&_:is(h2,h3,h4,h5,h6)]:mt-8 [&_:is(h2,h3,h4,h5,h6)]:mb-3.5 [&_:is(h2,h3,h4,h5,h6)]:font-display [&_:is(h2,h3,h4,h5,h6)]:leading-[1.35] [&_:is(h2,h3,h4,h5,h6)]:font-medium [&_h2]:text-2xl [&_h3]:text-xl",
   "[&_:is(p,ul,ol,blockquote,pre,table)]:my-4 [&_:is(ul,ol)]:pl-6.5 [&_li]:my-2 [&_li]:pl-1 [&_ol]:list-decimal [&_ul]:list-disc",
@@ -116,33 +116,35 @@ function PatchPostPage() {
       <PatchColumns>
         <PatchMain>
           {/* Positioned so the Note button can sit on this column's edge. */}
-          <GemSection aria-labelledby="patch-post-title" className="relative">
-            <GemSectionTitle id="patch-post-title">Changes</GemSectionTitle>
+          <Section
+            aria-labelledby="patch-post-title"
+            className="relative [--shell-gutter:0px]"
+          >
+            <h2 id="patch-post-title" className="sr-only">
+              Changes
+            </h2>
             {post ? (
               <article
                 ref={notes.articleRef}
-                className={cn(postBody, gutter)}
+                className={postBody}
                 aria-label="Patch notes"
                 onClick={notes.onArticleClick}
                 dangerouslySetInnerHTML={{ __html: post.html }}
               />
             ) : (
-              <p
-                className={cn(gutter, "mt-4 leading-[1.7] text-ink-muted")}
-                role="status"
-              >
+              <p className="leading-[1.7] text-ink-muted" role="status">
                 This post couldn’t be loaded. You can read it on the official
                 forum with the Original post link above.
               </p>
             )}
             <SelectionToolbar notes={notes} />
-          </GemSection>
+          </Section>
         </PatchMain>
-        <PatchAside className="lg:sticky lg:top-0 lg:self-start">
+        <PatchAside sticky>
           {post && <PatchAnnotationPanel notes={notes} title={post.title} />}
-          <GemSection aria-labelledby="patch-details-title">
-            <GemSectionTitle id="patch-details-title">Details</GemSectionTitle>
-            <StatsBody className={cn(gutter, "mt-3")}>
+          <AsideSection aria-labelledby="patch-details-title">
+            <AsideTitle id="patch-details-title">Details</AsideTitle>
+            <StatsBody>
               <StatsSection>
                 <StatsList>
                   <StatsRow label="Posted">
@@ -170,11 +172,11 @@ function PatchPostPage() {
                 </StatsList>
               </StatsSection>
             </StatsBody>
-            <Note className={cn(gutter, "mt-4")}>
+            <Note>
               exile.sh doesn’t write patch notes. Every post is mirrored from
               GGG’s official PoE2 forum, checked hourly, and shown as published.
             </Note>
-          </GemSection>
+          </AsideSection>
         </PatchAside>
       </PatchColumns>
       {post && (

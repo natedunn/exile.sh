@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import { Diamond } from "lucide-react"
 import type { GemHeaders, GemReference, SavedGem } from "../../shared/gems"
-import { GemTooltipContent } from "./skill-gems"
+import { GemTags, GemTooltipContent } from "./skill-gems"
 import { useInspectionTooltip } from "./use-inspection-tooltip"
 import { InspectionTooltipContent } from "./tooltip-pins"
 import { Popover, PopoverTrigger } from "./ui/popover"
@@ -111,7 +111,7 @@ export function GemResult({
               return pointerAnchor(clientX, clientY)
             })
           }}
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 border-0 bg-transparent py-3 pr-2 pl-4 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus max-sm:pl-3"
+          className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 border-0 bg-transparent py-3 pr-2 pl-4 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus max-sm:pl-3"
           data-support={reference.support}
           aria-label={`${reference.name}. View ${reference.support ? "" : `level ${gem.level} `}gem details`}
         >
@@ -131,14 +131,16 @@ export function GemResult({
               <Diamond aria-hidden="true" />
             )}
           </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-1">
+          {/* The name over its type and tags, as on the build page. */}
+          <span
+            data-slot="gem-name"
+            className="flex min-w-0 flex-1 flex-col gap-1.5"
+          >
             <strong className="text-sm font-medium">{reference.name}</strong>
+            <GemTags reference={reference} support={reference.support} />
             {match && (
               <span className="truncate text-xs text-ink-muted">{match}</span>
             )}
-          </span>
-          <span className="shrink-0 font-mono text-label text-ink-muted max-sm:hidden">
-            {reference.support ? "Support" : reference.type}
           </span>
         </PopoverTrigger>
         <InspectionTooltipContent
@@ -167,6 +169,8 @@ export function GemResult({
         name={reference.name}
         bookmarked={bookmarked}
         onBookmarkedChange={onBookmarkedChange}
+        // Level with the 40px icon at the top of the card.
+        className="mt-4 self-start"
       />
     </li>
   )

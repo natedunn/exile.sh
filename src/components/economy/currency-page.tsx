@@ -12,6 +12,9 @@ import {
 import { EmptyState } from "@/components/ui/empty-state"
 import { Note } from "@/components/ui/note"
 import {
+  PageActions,
+  PageBack,
+  PageDescription,
   PageHeading,
   PageHeadingCopy,
   PageMeta,
@@ -47,7 +50,14 @@ import { compact, number, utc } from "../../lib/format"
 import { useMarket } from "../../lib/use-market"
 import { useWatchlist } from "../../lib/use-saved-list"
 import { StatsList, StatsRow, StatsSection } from "../build/stats-ledger"
-import { GemSection, GemSectionTitle } from "../gem-section"
+import { Section, SectionHeader, SectionTitle } from "@/components/ui/section"
+import {
+  AsideSection,
+  AsideTitle,
+  PageAside,
+  PageColumns,
+  PageMain,
+} from "@/components/ui/page-layout"
 import { headCell } from "./currency-table"
 import { Delta, Icon } from "./icon"
 import { EmptyAction, TableFrame } from "./shared"
@@ -75,7 +85,14 @@ export function CurrencyPage({
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <PageHeading className="-mx-[var(--shell-gutter)] min-h-0 px-[var(--shell-gutter)] pb-6 max-lg:flex-wrap">
+      <PageHeading>
+        <PageBack
+          to="/economy/market"
+          search={f}
+          className="relative z-1 basis-full"
+        >
+          Currency market
+        </PageBack>
         <div className="relative z-1 flex min-w-0 items-center gap-6 max-sm:gap-4">
           {id && <Icon id={id} size="large" className="max-sm:hidden" />}
           <PageHeadingCopy>
@@ -89,6 +106,11 @@ export function CurrencyPage({
               <span>{f.league}</span>
               {data && <span>Updated {utc(data.hour)}</span>}
             </PageMeta>
+            {info?.description && (
+              <PageDescription className="font-display text-lg text-ink-soft">
+                {plainDescription(info.description)}
+              </PageDescription>
+            )}
           </PageHeadingCopy>
         </div>
         {info?.icon && (
@@ -96,7 +118,7 @@ export function CurrencyPage({
           // pages carry theirs.
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-1/2 overflow-hidden [mask-image:var(--dither-glow-masthead)] [mask-size:100%_100%] [mask-repeat:no-repeat] opacity-60 max-sm:w-2/3 max-sm:opacity-30"
+            className="pointer-events-none absolute inset-y-0 right-0 -z-1 w-1/2 overflow-hidden [mask-image:var(--dither-glow-masthead)] [mask-size:100%_100%] [mask-repeat:no-repeat] opacity-60 max-sm:w-2/3 max-sm:opacity-30"
           >
             <img
               src={info.icon}
@@ -107,19 +129,21 @@ export function CurrencyPage({
           </div>
         )}
         {id && row && (
-          <Button
-            type="button"
-            variant="outline"
-            aria-pressed={favorites.includes(id)}
-            className="relative z-1 ml-auto shrink-0 bg-paper aria-pressed:border-brand-deep aria-pressed:bg-notice aria-pressed:text-brand"
-            onClick={() => toggleFavorite(id)}
-          >
-            <Star
-              aria-hidden="true"
-              fill={favorites.includes(id) ? "currentColor" : "none"}
-            />
-            {favorites.includes(id) ? "Watching" : "Watch"}
-          </Button>
+          <PageActions>
+            <Button
+              type="button"
+              variant="outline"
+              aria-pressed={favorites.includes(id)}
+              className="shrink-0 bg-paper aria-pressed:border-brand-deep aria-pressed:bg-notice aria-pressed:text-brand"
+              onClick={() => toggleFavorite(id)}
+            >
+              <Star
+                aria-hidden="true"
+                fill={favorites.includes(id) ? "currentColor" : "none"}
+              />
+              {favorites.includes(id) ? "Watching" : "Watch"}
+            </Button>
+          </PageActions>
         )}
       </PageHeading>
 
@@ -156,24 +180,8 @@ export function CurrencyPage({
           </Link>
         </EmptyState>
       ) : (
-        <div className="-mx-[var(--shell-gutter)] grid min-w-0 flex-1 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div
-            data-testid="detail-view"
-            className="min-w-0 lg:border-r lg:border-rule-strong"
-          >
-            {info.description && (
-              <GemSection
-                aria-labelledby="currency-description-title"
-                className="pb-0 lg:border-b-0"
-              >
-                <GemSectionTitle id="currency-description-title">
-                  Description
-                </GemSectionTitle>
-                <p className="mt-2 max-w-[62ch] px-[var(--shell-gutter)] font-display text-xl leading-relaxed text-ink-soft">
-                  {plainDescription(info.description)}
-                </p>
-              </GemSection>
-            )}
+        <PageColumns layout="aside">
+          <PageMain data-testid="detail-view">
             <PriceHistory
               id={id}
               league={f.league}
@@ -188,11 +196,18 @@ export function CurrencyPage({
                 f={f}
               />
             )}
-          </div>
-          <aside className="min-w-0 max-lg:order-first max-lg:border-b max-lg:border-rule-strong">
-            <GemSection aria-labelledby="currency-view-title" className="py-6">
-              <GemSectionTitle id="currency-view-title">View</GemSectionTitle>
-              <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-4 px-[var(--shell-gutter)] [&_[data-slot=select-trigger]]:w-full">
+          </PageMain>
+          <PageAside className="max-lg:order-first">
+            <MarketFigures
+              row={row}
+              price={row ? value(row) : null}
+              quote={displayQuote(id)}
+              qi={quoteIndex(id)}
+              hour={data?.hour}
+            />
+            <AsideSection aria-labelledby="currency-view-title">
+              <AsideTitle id="currency-view-title">View</AsideTitle>
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 [&_[data-slot=select-trigger]]:w-full">
                 <LeagueSelect
                   league={f.league}
                   onLeague={(league) => patch({ league })}
@@ -202,28 +217,13 @@ export function CurrencyPage({
                   onQuote={(quote) => patch({ quote })}
                 />
               </div>
-            </GemSection>
-            <MarketFigures
-              row={row}
-              price={row ? value(row) : null}
-              quote={displayQuote(id)}
-              qi={quoteIndex(id)}
-              hour={data?.hour}
-            />
-            <GemSection
-              aria-labelledby="currency-links-title"
-              className="py-6 max-lg:hidden"
-            >
-              <GemSectionTitle id="currency-links-title">
-                Elsewhere
-              </GemSectionTitle>
+            </AsideSection>
+            <AsideSection aria-labelledby="currency-links-title">
+              <AsideTitle id="currency-links-title">Elsewhere</AsideTitle>
               <ExternalLinks name={info.name} f={f} />
-            </GemSection>
-          </aside>
-          <div className="px-[var(--shell-gutter)] py-6 lg:hidden">
-            <ExternalLinks name={info.name} f={f} />
-          </div>
-        </div>
+            </AsideSection>
+          </PageAside>
+        </PageColumns>
       )}
     </div>
   )
@@ -231,7 +231,7 @@ export function CurrencyPage({
 
 function ExternalLinks({ name, f }: { name: string; f: Filters }) {
   return (
-    <div className="mt-4 flex flex-col gap-3 px-[var(--shell-gutter)] max-lg:flex-row max-lg:flex-wrap max-lg:gap-6 max-lg:px-0">
+    <div className="flex flex-col items-start gap-3 max-lg:flex-row max-lg:flex-wrap max-lg:gap-6">
       <a
         className={externalLink}
         href={`https://www.poe2wiki.net/wiki/${encodeURIComponent(name.replaceAll(" ", "_"))}`}
@@ -273,12 +273,12 @@ function MarketFigures({
   useEffect(() => setNow(Date.now()), [])
   const stale = hour !== undefined && now > 0 && isEconomyStale(hour, now)
   return (
-    <GemSection aria-labelledby="currency-market-title" className="py-6">
-      <GemSectionTitle id="currency-market-title">Market</GemSectionTitle>
-      <div data-testid="detail-stats" className="px-[var(--shell-gutter)]">
+    <AsideSection aria-labelledby="currency-market-title">
+      <AsideTitle id="currency-market-title">Market</AsideTitle>
+      <div data-testid="detail-stats">
         {row ? (
           <>
-            <p className="mt-4 flex items-center gap-3">
+            <p className="flex items-center gap-3">
               <strong className="figure text-4xl leading-none font-medium text-ink max-sm:text-3xl">
                 {price === null ? "—" : number(price)}
               </strong>
@@ -318,12 +318,12 @@ function MarketFigures({
             </StatsSection>
           </>
         ) : (
-          <p className="mt-4 text-sm text-ink-muted">
+          <p className="text-sm text-ink-muted">
             No completed trades in this league’s latest hour.
           </p>
         )}
       </div>
-    </GemSection>
+    </AsideSection>
   )
 }
 
@@ -347,17 +347,15 @@ function PriceHistory({
   )
   const points = query.data?.points ?? []
   return (
-    <GemSection aria-labelledby="currency-history-title">
-      <div className="flex items-center gap-4 px-[var(--shell-gutter)]">
-        <GemSectionTitle id="currency-history-title" className="flex-1 px-0">
-          Price history
-        </GemSectionTitle>
+    <Section id="currency-history" aria-labelledby="currency-history-title">
+      <SectionHeader>
+        <SectionTitle id="currency-history-title">Price history</SectionTitle>
         <SegmentedControl className="bg-paper [&>*+*]:border-rule">
           {CHART_RANGES.map((r) => (
             <SegmentedControlItem
               size="default"
               key={r}
-              className="px-3 max-lg:min-h-11"
+              className="px-3"
               active={range === r}
               onClick={() => onRange(r)}
             >
@@ -365,8 +363,8 @@ function PriceHistory({
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
-      </div>
-      <div className="mt-4 px-[calc(var(--shell-gutter)-var(--spacing)*3)]">
+      </SectionHeader>
+      <div className="-mx-3">
         {query.isError ? (
           <EmptyState size="chart">
             <p>History could not be loaded.</p>
@@ -387,7 +385,7 @@ function PriceHistory({
         )}
       </div>
       <Collapsible data-testid="history-data" className="mt-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-[var(--shell-gutter)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <p
             data-testid="history-caption"
             className="font-mono text-label leading-[1.8] tracking-[0.02em] text-ink-faint"
@@ -412,7 +410,7 @@ function PriceHistory({
         <CollapsibleContent>
           <TableFrame
             hint="history"
-            className="mt-4 px-[var(--shell-gutter)] [&_[data-slot=table-container]]:max-h-75 [&_[data-slot=table-container]]:overflow-auto"
+            className="mt-4 [&_[data-slot=table-container]]:max-h-75 [&_[data-slot=table-container]]:overflow-auto"
           >
             <Table
               className="min-w-145 border-collapse text-left"
@@ -444,7 +442,7 @@ function PriceHistory({
           </TableFrame>
         </CollapsibleContent>
       </Collapsible>
-    </GemSection>
+    </Section>
   )
 }
 
@@ -483,12 +481,12 @@ function TradesAgainst({
     "grid grid-cols-[minmax(0,1fr)_minmax(8.5rem,auto)_4.5rem_5rem] items-center gap-4 max-sm:grid-cols-[minmax(0,1fr)_auto]"
 
   return (
-    <GemSection aria-labelledby="currency-pairs-title">
-      <GemSectionTitle id="currency-pairs-title">
-        Trades against
-      </GemSectionTitle>
+    <Section id="currency-pairs" aria-labelledby="currency-pairs-title">
+      <SectionHeader>
+        <SectionTitle id="currency-pairs-title">Trades against</SectionTitle>
+      </SectionHeader>
       {markets.length === 0 ? (
-        <p className="mt-4 px-[var(--shell-gutter)] text-sm text-ink-muted">
+        <p className="text-sm text-ink-muted">
           No markets traded {name} in the latest hour.
         </p>
       ) : (
@@ -496,7 +494,7 @@ function TradesAgainst({
           <div
             className={cn(
               columns,
-              "mt-4 border-b border-rule px-[var(--shell-gutter)] pb-2 mono-label text-ink-faint"
+              "border-b border-rule-strong px-3 pb-2 mono-label text-ink-faint"
             )}
           >
             <span>Currency</span>
@@ -521,7 +519,7 @@ function TradesAgainst({
                     search={f}
                     className={cn(
                       columns,
-                      "group/pair relative isolate min-h-14 border-b border-rule px-[var(--shell-gutter)] py-2.5 text-sm text-ink no-underline hover:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+                      "group/pair relative isolate min-h-14 border-b border-rule px-3 py-2.5 text-sm text-ink no-underline hover:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
                     )}
                   >
                     <span
@@ -554,7 +552,7 @@ function TradesAgainst({
               )
             })}
           </ol>
-          <div className="flex flex-wrap items-center justify-between gap-4 px-[var(--shell-gutter)] pt-4 font-mono text-label tracking-[0.02em] text-ink-faint">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-3 pt-4 font-mono text-label tracking-[0.02em] text-ink-faint">
             <span>
               {markets.length} {markets.length === 1 ? "market" : "markets"} ·
               last completed hour · not live offers
@@ -572,7 +570,7 @@ function TradesAgainst({
           </div>
         </>
       )}
-    </GemSection>
+    </Section>
   )
 }
 

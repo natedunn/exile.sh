@@ -17,8 +17,8 @@ import {
 } from "../../shared/patch-annotations"
 import type { PatchAnnotation } from "../../shared/patch-annotations"
 import { usePatchAnnotations } from "../lib/use-patch-annotations"
-import { GemSection, GemSectionTitle } from "./gem-section"
-import { gutter, PatchSectionHeader } from "./patch-notes-layout"
+import { gutter, PatchCard, PatchSectionHeader } from "./patch-notes-layout"
+import { AsideTitle } from "./ui/page-layout"
 import { Button } from "./ui/button"
 import { Note } from "./ui/note"
 import {
@@ -604,14 +604,14 @@ export function PatchAnnotationPanel({
   title: string
 }) {
   return (
-    <GemSection aria-labelledby="patch-notes-list" className="max-lg:hidden">
+    <PatchCard aria-labelledby="patch-notes-list" className="max-lg:hidden">
       <PatchSectionHeader>
-        <GemSectionTitle id="patch-notes-list">Your notes</GemSectionTitle>
+        <AsideTitle id="patch-notes-list">Your notes</AsideTitle>
         <CopyAll notes={notes} title={title} />
       </PatchSectionHeader>
       <NoteList notes={notes} className="max-h-[50dvh] overflow-y-auto" />
       <StorageNote notes={notes} className={cn(gutter, "mt-3")} />
-    </GemSection>
+    </PatchCard>
   )
 }
 

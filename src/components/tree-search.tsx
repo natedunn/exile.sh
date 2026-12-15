@@ -236,7 +236,7 @@ export function TreeSearch({
           <div className="flex min-h-6 items-center">
             <strong>Search tree</strong>
           </div>
-          <InputGroup className="shrink-0">
+          <InputGroup className="h-8 shrink-0">
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>

@@ -20,7 +20,6 @@ export function ReferenceSearchField({
   onChange,
   disabled,
   className,
-  inputClassName = "h-11",
 }: {
   id: string
   label: string
@@ -29,14 +28,12 @@ export function ReferenceSearchField({
   onChange: (value: string) => void
   disabled?: boolean
   className?: string
-  /** Sets the box height, e.g. "h-9". */
-  inputClassName?: string
 }) {
   const input = useRef<HTMLInputElement>(null)
   return (
     <Field className={className}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <InputGroup className={cn("h-auto", disabled && "opacity-40")}>
+      <InputGroup className={cn(disabled && "opacity-40")}>
         <InputGroupAddon className="pl-3">
           <Search aria-hidden="true" />
         </InputGroupAddon>
@@ -49,10 +46,7 @@ export function ReferenceSearchField({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
-          className={cn(
-            "pl-1 [&::-webkit-search-cancel-button]:appearance-none",
-            inputClassName
-          )}
+          className="pl-1 [&::-webkit-search-cancel-button]:appearance-none"
         />
         {value && (
           <InputGroupAddon align="inline-end">

@@ -11,11 +11,18 @@ import { Button } from "../components/ui/button"
 import { EmptyState } from "../components/ui/empty-state"
 import { Note } from "../components/ui/note"
 import {
+  PageDescription,
   PageHeading,
   PageHeadingCopy,
-  PageTitle,
   PageMeta,
+  PageTitle,
 } from "../components/ui/page-heading"
+import {
+  Section,
+  SectionCount,
+  SectionHeader,
+  SectionTitle,
+} from "../components/ui/section"
 import { ReferenceSearchField } from "../components/reference-search-field"
 import { framedCell, framedGrid } from "../components/result-grid"
 import type { KeywordSearch } from "./keywords"
@@ -68,18 +75,25 @@ function KeywordsIndexPage() {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <PageHeading className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)]">
+      <PageHeading>
         <PageHeadingCopy>
           <PageTitle>Keywords</PageTitle>
-          <PageMeta>
-            {directory
-              ? `${directory.entries.length.toLocaleString()} official game keywords cross-referenced across gems, items, modifiers, and passive trees.`
-              : "Official game keywords and mechanics."}
-          </PageMeta>
+          <PageDescription>
+            Official game keywords and mechanic definitions, cross-referenced
+            across gems, items, modifiers, and passive trees.
+          </PageDescription>
+          {directory && (
+            <PageMeta>
+              <span>
+                <strong>{directory.entries.length.toLocaleString()}</strong>{" "}
+                keywords
+              </span>
+            </PageMeta>
+          )}
         </PageHeadingCopy>
       </PageHeading>
 
-      <div className="mt-6">
+      <div className="pt-8 pb-16 max-sm:pt-6 max-sm:pb-12">
         <ReferenceSearchField
           id="keyword-search"
           label="Search keywords"
@@ -87,71 +101,71 @@ function KeywordsIndexPage() {
           value={search.q}
           onChange={(q) => patch({ q, page: 1 })}
         />
-      </div>
 
-      {keywordsQuery.isError ? (
-        <Note className="mt-6" role="alert">
-          Keyword reference could not be loaded.{" "}
-          <Button
-            variant="link"
-            size="bare"
-            onClick={() => void keywordsQuery.refetch()}
-          >
-            Try again
-          </Button>
-        </Note>
-      ) : keywordsQuery.isPending ? (
-        <p className="py-8 text-sm text-ink-muted" role="status">
-          Loading keywords…
-        </p>
-      ) : results.length === 0 ? (
-        <EmptyState frame="dashed" className="mt-8">
-          No keywords match &ldquo;{search.q}&rdquo;.
-        </EmptyState>
-      ) : (
-        <section className="mt-6" aria-label="Keywords">
-          <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-lg">
-              {query.trim() ? "Matching keywords" : "All keywords"}
-            </h2>
-            <span className="mono-label text-ink-muted">
-              {results.length.toLocaleString()} results
-            </span>
-          </div>
-          <ul className={framedGrid}>
-            {results.slice(0, visible).map((entry) => (
-              <li
-                key={entry.slug}
-                className={cn(framedCell, "flex min-w-0 items-stretch")}
-              >
-                <Link
-                  to="/keywords/$slug"
-                  params={{ slug: entry.slug }}
-                  search={{ q: "", page: 1 }}
-                  className="flex h-full min-w-0 flex-1 flex-col gap-1.5 px-4 py-3.5 transition-colors duration-120 hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        {keywordsQuery.isError ? (
+          <Note className="mt-6" role="alert">
+            Keyword reference could not be loaded.{" "}
+            <Button
+              variant="link"
+              size="bare"
+              onClick={() => void keywordsQuery.refetch()}
+            >
+              Try again
+            </Button>
+          </Note>
+        ) : keywordsQuery.isPending ? (
+          <p className="py-8 text-sm text-ink-muted" role="status">
+            Loading keywords…
+          </p>
+        ) : results.length === 0 ? (
+          <EmptyState frame="dashed" className="mt-8">
+            No keywords match &ldquo;{search.q}&rdquo;.
+          </EmptyState>
+        ) : (
+          <Section className="mt-8 border-t-0 pt-0" aria-label="Keywords">
+            <SectionHeader>
+              <SectionTitle>
+                {query.trim() ? "Matching keywords" : "All keywords"}
+                <SectionCount>
+                  {results.length.toLocaleString()} results
+                </SectionCount>
+              </SectionTitle>
+            </SectionHeader>
+            <ul className={framedGrid}>
+              {results.slice(0, visible).map((entry) => (
+                <li
+                  key={entry.slug}
+                  className={cn(framedCell, "flex min-w-0 items-stretch")}
                 >
-                  <span className="text-sm font-medium text-ink">
-                    {entry.term}
-                  </span>
-                  <span className="line-clamp-2 text-xs leading-relaxed text-ink-muted">
-                    {entry.plainDefinition}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {results.length > visible && (
-            <div className="mt-6 flex justify-center">
-              <Button
-                variant="outline"
-                onClick={() => patch({ page: search.page + 1 })}
-              >
-                Show more ({results.length - visible} remaining)
-              </Button>
-            </div>
-          )}
-        </section>
-      )}
+                  <Link
+                    to="/keywords/$slug"
+                    params={{ slug: entry.slug }}
+                    search={{ q: "", page: 1 }}
+                    className="flex h-full min-w-0 flex-1 flex-col gap-1.5 px-4 py-3.5 transition-colors duration-120 hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    <span className="text-sm font-medium text-ink">
+                      {entry.term}
+                    </span>
+                    <span className="line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                      {entry.plainDefinition}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {results.length > visible && (
+              <div className="mt-6 flex justify-center">
+                <Button
+                  variant="outline"
+                  onClick={() => patch({ page: search.page + 1 })}
+                >
+                  Show more ({results.length - visible} remaining)
+                </Button>
+              </div>
+            )}
+          </Section>
+        )}
+      </div>
     </div>
   )
 }

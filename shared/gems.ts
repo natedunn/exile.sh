@@ -29,6 +29,9 @@ export type GemHeaderLevel = {
   baseMultiplier?: number
   critChance?: number
   manaMultiplier?: number
+  /** Spirit reserved while the skill is active (PoB's flat reservation). On
+   * a support, the Spirit it adds to the skill it supports. */
+  spiritReservationFlat?: number
   cost?: Record<string, number>
 }
 export type GemHeaders = {
