@@ -28,3 +28,8 @@ export const gemEffects = (skillId: string, releaseId?: string) =>
   )
 export const itemCatalogue = (releaseId?: string) =>
   reader.json<ItemCatalogue>("/items/v1/catalogue.json", releaseId)
+export const keywordSnapshot = (releaseId?: string) =>
+  reader.json<{ keywords: Record<string, { term: string; definition: string }> }>(
+    "/gems/v1/keywords.json",
+    releaseId
+  )

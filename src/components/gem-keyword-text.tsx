@@ -1,14 +1,21 @@
 import { keywordIndex, loadGemKeywords } from "../lib/gem-keywords"
 import type { Keyword, KeywordIndex } from "../lib/gem-keywords"
 import { dataReleaseKey } from "../../shared/data-assets"
+import { buildKeywordDirectory } from "../../shared/keywords"
+import type { KeywordDirectory } from "../../shared/keywords"
+import { Link } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
+import { ArrowRight } from "lucide-react"
 import { createContext, useContext, useMemo } from "react"
 import type { ReactNode } from "react"
 import { Popover, PopoverTitle, PopoverTrigger } from "./ui/popover"
 import { InspectionTooltipContent } from "./tooltip-pins"
 import { useInspectionTooltip } from "./use-inspection-tooltip"
 
-const KeywordContext = createContext<KeywordIndex | null>(null)
+const KeywordContext = createContext<{
+  index: KeywordIndex
+  directory: KeywordDirectory
+} | null>(null)
 
 function plainDefinition(definition: string) {
   return definition
@@ -19,7 +26,15 @@ function plainDefinition(definition: string) {
     .replace(/\r\n/g, "\n")
 }
 
-function GemKeyword({ label, keyword }: { label: string; keyword: Keyword }) {
+function GemKeyword({
+  label,
+  keyword,
+  slug,
+}: {
+  label: string
+  keyword: Keyword
+  slug?: string
+}) {
   const inspection = useInspectionTooltip({ nested: true })
   return (
     <Popover {...inspection.popoverProps}>
@@ -48,6 +63,19 @@ function GemKeyword({ label, keyword }: { label: string; keyword: Keyword }) {
         <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-ink">
           {plainDefinition(keyword.definition)}
         </p>
+        {slug && (
+          <div className="mt-3 border-t border-rule pt-2.5">
+            <Link
+              to="/keywords/$slug"
+              params={{ slug }}
+              search={{ q: "", page: 1 }}
+              className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&_svg]:size-3.5"
+            >
+              View connected gems, items &amp; passives
+              <ArrowRight />
+            </Link>
+          </div>
+        )}
       </InspectionTooltipContent>
     </Popover>
   )
@@ -61,9 +89,14 @@ export function GemKeywordProvider({ children }: { children: ReactNode }) {
     gcTime: 60 * 60 * 1000,
     retry: 1,
   })
-  const index = useMemo(() => (data ? keywordIndex(data) : null), [data])
+  const value = useMemo(() => {
+    if (!data) return null
+    const index = keywordIndex(data)
+    const directory = buildKeywordDirectory(data, index)
+    return { index, directory }
+  }, [data])
   return (
-    <KeywordContext.Provider value={index}>{children}</KeywordContext.Provider>
+    <KeywordContext.Provider value={value}>{children}</KeywordContext.Provider>
   )
 }
 
@@ -74,8 +107,9 @@ export function GemKeywordText({
   text: string
   sourceSkillId?: string
 }) {
-  const index = useContext(KeywordContext)
-  if (!index) return text
+  const ctx = useContext(KeywordContext)
+  if (!ctx) return text
+  const { index, directory } = ctx
   const source = sourceSkillId && index.descriptions[sourceSkillId]
   if (sourceSkillId && (!source || plainDefinition(source) !== text))
     return text
@@ -88,6 +122,9 @@ export function GemKeywordText({
     const key = source ? sourceLink?.[1] : index.aliases.get(part.toLowerCase())
     const keyword = key ? index.definitions[key] : undefined
     if (!keyword?.definition) return label
-    return <GemKeyword key={partIndex} label={label} keyword={keyword} />
+    const slug = key ? directory.byKey.get(key)?.slug : undefined
+    return (
+      <GemKeyword key={partIndex} label={label} keyword={keyword} slug={slug} />
+    )
   })
 }

@@ -16,6 +16,7 @@ import { Route as EconomyRouteImport } from './routes/economy'
 import { Route as GemsRouteImport } from './routes/gems'
 import { Route as HomePreviewRouteImport } from './routes/home-preview'
 import { Route as ItemsRouteImport } from './routes/items'
+import { Route as KeywordsRouteImport } from './routes/keywords'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -30,6 +31,8 @@ import { Route as GemsIndexRouteImport } from './routes/gems.index'
 import { Route as GemsGemRouteImport } from './routes/gems.$gem'
 import { Route as ItemsIndexRouteImport } from './routes/items.index'
 import { Route as ItemsItemRouteImport } from './routes/items.$item'
+import { Route as KeywordsIndexRouteImport } from './routes/keywords.index'
+import { Route as KeywordsSlugRouteImport } from './routes/keywords.$slug'
 import { Route as PatchNotesIndexRouteImport } from './routes/patch-notes.index'
 import { Route as PatchNotesThreadIdRouteImport } from './routes/patch-notes.$threadId'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
@@ -83,6 +86,11 @@ const HomePreviewRoute = HomePreviewRouteImport.update({
 const ItemsRoute = ItemsRouteImport.update({
   id: '/items',
   path: '/items',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KeywordsRoute = KeywordsRouteImport.update({
+  id: '/keywords',
+  path: '/keywords',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodologyRoute = MethodologyRouteImport.update({
@@ -154,6 +162,16 @@ const ItemsItemRoute = ItemsItemRouteImport.update({
   id: '/$item',
   path: '/$item',
   getParentRoute: () => ItemsRoute,
+} as any)
+const KeywordsIndexRoute = KeywordsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => KeywordsRoute,
+} as any)
+const KeywordsSlugRoute = KeywordsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => KeywordsRoute,
 } as any)
 const PatchNotesIndexRoute = PatchNotesIndexRouteImport.update({
   id: '/patch-notes/',
@@ -259,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/gems': typeof GemsRouteWithChildren
   '/home-preview': typeof HomePreviewRoute
   '/items': typeof ItemsRouteWithChildren
+  '/keywords': typeof KeywordsRouteWithChildren
   '/methodology': typeof MethodologyRoute
   '/settings': typeof SettingsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -269,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/economy/movers': typeof EconomyMoversRoute
   '/gems/$gem': typeof GemsGemRoute
   '/items/$item': typeof ItemsItemRoute
+  '/keywords/$slug': typeof KeywordsSlugRoute
   '/patch-notes/$threadId': typeof PatchNotesThreadIdRoute
   '/settings/display': typeof SettingsDisplayRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
@@ -282,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/economy/': typeof EconomyIndexRoute
   '/gems/': typeof GemsIndexRoute
   '/items/': typeof ItemsIndexRoute
+  '/keywords/': typeof KeywordsIndexRoute
   '/patch-notes/': typeof PatchNotesIndexRoute
   '/settings/': typeof SettingsIndexRoute
   '/trees/': typeof TreesIndexRoute
@@ -306,6 +327,7 @@ export interface FileRoutesByTo {
   '/economy/movers': typeof EconomyMoversRoute
   '/gems/$gem': typeof GemsGemRoute
   '/items/$item': typeof ItemsItemRoute
+  '/keywords/$slug': typeof KeywordsSlugRoute
   '/patch-notes/$threadId': typeof PatchNotesThreadIdRoute
   '/settings/display': typeof SettingsDisplayRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
@@ -319,6 +341,7 @@ export interface FileRoutesByTo {
   '/economy': typeof EconomyIndexRoute
   '/gems': typeof GemsIndexRoute
   '/items': typeof ItemsIndexRoute
+  '/keywords': typeof KeywordsIndexRoute
   '/patch-notes': typeof PatchNotesIndexRoute
   '/settings': typeof SettingsIndexRoute
   '/trees': typeof TreesIndexRoute
@@ -339,6 +362,7 @@ export interface FileRoutesById {
   '/gems': typeof GemsRouteWithChildren
   '/home-preview': typeof HomePreviewRoute
   '/items': typeof ItemsRouteWithChildren
+  '/keywords': typeof KeywordsRouteWithChildren
   '/methodology': typeof MethodologyRoute
   '/settings': typeof SettingsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -349,6 +373,7 @@ export interface FileRoutesById {
   '/economy/movers': typeof EconomyMoversRoute
   '/gems/$gem': typeof GemsGemRoute
   '/items/$item': typeof ItemsItemRoute
+  '/keywords/$slug': typeof KeywordsSlugRoute
   '/patch-notes/$threadId': typeof PatchNotesThreadIdRoute
   '/settings/display': typeof SettingsDisplayRoute
   '/settings/notifications': typeof SettingsNotificationsRoute
@@ -362,6 +387,7 @@ export interface FileRoutesById {
   '/economy/': typeof EconomyIndexRoute
   '/gems/': typeof GemsIndexRoute
   '/items/': typeof ItemsIndexRoute
+  '/keywords/': typeof KeywordsIndexRoute
   '/patch-notes/': typeof PatchNotesIndexRoute
   '/settings/': typeof SettingsIndexRoute
   '/trees/': typeof TreesIndexRoute
@@ -383,6 +409,7 @@ export interface FileRouteTypes {
     | '/gems'
     | '/home-preview'
     | '/items'
+    | '/keywords'
     | '/methodology'
     | '/settings'
     | '/sitemap.xml'
@@ -393,6 +420,7 @@ export interface FileRouteTypes {
     | '/economy/movers'
     | '/gems/$gem'
     | '/items/$item'
+    | '/keywords/$slug'
     | '/patch-notes/$threadId'
     | '/settings/display'
     | '/settings/notifications'
@@ -406,6 +434,7 @@ export interface FileRouteTypes {
     | '/economy/'
     | '/gems/'
     | '/items/'
+    | '/keywords/'
     | '/patch-notes/'
     | '/settings/'
     | '/trees/'
@@ -430,6 +459,7 @@ export interface FileRouteTypes {
     | '/economy/movers'
     | '/gems/$gem'
     | '/items/$item'
+    | '/keywords/$slug'
     | '/patch-notes/$threadId'
     | '/settings/display'
     | '/settings/notifications'
@@ -443,6 +473,7 @@ export interface FileRouteTypes {
     | '/economy'
     | '/gems'
     | '/items'
+    | '/keywords'
     | '/patch-notes'
     | '/settings'
     | '/trees'
@@ -462,6 +493,7 @@ export interface FileRouteTypes {
     | '/gems'
     | '/home-preview'
     | '/items'
+    | '/keywords'
     | '/methodology'
     | '/settings'
     | '/sitemap.xml'
@@ -472,6 +504,7 @@ export interface FileRouteTypes {
     | '/economy/movers'
     | '/gems/$gem'
     | '/items/$item'
+    | '/keywords/$slug'
     | '/patch-notes/$threadId'
     | '/settings/display'
     | '/settings/notifications'
@@ -485,6 +518,7 @@ export interface FileRouteTypes {
     | '/economy/'
     | '/gems/'
     | '/items/'
+    | '/keywords/'
     | '/patch-notes/'
     | '/settings/'
     | '/trees/'
@@ -505,6 +539,7 @@ export interface RootRouteChildren {
   GemsRoute: typeof GemsRouteWithChildren
   HomePreviewRoute: typeof HomePreviewRoute
   ItemsRoute: typeof ItemsRouteWithChildren
+  KeywordsRoute: typeof KeywordsRouteWithChildren
   MethodologyRoute: typeof MethodologyRoute
   SettingsRoute: typeof SettingsRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -572,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/items'
       fullPath: '/items'
       preLoaderRoute: typeof ItemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/keywords': {
+      id: '/keywords'
+      path: '/keywords'
+      fullPath: '/keywords'
+      preLoaderRoute: typeof KeywordsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/methodology': {
@@ -671,6 +713,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/items/$item'
       preLoaderRoute: typeof ItemsItemRouteImport
       parentRoute: typeof ItemsRoute
+    }
+    '/keywords/': {
+      id: '/keywords/'
+      path: '/'
+      fullPath: '/keywords/'
+      preLoaderRoute: typeof KeywordsIndexRouteImport
+      parentRoute: typeof KeywordsRoute
+    }
+    '/keywords/$slug': {
+      id: '/keywords/$slug'
+      path: '/$slug'
+      fullPath: '/keywords/$slug'
+      preLoaderRoute: typeof KeywordsSlugRouteImport
+      parentRoute: typeof KeywordsRoute
     }
     '/patch-notes/': {
       id: '/patch-notes/'
@@ -847,6 +903,20 @@ const ItemsRouteChildren: ItemsRouteChildren = {
 
 const ItemsRouteWithChildren = ItemsRoute._addFileChildren(ItemsRouteChildren)
 
+interface KeywordsRouteChildren {
+  KeywordsSlugRoute: typeof KeywordsSlugRoute
+  KeywordsIndexRoute: typeof KeywordsIndexRoute
+}
+
+const KeywordsRouteChildren: KeywordsRouteChildren = {
+  KeywordsSlugRoute: KeywordsSlugRoute,
+  KeywordsIndexRoute: KeywordsIndexRoute,
+}
+
+const KeywordsRouteWithChildren = KeywordsRoute._addFileChildren(
+  KeywordsRouteChildren,
+)
+
 interface SettingsRouteChildren {
   SettingsDisplayRoute: typeof SettingsDisplayRoute
   SettingsNotificationsRoute: typeof SettingsNotificationsRoute
@@ -893,6 +963,7 @@ const rootRouteChildren: RootRouteChildren = {
   GemsRoute: GemsRouteWithChildren,
   HomePreviewRoute: HomePreviewRoute,
   ItemsRoute: ItemsRouteWithChildren,
+  KeywordsRoute: KeywordsRouteWithChildren,
   MethodologyRoute: MethodologyRoute,
   SettingsRoute: SettingsRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
