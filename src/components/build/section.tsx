@@ -16,7 +16,7 @@ export const buildScrollMarginClass =
 export const buildSectionMainClass =
   "min-w-0 pt-4 pr-6 pb-8 pl-[var(--shell-gutter)] max-lg:px-[var(--shell-gutter)]"
 export const buildSectionAsideClass =
-  "sticky top-15 min-w-0 pt-4 pr-[var(--shell-gutter)] pb-8 pl-6 lg:-mt-13 max-lg:static max-lg:border-t max-lg:border-rule-strong max-lg:px-[var(--shell-gutter)]"
+  "sticky top-15 min-w-0 pt-4 pr-[var(--shell-gutter)] pb-8 pl-6 lg:-mt-13 max-lg:static max-lg:border-t max-lg:border-rule max-lg:px-[var(--shell-gutter)]"
 
 function BuildSection({
   className,
@@ -27,7 +27,7 @@ function BuildSection({
       data-slot="build-section"
       className={cn(
         buildScrollMarginClass,
-        "border-t border-rule-strong first:border-t-0",
+        "border-t border-rule first:border-t-0",
         className
       )}
       {...props}
@@ -52,7 +52,7 @@ function BuildSectionStrip({
       className={cn(
         "relative flex min-h-9 flex-wrap items-center gap-x-4 gap-y-3 px-[var(--shell-gutter)] pt-10",
         !full &&
-          "lg:pr-111 lg:before:pointer-events-none lg:before:absolute lg:before:inset-y-0 lg:before:right-105 lg:before:border-l lg:before:border-rule-strong lg:before:content-['']",
+          "lg:pr-111 lg:before:pointer-events-none lg:before:absolute lg:before:inset-y-0 lg:before:right-105 lg:before:border-l lg:before:border-rule lg:before:content-['']",
         className
       )}
       {...props}
@@ -88,7 +88,7 @@ function BuildSectionBody({
         "relative grid items-start",
         full
           ? "grid-cols-[minmax(0,1fr)]"
-          : "grid-cols-[minmax(0,1fr)_420px] before:pointer-events-none before:absolute before:inset-y-0 before:right-105 before:z-1 before:border-l before:border-rule-strong before:content-[''] max-lg:grid-cols-[minmax(0,1fr)] max-lg:before:hidden",
+          : "grid-cols-[minmax(0,1fr)_420px] before:pointer-events-none before:absolute before:inset-y-0 before:right-105 before:z-1 before:border-l before:border-rule before:content-[''] max-lg:grid-cols-[minmax(0,1fr)] max-lg:before:hidden",
         className
       )}
       {...props}
