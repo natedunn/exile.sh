@@ -1,0 +1,2625 @@
+{
+  "source": "https://poe2db.tw/us/Affinity_Modifier#AffinitiesMods",
+  "patch": "1.0.0",
+  "modifiers": [
+    {
+      "name": "Lesser Molten Affinity",
+      "tier": "lesser",
+      "tag": "Fire",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "10% increased Fire Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "+12% to Fire Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Fire Resistance"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Glacial Affinity",
+      "tier": "lesser",
+      "tag": "Cold",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "10% increased Cold Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "+12% to Cold Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Cold Resistance"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Fulmination Affinity",
+      "tier": "lesser",
+      "tag": "Lightning",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "10% increased Lightning Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "+12% to Lightning Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Lightning Resistance"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Entropy Affinity",
+      "tier": "lesser",
+      "tag": "Chaos",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+11% to Chaos Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "+1% to Maximum Chaos Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "5% of Physical Damage from Hits taken as Chaos Damage"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Impact Affinity",
+      "tier": "lesser",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "20% increased Stun Buildup"
+        },
+        {
+          "threshold": 3,
+          "text": "Opening Blows Crush targets"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Leadership Affinity",
+      "tier": "lesser",
+      "tag": "Minion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Minions have +12% to all Elemental Resistances"
+        },
+        {
+          "threshold": 2,
+          "text": "Minions deal 12% increased Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "Minions Revive 8% faster"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Vitae Affinity",
+      "tier": "lesser",
+      "tag": "Life",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+30 to maximum Life"
+        },
+        {
+          "threshold": 2,
+          "text": "8% of Damage taken Recouped as Life"
+        },
+        {
+          "threshold": 3,
+          "text": "Regenerate 0.2% of maximum Life per second"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Anima Affinity",
+      "tier": "lesser",
+      "tag": "Mana",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+30 to maximum Mana"
+        },
+        {
+          "threshold": 2,
+          "text": "8% of Damage taken Recouped as Mana"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Mana Regeneration Rate"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Resilience Affinity",
+      "tier": "lesser",
+      "tag": "Armour",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Armour"
+        },
+        {
+          "threshold": 2,
+          "text": "+100 to Armour"
+        },
+        {
+          "threshold": 3,
+          "text": "2% of Physical Damage prevented Recouped as Life"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Elusion Affinity",
+      "tier": "lesser",
+      "tag": "Evasion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Evasion Rating"
+        },
+        {
+          "threshold": 2,
+          "text": "+100 to Evasion Rating"
+        },
+        {
+          "threshold": 3,
+          "text": "Gain Deflection Rating equal to 12% of Evasion Rating"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Aegis Affinity",
+      "tier": "lesser",
+      "tag": "Energy Shield",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased maximum Energy Shield"
+        },
+        {
+          "threshold": 2,
+          "text": "+50 to maximum Energy Shield"
+        },
+        {
+          "threshold": 3,
+          "text": "8% faster start of Energy Shield Recharge"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Menace Affinity",
+      "tier": "lesser",
+      "tag": "Critical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "10% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 2,
+          "text": "Hits against you have 15% reduced Critical Damage Bonus"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Critical Hit Chance"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Agility Affinity",
+      "tier": "lesser",
+      "tag": "Speed",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "4% increased Skill Speed"
+        },
+        {
+          "threshold": 2,
+          "text": "2% increased Movement Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Cooldown Recovery Rate"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Influence Affinity",
+      "tier": "lesser",
+      "tag": "Aura",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Presence Area of Effect"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased Reservation Efficiency of Aura Skills"
+        },
+        {
+          "threshold": 3,
+          "text": "Aura Skills have 8% increased Magnitudes"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Assault Affinity",
+      "tier": "lesser",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "8% increased Attack Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "2% increased Attack Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Cost Efficiency of Attacks"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Arcana Affinity",
+      "tier": "lesser",
+      "tag": "Caster",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "2% increased Cast Speed"
+        },
+        {
+          "threshold": 2,
+          "text": "8% increased Spell Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Cost Efficiency of Spells"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Defiance Affinity",
+      "tier": "lesser",
+      "tag": "Resistance",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+8% to all Elemental Resistances"
+        },
+        {
+          "threshold": 2,
+          "text": "14% increased Elemental Ailment Threshold"
+        },
+        {
+          "threshold": 3,
+          "text": "+11% to Chaos Resistance"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Wasting Affinity",
+      "tier": "lesser",
+      "tag": "Ailment",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Duration of Damaging Ailments on Enemies"
+        },
+        {
+          "threshold": 2,
+          "text": "8% increased chance to inflict Ailments"
+        },
+        {
+          "threshold": 3,
+          "text": "Damaging Ailments deal damage 6% faster"
+        }
+      ]
+    },
+    {
+      "name": "Lesser Bewitchment Affinity",
+      "tier": "lesser",
+      "tag": "Curse",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "25% reduced effect of Curses on you"
+        },
+        {
+          "threshold": 2,
+          "text": "8% faster Curse Activation"
+        },
+        {
+          "threshold": 3,
+          "text": "10% increased Area of Effect of Curses"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Molten Affinity",
+      "tier": "moderate",
+      "tag": "Fire",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Fire Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced Magnitude of Ignite on you"
+        },
+        {
+          "threshold": 3,
+          "text": "5% increased Attack and Cast Speed with Fire Skills"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Fire Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "1% of Fire Damage prevented Recouped as Life"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Scorching Affinity",
+      "tier": "moderate",
+      "tag": "Fire",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Fire Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced Magnitude of Ignite on you"
+        },
+        {
+          "threshold": 3,
+          "text": "Ignites you inflict deal Damage 12% faster"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Ignite Duration on Enemies"
+        },
+        {
+          "threshold": 5,
+          "text": "Enemies Ignited by you have -5% to Fire Resistance"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Infernal Affinity",
+      "tier": "moderate",
+      "tag": "Fire",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Fire Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced Magnitude of Ignite on you"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Elemental Infusion duration"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Fire Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "+1 to maximum Fire Infusions"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Glacial Affinity",
+      "tier": "moderate",
+      "tag": "Cold",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Cold Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced Freeze Duration on you"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Freeze Buildup"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Freeze Duration on Enemies"
+        },
+        {
+          "threshold": 5,
+          "text": "Recover 1% of maximum Mana per second if you've Frozen a target in the past 8 seconds"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Arctic Affinity",
+      "tier": "moderate",
+      "tag": "Cold",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Cold Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced Effect of Chill on you"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Chill Duration on Enemies"
+        },
+        {
+          "threshold": 4,
+          "text": "30% increased Magnitude of Chill you inflict"
+        },
+        {
+          "threshold": 5,
+          "text": "Enemies permanently take 2% increased Damage for each second they've ever been Chilled by you, up to a maximum of 10%"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Gelid Affinity",
+      "tier": "moderate",
+      "tag": "Cold",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Cold Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced Freeze Duration on you"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Elemental Infusion duration"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Cold Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "+1 to maximum Cold Infusions"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Fulmination Affinity",
+      "tier": "moderate",
+      "tag": "Lightning",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Lightning Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced effect of Shock on you"
+        },
+        {
+          "threshold": 3,
+          "text": "5% increased Attack and Cast Speed with Lightning Skills"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Lightning Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "+5 to Evasion Rating per 50 Lightning Damage taken from Hits Recently"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Static Affinity",
+      "tier": "moderate",
+      "tag": "Lightning",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Lightning Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced effect of Shock on you"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased chance to Shock"
+        },
+        {
+          "threshold": 4,
+          "text": "20% increased Magnitude of Shock you inflict"
+        },
+        {
+          "threshold": 5,
+          "text": "Enemies you Shock are Blinded for 4 seconds"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Charged Affinity",
+      "tier": "moderate",
+      "tag": "Lightning",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Lightning Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "20% reduced effect of Shock on you"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Elemental Infusion duration"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Lightning Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "+1 to maximum Lightning Infusions"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Entropy Affinity",
+      "tier": "moderate",
+      "tag": "Chaos",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+1% to Maximum Chaos Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "+13% to Chaos Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "23% increased Decay inflicted"
+        },
+        {
+          "threshold": 4,
+          "text": "11% increased Withered Magnitude"
+        },
+        {
+          "threshold": 5,
+          "text": "Withered you inflict has infinite Duration"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Viscera Affinity",
+      "tier": "moderate",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "25% chance for Attacks to Maim on Hit against Bleeding Enemies"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "12% increased Magnitude of Bleeding you inflict"
+        },
+        {
+          "threshold": 4,
+          "text": "Bleeding you inflict deals damage 12% faster"
+        },
+        {
+          "threshold": 5,
+          "text": "Bleeding you inflict on Low Life targets is Aggravated"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Lancing Affinity",
+      "tier": "moderate",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Maim targets you Extract Impale from for seconds"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "12% increased Impale Magnitude"
+        },
+        {
+          "threshold": 4,
+          "text": "You can apply +3 Maximum Impales on targets"
+        },
+        {
+          "threshold": 5,
+          "text": "50% Surpassing chance to extract an additional Impale"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Subdual Affinity",
+      "tier": "moderate",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Enemies are Maimed for 4 seconds after becoming Unpinned"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "33% increased Pin Buildup"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Pin Duration"
+        },
+        {
+          "threshold": 5,
+          "text": "Damage with Critical Hits against Pinned targets is Lucky"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Crushing Affinity",
+      "tier": "moderate",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Break 30% increased Armour"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "30% increased Stun Buildup"
+        },
+        {
+          "threshold": 4,
+          "text": "20% increased effect of Fully Broken Armour"
+        },
+        {
+          "threshold": 5,
+          "text": "Break 33% of Armour on Heavy Stunning an Enemy"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Osteomancy Affinity",
+      "tier": "moderate",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "10% increased Defiler Magnitude"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "12% increased Damage with [Bone] Skills"
+        },
+        {
+          "threshold": 4,
+          "text": "+2 to maximum Defiler"
+        },
+        {
+          "threshold": 5,
+          "text": "10% chance to gain 1 Defiler when you Hit a Rare or Unique target with a [Bone|Bone Skill]"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Root Affinity",
+      "tier": "moderate",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Skill Effect Duration for Plant Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Physical Damage"
+        },
+        {
+          "threshold": 3,
+          "text": "12% increased Damage with Plant Skills"
+        },
+        {
+          "threshold": 4,
+          "text": "Plants have a 12% chance to immediately Overgrow"
+        },
+        {
+          "threshold": 5,
+          "text": "Physical Damage with Plant Skills is Pinning"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Leadership Affinity",
+      "tier": "moderate",
+      "tag": "Minion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Minions have 12% increased maximum Life"
+        },
+        {
+          "threshold": 2,
+          "text": "Minions have 15% additional Physical Damage Reduction"
+        },
+        {
+          "threshold": 3,
+          "text": "Minions Regenerate 0.1% of maximum Life per second"
+        },
+        {
+          "threshold": 4,
+          "text": "Minions have +11% to Chaos Resistance"
+        },
+        {
+          "threshold": 5,
+          "text": "12% increased Reservation Efficiency of Minion Skills"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Horde Affinity",
+      "tier": "moderate",
+      "tag": "Minion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "20% increased Minion Duration"
+        },
+        {
+          "threshold": 2,
+          "text": "Minions have 12% increased Movement Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "Temporary Minion Skills have +1 to Limit of Minions summoned"
+        },
+        {
+          "threshold": 4,
+          "text": "Minions deal 20% increased Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Temporary Minion Skills have +2 to Limit of Minions summoned"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Bond Affinity",
+      "tier": "moderate",
+      "tag": "Minion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Companions have 5% increased Movement Speed"
+        },
+        {
+          "threshold": 2,
+          "text": "Companions have +22% to all Elemental Resistances"
+        },
+        {
+          "threshold": 3,
+          "text": "Companions have 30% increased maximum Life"
+        },
+        {
+          "threshold": 4,
+          "text": "18% increased Reservation Efficiency of Companion Skills"
+        },
+        {
+          "threshold": 5,
+          "text": "Recover 15% of your maximum Life over 4 seconds when a Companion Revives"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Adjuration Affinity",
+      "tier": "moderate",
+      "tag": "Minion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Minions deal 20% increased Damage with Command Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "20% increased Duration of each Puppet Master stack"
+        },
+        {
+          "threshold": 3,
+          "text": "35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
+        },
+        {
+          "threshold": 4,
+          "text": "Minions deal 12% increased Damage with Command Skills"
+        },
+        {
+          "threshold": 5,
+          "text": "+1 maximum stacks of Puppet Master"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Vitae Affinity",
+      "tier": "moderate",
+      "tag": "Life",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Regenerate 0.5% of maximum Life per second"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Life"
+        },
+        {
+          "threshold": 3,
+          "text": "10% of Damage taken Recouped as Life"
+        },
+        {
+          "threshold": 4,
+          "text": "25% increased Life Regeneration rate"
+        },
+        {
+          "threshold": 5,
+          "text": "You count as on Full Life while you are on Low Life"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Thirst Affinity",
+      "tier": "moderate",
+      "tag": "Life",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "20% increased Life Recovery from Flasks"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Life"
+        },
+        {
+          "threshold": 3,
+          "text": "33% increased Life Flask Charges gained"
+        },
+        {
+          "threshold": 4,
+          "text": "25% increased Life Regeneration rate"
+        },
+        {
+          "threshold": 5,
+          "text": "Life Flasks gain 1 charges per Second"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Hunger Affinity",
+      "tier": "moderate",
+      "tag": "Life",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "33% increased amount of Life Leeched"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Life"
+        },
+        {
+          "threshold": 3,
+          "text": "Recover 2% of maximum Life on Kill"
+        },
+        {
+          "threshold": 4,
+          "text": "30% increased Damage while Leeching Life"
+        },
+        {
+          "threshold": 5,
+          "text": "Leech Life 12% faster"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Sanguimancy Affinity",
+      "tier": "moderate",
+      "tag": "Life",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "25% of Spell Mana Cost Converted to Life Cost"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Life"
+        },
+        {
+          "threshold": 3,
+          "text": "10% of Damage taken Recouped as Life"
+        },
+        {
+          "threshold": 4,
+          "text": "25% increased Life Regeneration rate"
+        },
+        {
+          "threshold": 5,
+          "text": "20% increased Life Cost Efficiency"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Anima Affinity",
+      "tier": "moderate",
+      "tag": "Mana",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Mana Cost Efficiency"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Mana"
+        },
+        {
+          "threshold": 3,
+          "text": "8% of Damage is taken from Mana before Life"
+        },
+        {
+          "threshold": 4,
+          "text": "8% increased Mana Recovery rate"
+        },
+        {
+          "threshold": 5,
+          "text": "You count as on Full Mana while you are on Low Mana"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Welling Affinity",
+      "tier": "moderate",
+      "tag": "Mana",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "20% increased Mana Recovery from Flasks"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Mana"
+        },
+        {
+          "threshold": 3,
+          "text": "33% increased Mana Flask Charges gained"
+        },
+        {
+          "threshold": 4,
+          "text": "30% increased Mana Regeneration Rate"
+        },
+        {
+          "threshold": 5,
+          "text": "Mana Flasks gain 1 charges per Second"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Satiety Affinity",
+      "tier": "moderate",
+      "tag": "Mana",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "33% increased amount of Mana Leeched"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased maximum Mana"
+        },
+        {
+          "threshold": 3,
+          "text": "Recover 2% of maximum Mana on Kill"
+        },
+        {
+          "threshold": 4,
+          "text": "30% increased Damage while Leeching Mana"
+        },
+        {
+          "threshold": 5,
+          "text": "Leech Mana 12% faster"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Resilience Affinity",
+      "tier": "moderate",
+      "tag": "Armour",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+12% of Armour also applies to Elemental Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "16% increased Armour"
+        },
+        {
+          "threshold": 3,
+          "text": "30% increased Stun Threshold"
+        },
+        {
+          "threshold": 4,
+          "text": "30% increased Armour from Equipped Body Armour"
+        },
+        {
+          "threshold": 5,
+          "text": "Defend with 150% of Armour while on Low Life"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Elusion Affinity",
+      "tier": "moderate",
+      "tag": "Evasion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Gain Deflection Rating equal to 16% of Evasion Rating"
+        },
+        {
+          "threshold": 2,
+          "text": "16% increased Evasion Rating"
+        },
+        {
+          "threshold": 3,
+          "text": "Prevent +1% of Damage from Deflected Hits"
+        },
+        {
+          "threshold": 4,
+          "text": "30% increased Evasion Rating from Equipped Body Armour"
+        },
+        {
+          "threshold": 5,
+          "text": "Recover 2% of the total Evasion Rating on your Equipped Items as Life over 4 seconds when you Deflect a Hit"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Aegis Affinity",
+      "tier": "moderate",
+      "tag": "Energy Shield",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% faster start of Energy Shield Recharge"
+        },
+        {
+          "threshold": 2,
+          "text": "16% increased maximum Energy Shield"
+        },
+        {
+          "threshold": 3,
+          "text": "Add 20% of maximum Energy Shield to your Ailment Threshold"
+        },
+        {
+          "threshold": 4,
+          "text": "Add 20% of maximum Energy Shield to your Stun Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "10% of Physical Damage taken Recouped as Energy Shield"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Initiative Affinity",
+      "tier": "moderate",
+      "tag": "Critical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Opening Blows have 15% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 2,
+          "text": "Hits against you have 20% reduced Critical Damage Bonus"
+        },
+        {
+          "threshold": 3,
+          "text": "Opening Blows have 12% increased Critical Hit Chance"
+        },
+        {
+          "threshold": 4,
+          "text": "15% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 5,
+          "text": "Opening Blows have +2% to Critical Hit Chance"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Marksman Affinity",
+      "tier": "moderate",
+      "tag": "Critical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Effect of your Mark Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "Hits against you have 20% reduced Critical Damage Bonus"
+        },
+        {
+          "threshold": 3,
+          "text": "15% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 4,
+          "text": "+1% to Critical Hit Chance against Marked enemies"
+        },
+        {
+          "threshold": 5,
+          "text": "Your Marked targets take 7% increased Damage from Critical Hits"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Reaper Affinity",
+      "tier": "moderate",
+      "tag": "Critical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Critical Damage Bonus if you have Culled an Enemy Recently"
+        },
+        {
+          "threshold": 2,
+          "text": "Hits against you have 20% reduced Critical Damage Bonus"
+        },
+        {
+          "threshold": 3,
+          "text": "15% increased Critical Hit Chance if you have Culled an Enemy Recently"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Culling Strike Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "1% increased Critical Damage Bonus per 5% increased Culling Strike Threshold"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Skulking Affinity",
+      "tier": "moderate",
+      "tag": "Critical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Critical Damage Bonus with Ambushing Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "Hits against you have 20% reduced Critical Damage Bonus"
+        },
+        {
+          "threshold": 3,
+          "text": "15% increased Critical Hit chance with Ambushing Skills"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 5,
+          "text": "+2% to Critical Hit chance with Ambushing Skills"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Agility Affinity",
+      "tier": "moderate",
+      "tag": "Speed",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "3% increased Movement Speed"
+        },
+        {
+          "threshold": 2,
+          "text": "Buffs on you expire 10% faster"
+        },
+        {
+          "threshold": 3,
+          "text": "Remove a random Ailment when you start Sprinting"
+        },
+        {
+          "threshold": 4,
+          "text": "8% increased Movement Speed while Sprinting"
+        },
+        {
+          "threshold": 5,
+          "text": "Cannot be Heavy Stunned while Sprinting if you've been Hit Recently"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Tumble Affinity",
+      "tier": "moderate",
+      "tag": "Speed",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "3% increased Movement Speed"
+        },
+        {
+          "threshold": 2,
+          "text": "12% faster Dodge Roll if you haven't Dodge Rolled Recently"
+        },
+        {
+          "threshold": 3,
+          "text": "Remove a random Ailment when you Dodge Roll if you haven't Dodge Rolled Recently"
+        },
+        {
+          "threshold": 4,
+          "text": "+1 metre to Dodge Roll distance if you haven't Dodge Rolled Recently"
+        },
+        {
+          "threshold": 5,
+          "text": "Your speed is unaffected by Slows while Dodge Rolling"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Alacrity Affinity",
+      "tier": "moderate",
+      "tag": "Speed",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "3% increased Movement Speed"
+        },
+        {
+          "threshold": 2,
+          "text": "10% increased Slowing Potency of Debuffs on You"
+        },
+        {
+          "threshold": 3,
+          "text": "10% increased Cooldown Recovery Rate"
+        },
+        {
+          "threshold": 4,
+          "text": "5% increased Cooldown Recovery Rate per different Skill with a Cooldown you've used Recently"
+        },
+        {
+          "threshold": 5,
+          "text": "10% increased Damage with Hits per different Skill on Cooldown"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Influence Affinity",
+      "tier": "moderate",
+      "tag": "Aura",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "6% increased Reservation Efficiency of Aura Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "Aura Skills have 12% increased Magnitudes"
+        },
+        {
+          "threshold": 3,
+          "text": "Allies in your Presence have +11% to Chaos Resistance"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Presence Area of Effect"
+        },
+        {
+          "threshold": 5,
+          "text": "Allies in your Presence have +12% to all Elemental Resistances"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Vigour Affinity",
+      "tier": "moderate",
+      "tag": "Aura",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "6% increased Reservation Efficiency of Aura Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "Aura Skills have 12% increased Magnitudes"
+        },
+        {
+          "threshold": 3,
+          "text": "Regenerate 1% of maximum Life per second while an Ally is in your Presence"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Presence Area of Effect"
+        },
+        {
+          "threshold": 5,
+          "text": "Allies in your Presence Regenerate 1% of their Maximum Life per second"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Morale Affinity",
+      "tier": "moderate",
+      "tag": "Aura",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "6% increased Reservation Efficiency of Aura Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "Aura Skills have 12% increased Magnitudes"
+        },
+        {
+          "threshold": 3,
+          "text": "50% increased Mana Regeneration Rate while an Ally is in your Presence"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Presence Area of Effect"
+        },
+        {
+          "threshold": 5,
+          "text": "Allies in your Presence have 50% increased Mana Regeneration Rate"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Enhancement Affinity",
+      "tier": "moderate",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "14% increased Attack Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "+0.1 metres to Melee Strike Range"
+        },
+        {
+          "threshold": 3,
+          "text": "4% increased Attack Speed"
+        },
+        {
+          "threshold": 4,
+          "text": "+0.2 metres to Melee Strike Range"
+        },
+        {
+          "threshold": 5,
+          "text": "Strikes deal Splash Damage"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Bastion Affinity",
+      "tier": "moderate",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Block chance"
+        },
+        {
+          "threshold": 2,
+          "text": "Your Heavy Stun buildup empties 25% faster"
+        },
+        {
+          "threshold": 3,
+          "text": "4% increased Attack Speed"
+        },
+        {
+          "threshold": 4,
+          "text": "+1% to maximum Block chance"
+        },
+        {
+          "threshold": 5,
+          "text": "30% increased Attack Damage if you've Blocked a Hit with a Blocking Skill Recently"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Berserk Affinity",
+      "tier": "moderate",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Gain 5 Rage when Hit by an Enemy"
+        },
+        {
+          "threshold": 2,
+          "text": "Gain 2 Rage on Hit"
+        },
+        {
+          "threshold": 3,
+          "text": "6% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage"
+        },
+        {
+          "threshold": 4,
+          "text": "+3 to Maximum Rage"
+        },
+        {
+          "threshold": 5,
+          "text": "6% increased Skill Speed while at maximum Rage"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Flow Affinity",
+      "tier": "moderate",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Skills lose Combo 20% faster"
+        },
+        {
+          "threshold": 2,
+          "text": "20% Chance to build an additional Combo on Hit"
+        },
+        {
+          "threshold": 3,
+          "text": "4% increased Attack Speed"
+        },
+        {
+          "threshold": 4,
+          "text": "Skills deal 4% increased Damage per Combo consumed"
+        },
+        {
+          "threshold": 5,
+          "text": "Recover 1% of maximum Life over 4 seconds per Combo expended for skill use"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Boast Affinity",
+      "tier": "moderate",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Empowered Attacks deal 20% increased Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased total Power counted by Warcries"
+        },
+        {
+          "threshold": 3,
+          "text": "Warcries Empower 1 additional Attacks"
+        },
+        {
+          "threshold": 4,
+          "text": "Warcry Skills have 20% increased Area of Effect"
+        },
+        {
+          "threshold": 5,
+          "text": "Empowered Attacks Gain 8% of Damage as Extra Physical Damage"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Monument Affinity",
+      "tier": "moderate",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Cost Efficiency of Attacks"
+        },
+        {
+          "threshold": 2,
+          "text": "Attacks used by Totems have 6% increased Attack Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "6% increased Attack Speed while you have a Totem"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Attack Damage while you have a Totem"
+        },
+        {
+          "threshold": 5,
+          "text": "+1 to maximum number of Summoned Totems which use Attacks"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Siege Affinity",
+      "tier": "moderate",
+      "tag": "Caster",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Spell Skills have 12% increased Area of Effect"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased Cast Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "Area Skills have 20% chance to Knock Enemies Back on Hit"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Spell Area Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Spells have 30% increased Area of Effect if you haven't Cast a Spell Recently"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Slinger Affinity",
+      "tier": "moderate",
+      "tag": "Caster",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Projectile Speed for Spell Skills"
+        },
+        {
+          "threshold": 2,
+          "text": "4% increased Cast Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "15% chance for Spell Skills to fire 2 additional Projectiles"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Spell Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Projectiles from Spells Chain +1 times"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Idolatry Affinity",
+      "tier": "moderate",
+      "tag": "Caster",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Cost Efficiency of Spells"
+        },
+        {
+          "threshold": 2,
+          "text": "Spells Cast by Totems have 6% increased Cast Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "6% increased Cast Speed while you have a Totem"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Spell Damage while you have a Totem"
+        },
+        {
+          "threshold": 5,
+          "text": "+1 to maximum number of Summoned Totems which cast Spells"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Principle Affinity",
+      "tier": "moderate",
+      "tag": "Caster",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Meta Skills gain 12% increased Energy"
+        },
+        {
+          "threshold": 2,
+          "text": "Invocation Spells have 12% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 3,
+          "text": "Invocated Spells have 20% chance to consume half as much Energy"
+        },
+        {
+          "threshold": 4,
+          "text": "Invocated Spells deal 12% increased Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Invocated skills have 20% increased Maximum Energy"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Dispersion Affinity",
+      "tier": "moderate",
+      "tag": "Resistance",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+15% to Fire Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "+1% to Maximum Fire Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "30% reduced Magnitude of Ignite on you"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Elemental Ailment Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "5% of Cold and Lightning Damage taken as Fire"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Insulation Affinity",
+      "tier": "moderate",
+      "tag": "Resistance",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+15% to Cold Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "+1% to Maximum Cold Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "30% reduced Effect of Chill on you"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Elemental Ailment Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "5% of Fire and Lightning Damage taken as Cold"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Conduction Affinity",
+      "tier": "moderate",
+      "tag": "Resistance",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+15% to Lightning Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "+1% to Maximum Lightning Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "30% reduced effect of Shock on you"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Elemental Ailment Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "5% of Fire and Cold Damage taken as Lightning"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Order Affinity",
+      "tier": "moderate",
+      "tag": "Resistance",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+13% to Chaos Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "+1% to Maximum Chaos Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "30% reduced effect of Withered on you"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Elemental Ailment Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "5% of Chaos Damage from Hits taken as Damage of a random Element"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Virulence Affinity",
+      "tier": "moderate",
+      "tag": "Ailment",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "20% chance to Poison on Hit"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Poison Duration"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Magnitude of Poison you inflict"
+        },
+        {
+          "threshold": 4,
+          "text": "12% reduced duration of Ailments on you"
+        },
+        {
+          "threshold": 5,
+          "text": "Targets can be affected by +1 of your Poisons at the same time"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Anemia Affinity",
+      "tier": "moderate",
+      "tag": "Ailment",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Bleeding you inflict deals damage 8% faster"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Bleeding Duration"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Magnitude of Bleeding you inflict"
+        },
+        {
+          "threshold": 4,
+          "text": "12% reduced duration of Ailments on you"
+        },
+        {
+          "threshold": 5,
+          "text": "20% chance to Aggravate Bleeding on targets you Hit with Attacks"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Bewitchment Affinity",
+      "tier": "moderate",
+      "tag": "Curse",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Mana Cost Efficiency of Curses"
+        },
+        {
+          "threshold": 2,
+          "text": "Curse Skills have 12% increased Cast Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "Enemies you Curse have -5% to all Resistances"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Curse Magnitudes"
+        },
+        {
+          "threshold": 5,
+          "text": "You can apply an additional Curse"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Ruination Affinity",
+      "tier": "moderate",
+      "tag": "Curse",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% faster Curse Activation"
+        },
+        {
+          "threshold": 2,
+          "text": "Curse Skills have 12% increased Cast Speed"
+        },
+        {
+          "threshold": 3,
+          "text": "20% less Curse Duration"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Curse Magnitudes"
+        },
+        {
+          "threshold": 5,
+          "text": "Recover 1% of your maximum Mana per second if you inflicted a Curse Recently"
+        }
+      ]
+    },
+    {
+      "name": "Moderate Liturgy Affinity",
+      "tier": "moderate",
+      "tag": "Curse",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "12% increased Mana Cost Efficiency of Curses"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Area of Effect of Curses"
+        },
+        {
+          "threshold": 3,
+          "text": "Curse Skills have +1 to Limit"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Curse Magnitudes"
+        },
+        {
+          "threshold": 5,
+          "text": "You have Arcane Surge while on Cursed Ground"
+        }
+      ]
+    },
+    {
+      "name": "Greater Molten Affinity",
+      "tier": "greater",
+      "tag": "Fire",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+20% to Fire Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "33% reduced Magnitude of Ignite on you"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Fire Resistance"
+        },
+        {
+          "threshold": 4,
+          "text": "Gain 10% of Damage as Extra Fire Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Hits from Supported Skills ignore enemy Fire Resistance"
+        },
+        {
+          "threshold": 6,
+          "text": "Fire Skills Cover Enemies in Ash for 4 seconds on Hit"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Fire Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Glacial Affinity",
+      "tier": "greater",
+      "tag": "Cold",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+20% to Cold Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "33% reduced Freeze Duration on you"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Cold Resistance"
+        },
+        {
+          "threshold": 4,
+          "text": "Gain 10% of Damage as Extra Cold Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Hits Ignore enemy Cold Resistance"
+        },
+        {
+          "threshold": 6,
+          "text": "Enemies Frozen by you take 12% increased Damage"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Cold Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Fulmination Affinity",
+      "tier": "greater",
+      "tag": "Lightning",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+20% to Lightning Resistance"
+        },
+        {
+          "threshold": 2,
+          "text": "33% reduced effect of Shock on you"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Lightning Resistance"
+        },
+        {
+          "threshold": 4,
+          "text": "Gain 10% of Damage as Extra Lightning Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Hits Ignore enemy Lightning Resistance"
+        },
+        {
+          "threshold": 6,
+          "text": "Lightning Damage is Lucky against Electrocuted targets"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Lightning Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Entropy Affinity",
+      "tier": "greater",
+      "tag": "Chaos",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "11% increased Withered Magnitude"
+        },
+        {
+          "threshold": 2,
+          "text": "+17% to Chaos Resistance"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to Maximum Chaos Resistance"
+        },
+        {
+          "threshold": 4,
+          "text": "Gain 11% of Damage as Extra Chaos Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "37% increased Decay inflicted"
+        },
+        {
+          "threshold": 6,
+          "text": "Chaos Resistance of Enemies in your Presence is 0"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Chaos Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Impact Affinity",
+      "tier": "greater",
+      "tag": "Physical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "50% increased Duration of Bleeding on You"
+        },
+        {
+          "threshold": 2,
+          "text": "40% increased Stun Buildup"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Physical Damage"
+        },
+        {
+          "threshold": 4,
+          "text": "Gain 10% of Damage as Extra Physical Damage"
+        },
+        {
+          "threshold": 5,
+          "text": "Hits have 20% chance to ignore Enemy Monster Physical Damage Reduction"
+        },
+        {
+          "threshold": 6,
+          "text": "30% increased Stun Threshold"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Physical Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Leadership Affinity",
+      "tier": "greater",
+      "tag": "Minion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Minions have +20% to all Elemental Resistances"
+        },
+        {
+          "threshold": 2,
+          "text": "Minions have 16% increased maximum Life"
+        },
+        {
+          "threshold": 3,
+          "text": "Minions deal 18% increased Damage"
+        },
+        {
+          "threshold": 4,
+          "text": "Minions Revive 12% faster"
+        },
+        {
+          "threshold": 5,
+          "text": "Minions don't die until 4 seconds after their Life is reduced to 0"
+        },
+        {
+          "threshold": 6,
+          "text": "6% increased Reservation Efficiency of Minion Skills"
+        },
+        {
+          "threshold": 7,
+          "text": "Your Minions are Gigantic"
+        }
+      ]
+    },
+    {
+      "name": "Greater Vitae Affinity",
+      "tier": "greater",
+      "tag": "Life",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+60 to maximum Life"
+        },
+        {
+          "threshold": 2,
+          "text": "12% of Damage taken Recouped as Life"
+        },
+        {
+          "threshold": 3,
+          "text": "Regenerate 1% of maximum Life per second"
+        },
+        {
+          "threshold": 4,
+          "text": "3% increased Life Recovery rate per 5% missing Unreserved Life"
+        },
+        {
+          "threshold": 5,
+          "text": "6% increased maximum Life"
+        },
+        {
+          "threshold": 6,
+          "text": "2% chance to Recover all Life when you Kill an Enemy"
+        },
+        {
+          "threshold": 7,
+          "text": "Recover 100% of your maximum Life on reaching Low Life, no more than once every 30 seconds"
+        }
+      ]
+    },
+    {
+      "name": "Greater Anima Affinity",
+      "tier": "greater",
+      "tag": "Mana",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+60 to maximum Mana"
+        },
+        {
+          "threshold": 2,
+          "text": "20% of Damage taken Recouped as Mana"
+        },
+        {
+          "threshold": 3,
+          "text": "12% of Damage is taken from Mana before Life"
+        },
+        {
+          "threshold": 4,
+          "text": "3% increased Mana Regeneration Rate per 10% missing Mana"
+        },
+        {
+          "threshold": 5,
+          "text": "6% increased maximum Mana"
+        },
+        {
+          "threshold": 6,
+          "text": "20% increased Mana Recovery rate"
+        },
+        {
+          "threshold": 7,
+          "text": "Gain Arcane Surge for 8 seconds after spending a total of 100% of your maximum Mana"
+        }
+      ]
+    },
+    {
+      "name": "Greater Resilience Affinity",
+      "tier": "greater",
+      "tag": "Armour",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+20% of Armour also applies to Chaos Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "+200 to Armour"
+        },
+        {
+          "threshold": 3,
+          "text": "Ignore all Movement Penalties from Armour"
+        },
+        {
+          "threshold": 4,
+          "text": "+300 to Stun Threshold"
+        },
+        {
+          "threshold": 5,
+          "text": "20% of Armour also applies to Elemental Damage for each of your [Elemental] Resistances which is below 50%"
+        },
+        {
+          "threshold": 6,
+          "text": "50% increased Armour from Equipped Body Armour"
+        },
+        {
+          "threshold": 7,
+          "text": "Gain 6% of the total Armour on your Equipped Items as Guard for 8 seconds every 8 seconds"
+        }
+      ]
+    },
+    {
+      "name": "Greater Elusion Affinity",
+      "tier": "greater",
+      "tag": "Evasion",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "30% increased Blind Effect"
+        },
+        {
+          "threshold": 2,
+          "text": "+200 to Evasion Rating"
+        },
+        {
+          "threshold": 3,
+          "text": "10% increased Deflection Rating"
+        },
+        {
+          "threshold": 4,
+          "text": "Prevent +2% of Damage from Deflected Hits"
+        },
+        {
+          "threshold": 5,
+          "text": "5% increased Movement Speed if all Equipped Armour Items grant Evasion Rating"
+        },
+        {
+          "threshold": 6,
+          "text": "50% increased Evasion Rating from Equipped Body Armour"
+        },
+        {
+          "threshold": 7,
+          "text": "+400 to Evasion Rating if you've Deflected a Hit Recently"
+        }
+      ]
+    },
+    {
+      "name": "Greater Aegis Affinity",
+      "tier": "greater",
+      "tag": "Energy Shield",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% of Elemental Damage taken Recouped as Energy Shield"
+        },
+        {
+          "threshold": 2,
+          "text": "+100 to maximum Energy Shield"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Energy Shield Recharge Rate"
+        },
+        {
+          "threshold": 4,
+          "text": "16% faster start of Energy Shield Recharge"
+        },
+        {
+          "threshold": 5,
+          "text": "-0.3 seconds to Energy Shield Recharge delay if all Equipped Armour Items grant Energy Shield"
+        },
+        {
+          "threshold": 6,
+          "text": "70% increased Energy Shield from Equipped Body Armour"
+        },
+        {
+          "threshold": 7,
+          "text": "3% increased Energy Shield Recharge Rate per 5% missing Energy Shield"
+        }
+      ]
+    },
+    {
+      "name": "Greater Menace Affinity",
+      "tier": "greater",
+      "tag": "Critical",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Hits against you have 25% reduced Critical Damage Bonus"
+        },
+        {
+          "threshold": 2,
+          "text": "12% increased Critical Hit Chance"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Accuracy Rating"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Critical Damage Bonus"
+        },
+        {
+          "threshold": 5,
+          "text": "1% increased Critical Damage Bonus per 333 Accuracy Rating"
+        },
+        {
+          "threshold": 6,
+          "text": "+2% to Critical Hit Chance"
+        },
+        {
+          "threshold": 7,
+          "text": "Critical Strikes have Culling Strike"
+        }
+      ]
+    },
+    {
+      "name": "Greater Agility Affinity",
+      "tier": "greater",
+      "tag": "Speed",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Slowing Potency of Debuffs on You"
+        },
+        {
+          "threshold": 2,
+          "text": "Debuffs on you expire 20% faster"
+        },
+        {
+          "threshold": 3,
+          "text": "4% increased Movement Speed"
+        },
+        {
+          "threshold": 4,
+          "text": "Buffs on you expire 20% faster"
+        },
+        {
+          "threshold": 5,
+          "text": "Ignore all Movement Penalties from Armour"
+        },
+        {
+          "threshold": 6,
+          "text": "6% increased Skill Speed"
+        },
+        {
+          "threshold": 7,
+          "text": "When you stop Sprinting, gain Onslaught for 4 seconds if you were Sprinting for at least 4 seconds"
+        }
+      ]
+    },
+    {
+      "name": "Greater Influence Affinity",
+      "tier": "greater",
+      "tag": "Aura",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "Allies in your Presence have 50% reduced duration of Ailments on them"
+        },
+        {
+          "threshold": 2,
+          "text": "20% increased Presence Area of Effect"
+        },
+        {
+          "threshold": 3,
+          "text": "Allies in your Presence have 50% increased Stun and Ailment Threshold"
+        },
+        {
+          "threshold": 4,
+          "text": "8% increased Reservation Efficiency of Aura Skills"
+        },
+        {
+          "threshold": 5,
+          "text": "Allies in your Presence have +2% to maximum Elemental Resistances"
+        },
+        {
+          "threshold": 6,
+          "text": "Aura Skills have 16% increased Magnitudes"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Aura Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Assault Affinity",
+      "tier": "greater",
+      "tag": "Attack",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "16% increased Attack Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "16% increased Cost Efficiency of Attacks"
+        },
+        {
+          "threshold": 3,
+          "text": "20% increased Accuracy Rating"
+        },
+        {
+          "threshold": 4,
+          "text": "12% increased Area of Effect for Attacks"
+        },
+        {
+          "threshold": 5,
+          "text": "1% increased Attack per Attack used Recently, up to a maximum of 12%"
+        },
+        {
+          "threshold": 6,
+          "text": "Cannot be Light Stunned while Attacking"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Attack Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Arcana Affinity",
+      "tier": "greater",
+      "tag": "Caster",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "16% increased Spell Damage"
+        },
+        {
+          "threshold": 2,
+          "text": "16% increased Cost Efficiency of Spells"
+        },
+        {
+          "threshold": 3,
+          "text": "8% increased Cast Speed"
+        },
+        {
+          "threshold": 4,
+          "text": "16% increased Skill Effect Duration"
+        },
+        {
+          "threshold": 5,
+          "text": "4% increased Cast Speed for each different Spell you've Cast in the last eight seconds"
+        },
+        {
+          "threshold": 6,
+          "text": "Every 7 seconds the next Spell you cast yourself ignores upfront Costs"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Spell Skills"
+        }
+      ]
+    },
+    {
+      "name": "Greater Defiance Affinity",
+      "tier": "greater",
+      "tag": "Resistance",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "+12% to all Elemental Resistances"
+        },
+        {
+          "threshold": 2,
+          "text": "20% increased Elemental Ailment Threshold"
+        },
+        {
+          "threshold": 3,
+          "text": "+1% to all maximum Resistances"
+        },
+        {
+          "threshold": 4,
+          "text": "30% reduced duration of Ailments on you"
+        },
+        {
+          "threshold": 5,
+          "text": "Your Elemental Resistances cannot be lowered by Curses"
+        },
+        {
+          "threshold": 6,
+          "text": "33% increased Elemental Resistances"
+        },
+        {
+          "threshold": 7,
+          "text": "5% of Physical Damage from Hits taken as Damage of a Random Element"
+        }
+      ]
+    },
+    {
+      "name": "Greater Wasting Affinity",
+      "tier": "greater",
+      "tag": "Ailment",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "18% reduced duration of Ailments on you"
+        },
+        {
+          "threshold": 2,
+          "text": "Damaging Ailments deal damage 10% faster"
+        },
+        {
+          "threshold": 3,
+          "text": "12% increased Duration of Damaging Ailments on Enemies"
+        },
+        {
+          "threshold": 4,
+          "text": "20% increased chance to inflict Ailments against Rare or Unique Enemies"
+        },
+        {
+          "threshold": 5,
+          "text": "33% increased Magnitude of Damaging Ailments you inflict with Opening Blows"
+        },
+        {
+          "threshold": 6,
+          "text": "Remove all Damaging Ailments when you reach Low Life"
+        },
+        {
+          "threshold": 7,
+          "text": "33% increased Magnitude of Damaging Ailments you inflict on targets which are on Low Life"
+        }
+      ]
+    },
+    {
+      "name": "Greater Bewitchment Affinity",
+      "tier": "greater",
+      "tag": "Curse",
+      "bonuses": [
+        {
+          "threshold": 1,
+          "text": "15% increased Mana Cost Efficiency of Curses"
+        },
+        {
+          "threshold": 2,
+          "text": "35% reduced effect of Curses on you"
+        },
+        {
+          "threshold": 3,
+          "text": "12% increased Curse Magnitudes"
+        },
+        {
+          "threshold": 4,
+          "text": "Corpses of enemies you Curse are Destroyed on kill"
+        },
+        {
+          "threshold": 5,
+          "text": "18% increased Area of Effect of Curses"
+        },
+        {
+          "threshold": 6,
+          "text": "Curses have no Activation Delay while you are on Low Mana"
+        },
+        {
+          "threshold": 7,
+          "text": "+1 to Level of all Curse Skills"
+        }
+      ]
+    }
+  ]
+}
