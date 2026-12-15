@@ -24,6 +24,19 @@ const ITEMS_SOURCE = new URL(
   import.meta.url
 )
 const OUT = new URL("../public/art/", import.meta.url)
+const dataRelease = JSON.parse(
+  await readFile(new URL("../shared/data-release.json", import.meta.url), "utf8")
+)
+
+function resolvePublicAsset(assetPath) {
+  const normalized = "/" + assetPath.replace(/^\/+/, "")
+  for (const [prefix, target] of Object.entries(dataRelease.prefixes || {})) {
+    if (normalized.startsWith(prefix)) {
+      return (target + normalized.slice(prefix.length)).replace(/^\/+/, "")
+    }
+  }
+  return assetPath.replace(/^\/+/, "")
+}
 
 // 8x8 Bayer threshold matrix, normalized to [0, 1).
 const BAYER = [
@@ -428,6 +441,12 @@ if (process.argv.includes("--hooded-one")) {
   process.exit(0)
 }
 
+if (process.argv.includes("--tree-cards")) {
+  await writeTreeCards()
+  console.log("wrote public/og tree cards")
+  process.exit(0)
+}
+
 // 1-bit dither ramps used as CSS masks. `dot` is the size of each dither cell.
 function ramp(width, height, dot, value) {
   const w = Math.ceil(width / dot),
@@ -604,14 +623,19 @@ async function treeArt(
   }
 ) {
   const tree = JSON.parse(
-    await readFile(new URL(`../public/${path}`, import.meta.url))
+    await readFile(
+      new URL(`../public/${resolvePublicAsset(path)}`, import.meta.url)
+    )
   )
   if (subtree) {
-    tree.nodes = tree.nodes.filter((node) => node.atlasSubtree === subtree)
-    const nodeIds = new Set(tree.nodes.map((node) => node.id))
-    tree.edges = tree.edges.filter(
-      (edge) => nodeIds.has(edge.from) && nodeIds.has(edge.to)
-    )
+    const filtered = tree.nodes.filter((node) => node.atlasSubtree === subtree)
+    if (filtered.length > 0) {
+      tree.nodes = filtered
+      const nodeIds = new Set(tree.nodes.map((node) => node.id))
+      tree.edges = tree.edges.filter(
+        (edge) => nodeIds.has(edge.from) && nodeIds.has(edge.to)
+      )
+    }
   }
   const [x, y, w, h] = view ?? fitView(tree.nodes, pad, width / height)
   const radius = (n) => (n.keystone ? dot * 2.2 : n.notable ? dot * 1.5 : dot)
@@ -652,24 +676,29 @@ function fitView(nodes, pad, aspect) {
   }
   return [x, y, w, h]
 }
-for (const [name, path, options] of [
-  // The passive tree is cropped to its middle so its clusters stay legible.
-  [
-    "passive",
-    "pob-trees/passives-v1/0_5.json",
-    { view: [-9000, -8600, 18000, 17200], line: 28, dot: 40 },
-  ],
-  [
-    "ascendancies",
-    "pob-trees/ascendancies-v1/0_5/oracle.json",
-    { line: 10, dot: 28, ring: 1150 },
-  ],
-  ["atlas", "atlas-trees/v2/tree.json", { pad: 900, line: 24, dot: 50 }],
-  ["genesis", "genesis-trees/v1/tree.json", { pad: 1300, line: 28, dot: 65 }],
-])
-  await writeFile(
-    new URL(`../public/og/${name}-tree-card.png`, import.meta.url),
-    await ogCard(await treeArt(path, options))
-  )
+async function writeTreeCards() {
+  await mkdir(new URL("../public/og/", import.meta.url), { recursive: true })
+  for (const [name, path, options] of [
+    // The passive tree is cropped to its middle so its clusters stay legible.
+    [
+      "passive",
+      "pob-trees/passives-v1/1_0.json",
+      { view: [-9000, -8600, 18000, 17200], line: 28, dot: 40 },
+    ],
+    [
+      "ascendancies",
+      "pob-trees/ascendancies-v1/1_0/oracle.json",
+      { line: 10, dot: 28, ring: 1150 },
+    ],
+    ["atlas", "atlas-trees/v2/tree.json", { pad: 900, line: 24, dot: 50 }],
+    ["genesis", "genesis-trees/v1/tree.json", { pad: 1300, line: 28, dot: 65 }],
+  ])
+    await writeFile(
+      new URL(`../public/og/${name}-tree-card.png`, import.meta.url),
+      await ogCard(await treeArt(path, options))
+    )
+}
+
+await writeTreeCards()
 await writePageCards()
 console.log("wrote public/art and public/og")
