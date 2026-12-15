@@ -239,9 +239,10 @@ describe("item registry", () => {
       expect(item.slug).toBe(slug)
       expect(item.name).not.toBe("")
       if (item.kind === "unique") {
-        if (item.name !== "Tabula Rasa")
+        if (item.name !== "Tabula Rasa" && item.provisional?.source !== "repoe")
           expect(item.modifiers.length, item.name).toBeGreaterThan(0)
-        else expect(item.metadata).toContain("Sockets: J J J J J J")
+        else if (item.name === "Tabula Rasa")
+          expect(item.metadata).toContain("Sockets: J J J J J J")
         expect(item.variants.length).toBeGreaterThan(0)
         expect(
           item.variants.every(
@@ -356,17 +357,31 @@ describe("item registry", () => {
     expect(coverage).toBeGreaterThan(200)
   })
 
-  it("tags PoE2DB fallback uniques as provisional with clean modifier text", () => {
+  it("tags provisional Early 1.0 uniques cleanly and extracts assassin_coin modifiers", () => {
     const provisional = Object.values(catalogue.items).filter(
       (item): item is UniqueReference =>
-        item.kind === "unique" && item.provisional?.source === "poe2db"
+        item.kind === "unique" && Boolean(item.provisional)
     )
     for (const unique of provisional) {
-      expect(unique.modifiers.length, unique.name).toBeGreaterThan(0)
+      expect(unique.name.trim()).not.toBe("")
+      expect(unique.itemClass.trim()).not.toBe("")
+      if (unique.provisional?.source === "poe2db") {
+        expect(unique.modifiers.length, unique.name).toBeGreaterThan(0)
+      }
       for (const mod of unique.modifiers) {
         expect(mod.text, unique.name).not.toMatch(/<[a-z/]/i)
         expect(mod.text.trim(), unique.name).not.toBe("")
       }
     }
+    const coin = firstBase("Coin")
+    const coinMods = Object.values(modifiers.mods).filter((mod) =>
+      modifierMatchesBase(mod, coin)
+    )
+    expect(coinMods.filter((m) => m.affix === "prefix").length).toBeGreaterThan(
+      100
+    )
+    expect(coinMods.filter((m) => m.affix === "suffix").length).toBeGreaterThan(
+      100
+    )
   })
 })

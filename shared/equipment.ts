@@ -14,6 +14,22 @@ const bases: Record<string, Artwork | undefined> = art.bases
 const uniques: Record<string, Artwork | undefined> = art.uniques
 const baseNames = Object.keys(bases).sort((a, b) => b.length - a.length)
 export type EquipmentItem = BuildSnapshot["items"][number]
+export function equipmentCoinSlots(
+  build: Pick<BuildSnapshot, "items">,
+  gear: BuildSnapshot["itemSets"][number]
+) {
+  return gear.slots.filter((slot) => {
+    if (!slot.itemId || slot.itemId === "0") return false
+    if (/\bCoin(?:\s+\d+)?$/i.test(slot.name)) return true
+    const item = build.items.find((entry) => entry.id === slot.itemId)
+    if (!item) return false
+    return (
+      describeEquipment(item).artwork?.itemClass === "Coin" ||
+      /\bProspero's Coin\b/i.test(item.text) ||
+      /^Item Class:\s*Coin$/im.test(item.text)
+    )
+  })
+}
 export function equipmentJewelSlots(
   build: Pick<BuildSnapshot, "items" | "treeSpecs">,
   gear: BuildSnapshot["itemSets"][number]
@@ -225,4 +241,8 @@ export const EQUIPMENT_SLOTS = [
   { name: "Charm 1", label: "Charm 1", area: "charm-one" },
   { name: "Charm 2", label: "Charm 2", area: "charm-two" },
   { name: "Charm 3", label: "Charm 3", area: "charm-three" },
+] as const
+export const COIN_SLOTS = [
+  { name: "Coin 1", label: "Prospero's Coin 1", area: "extra" },
+  { name: "Coin 2", label: "Prospero's Coin 2", area: "extra" },
 ] as const

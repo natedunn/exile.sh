@@ -236,16 +236,37 @@ function ItemDetailPage() {
           <div className="-mx-[var(--shell-gutter)] min-w-0 border-b border-rule-strong">
             {item.kind === "unique" && item.provisional && (
               <div className="border-b border-rule px-[var(--shell-gutter)] py-3">
+                {item.provisional.source === "repoe" ? (
+                  <Note>
+                    Early 1.0 unique from game files (RePoE) — modifiers are
+                    randomized or pending discovery while Path of Building and
+                    PoE2DB catch up. Stats will populate automatically once
+                    verified.
+                  </Note>
+                ) : (
+                  <Note>
+                    Early 1.0 unique data sourced from{" "}
+                    <a
+                      href="https://poe2db.tw/us/Unique_item"
+                      className="text-brand underline"
+                    >
+                      PoE2DB
+                    </a>{" "}
+                    while Path of Building catches up. Roll ranges and variants
+                    will be verified once Path of Building adds this item.
+                  </Note>
+                )}
+              </div>
+            )}
+            {item.kind === "base" && item.itemClass === "Coin" && (
+              <div className="border-b border-rule px-[var(--shell-gutter)] py-3">
                 <Note>
-                  Early 1.0 unique data sourced from{" "}
-                  <a
-                    href="https://poe2db.tw/us/Unique_item"
-                    className="text-brand underline"
-                  >
-                    PoE2DB
-                  </a>{" "}
-                  while Path of Building catches up. Roll ranges and variants
-                  will be verified once Path of Building adds this item.
+                  Prospero&apos;s Coins are unlocked by the Assassin&apos;s{" "}
+                  <strong className="font-medium text-ink">
+                    Prospero&apos;s Blade
+                  </strong>{" "}
+                  ascendancy passive. You can equip up to 2 Prospero&apos;s
+                  Coins.
                 </Note>
               </div>
             )}
@@ -404,7 +425,9 @@ function UniqueModifiers({
           )}
           {explicits.length === 0 ? (
             <p className="text-sm text-ink-muted">
-              No explicit modifiers. See the item details for sockets.
+              {item.provisional?.source === "repoe"
+                ? "Modifiers are randomized or pending discovery for this Early 1.0 unique."
+                : "No explicit modifiers. See the item details for sockets."}
             </p>
           ) : (
             <ul className={`${modifierList} text-ink`}>
