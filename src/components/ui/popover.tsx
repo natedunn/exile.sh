@@ -14,7 +14,7 @@ const popoverContentVariants = cva(
         /* Shared shell for item, gem and passive inspection, live or pinned.
            Content sets --inspection-width/-padding/-border/-accent. */
         inspection:
-          "dither-fade block max-h-(--inspection-max-height,var(--available-height,calc(100dvh-24px))) w-(--inspection-width,330px) max-w-[calc(100vw-24px)] gap-0 overflow-auto overscroll-contain border-(--inspection-border,var(--color-rule-strong)) bg-paper-deep p-(--inspection-padding,18px_18px_16px) shadow-popup [--dither-color:var(--inspection-accent,var(--color-brand))] [--dither-opacity:0.07] data-closed:hidden",
+          "dither-fade block max-h-(--inspection-max-height,calc(100dvh-24px)) w-(--inspection-width,330px) max-w-[calc(100vw-24px)] gap-0 overflow-auto overscroll-contain border-(--inspection-border,var(--color-rule-strong)) bg-paper-deep p-(--inspection-padding,18px_18px_16px) shadow-popup [--dither-color:var(--inspection-accent,var(--color-brand))] [--dither-opacity:0.07] data-closed:hidden",
       },
     },
     defaultVariants: { variant: "default" },

@@ -72,7 +72,7 @@ export function ReferenceTooltip({
         pinLabel={name}
         className={
           passive
-            ? "[--inspection-max-height:min(400px,var(--available-height))] [&>p]:mt-1.5 [&>p]:text-xs [&>p]:leading-normal [&>p]:text-ink-muted"
+            ? "[&>p]:mt-1.5 [&>p]:text-xs [&>p]:leading-normal [&>p]:text-ink-muted"
             : "[--inspection-width:330px] max-sm:[--inspection-padding:16px]"
         }
         side="right"
