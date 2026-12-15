@@ -11,6 +11,7 @@ import type { ReactNode } from "react"
 import { Popover, PopoverTitle, PopoverTrigger } from "./ui/popover"
 import { InspectionTooltipContent } from "./tooltip-pins"
 import { useInspectionTooltip } from "./use-inspection-tooltip"
+import { defaultKeywordSearch } from "../routes/keywords"
 
 const KeywordContext = createContext<{
   index: KeywordIndex
@@ -68,7 +69,7 @@ function GemKeyword({
             <Link
               to="/keywords/$slug"
               params={{ slug }}
-              search={{ q: "", page: 1 }}
+              search={defaultKeywordSearch}
               className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&_svg]:size-3.5"
             >
               View connected gems, items &amp; passives

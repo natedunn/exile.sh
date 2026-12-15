@@ -55,6 +55,7 @@ import {
   GemKeywordText,
 } from "../components/gem-keyword-text"
 import { defaultGemSearch } from "./gems"
+import { defaultKeywordSearch } from "./keywords"
 
 async function loadPassiveTreeNodes(): Promise<TreeNodeSource[]> {
   const res = await fetchDataAsset(
@@ -104,7 +105,7 @@ export const Route = createFileRoute("/keywords/$slug")({
       <p>This keyword is not in the current reference snapshot.</p>
       <Link
         to="/keywords"
-        search={{ q: "", page: 1 }}
+        search={defaultKeywordSearch}
         className={cn(
           textLink,
           "inline-flex items-center gap-1.5 [&_svg]:size-4"
@@ -317,7 +318,7 @@ function KeywordDetailPage() {
           <PageHeading>
             <PageBack
               to="/keywords"
-              search={{ q: "", page: 1 }}
+              search={defaultKeywordSearch}
               className="basis-full"
             >
               All keywords
@@ -383,7 +384,7 @@ function KeywordDetailPage() {
                               key={related.slug}
                               to="/keywords/$slug"
                               params={{ slug: related.slug }}
-                              search={{ q: "", page: 1 }}
+                              search={defaultKeywordSearch}
                               className="rounded border border-rule-strong bg-paper-deep px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-120 hover:border-brand hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                             >
                               {related.term}

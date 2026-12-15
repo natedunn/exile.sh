@@ -10,6 +10,30 @@ import type {
 } from "./item-registry"
 import type { KeywordData, KeywordIndex } from "../src/lib/gem-keywords"
 
+export const KEYWORD_CATEGORIES = [
+  { id: "combat", label: "Combat & skills" },
+  { id: "ailments", label: "Ailments & debuffs" },
+  { id: "defences", label: "Buffs & defences" },
+  { id: "items", label: "Items & crafting" },
+  { id: "endgame", label: "Endgame & leagues" },
+  { id: "monsters", label: "Monsters & bosses" },
+  { id: "general", label: "General" },
+] as const
+
+export type KeywordCategory = (typeof KEYWORD_CATEGORIES)[number]["id"]
+
+export const KEYWORD_SOURCE_KINDS = [
+  { id: "gems", label: "Gems" },
+  { id: "uniques", label: "Uniques" },
+  { id: "passives", label: "Passives" },
+  { id: "atlas", label: "Atlas" },
+  { id: "bases", label: "Base items" },
+  { id: "augments", label: "Augments" },
+  { id: "modifiers", label: "Item modifiers" },
+] as const
+
+export type KeywordSourceKind = (typeof KEYWORD_SOURCE_KINDS)[number]["id"]
+
 export type KeywordEntry = {
   key: string
   slug: string
@@ -17,6 +41,7 @@ export type KeywordEntry = {
   definition: string
   plainDefinition: string
   aliases: string[]
+  category: KeywordCategory
 }
 
 export type KeywordDirectory = {
@@ -102,6 +127,75 @@ export function extractDefinitionKeywordKeys(definition: string) {
   return [...keys]
 }
 
+export function classifyKeyword(
+  key: string,
+  term: string,
+  plainDefinition: string
+): KeywordCategory {
+  const combined = `${key} ${term}`
+  if (
+    /Map$|Biome|Waystone|Atlas|Breach|Delirium|Ritual|Expedition|Incursion|Abyss|Strongbox|Conqueror|Endgame|Genesis|Temple|Tower|Tablet|Citadel|Pinnacle|Trial|Sekhema|ChaosTrial|Ultimatum|Sanctum|Simulacrum/i.test(
+      key
+    ) ||
+    /\b(Endgame|Waystone|Atlas|Map Boss|Monsters in the area|in the area\.)\b/i.test(
+      plainDefinition
+    )
+  ) {
+    return "endgame"
+  }
+  if (
+    /^Monster|^Boss|^RareMonster|^MagicMonster|Undead|Demon|Construct|Lichborn/i.test(
+      key
+    ) ||
+    /\b(Rare Monsters?|Magic Monsters?|Unique Monsters?|Monster Modifiers?|Boss Fights?)\b/i.test(
+      plainDefinition
+    )
+  ) {
+    return "monsters"
+  }
+  if (
+    /Ailment|Debuff|Curse|Mark|Hazard|Ground|Bleed|Ignite|Freeze|Chill|Shock|Electrocute|Poison|Maim|Hinder|Pin|Stun|Daze|Blind|Cripple|Exposure|Wither|Impale|Sunder|BreakArmour|Aggravat|Taunt|Intimidat|Unnerv|Fragile|Scorch|Brittle|Sap|Cull|Execute|CorruptedBlood/i.test(
+      combined
+    ) ||
+    /\b(is an Ailment|is a Debuff|is a Curse|is a Mark|Ground Effect|Hazard|Damage over Time|immobilis)/i.test(
+      plainDefinition
+    )
+  ) {
+    return "ailments"
+  }
+  if (
+    /Omen|Orb|Rune|SoulCore|Augment|Currency|Essence|Catalyst|Distilled|Jewel|Flask|Charm|Weapon|Armour|Talisman|Corrupt|Desecrat|Vaal|Socket|Quality|Rarity|Implicit|Explicit|Prefix|Suffix|Modifier|Craft|Salvage|Disenchant|Reforge|Anoint|Vendor|Gold|Coin|AffinityModifier|Lineage/i.test(
+      key
+    ) ||
+    /\b(Currency|Augment|Omen|Soul Core|Rune|Flask|Charm|Equipment|Corrupted|Socketed|Modifier|Affix|Unique Item)\b/i.test(
+      plainDefinition
+    )
+  ) {
+    return "items"
+  }
+  if (
+    /Charge|Buff|Aura|Shrine|Presence|Leech|Regen|Recoup|Block|Evad|Deflect|Armour|EnergyShield|Ward|Guard|Life|Mana|Spirit|Resist|Immunity|Phasing|Onslaught|Tailwind|ArcaneSurge|Rage|Rampage|Consecrated|Absorption|Recovery|Shield|Barrier|Aegis|Remnant|Infusion/i.test(
+      combined
+    ) ||
+    /\b(is a Buff|Aura|Energy Shield|Evasion Rating|Life Leech|Mana Leech|Spirit Reservation|Shrine)\b/i.test(
+      plainDefinition
+    )
+  ) {
+    return "defences"
+  }
+  if (
+    /Damage|Attack|Spell|Hit|Strike|Slam|Projectile|Channelling|Channel|Trigger|Payoff|Combo|Cooldown|Cast|Critical|Accuracy|Area|Chain|Fork|Pierce|Split|Nova|Barrage|Exert|Warcry|Trap|Mine|Grenade|Bolt|Arrow|Shapeshift|Command|Minion|Companion|Spectre|Totem|Offering|Herald|Meta|Skill|Support|Gem|Melee|Ranged|Unarmed|DualWield|TwoHanded|OneHanded|Quarterstaff|Crossbow|Spear|Flail|Sword|Dagger|Mace|Axe|Bow|Wand|Staff|Sceptre|Focus/i.test(
+      combined
+    ) ||
+    /\b(Attack|Spell|Projectile|Hit|Critical|Minion|Totem|Trigger|Skill|Support Gem|Melee|Channelling|Damage)\b/i.test(
+      plainDefinition
+    )
+  ) {
+    return "combat"
+  }
+  return "general"
+}
+
 export function buildKeywordDirectory(
   data: Pick<KeywordData, "keywords">,
   index?: Pick<KeywordIndex, "aliases">
@@ -143,13 +237,15 @@ export function buildKeywordDirectory(
         i === 0 && !bySlug.has(base)
           ? base
           : `${base}-${slugifyKeyword(item.key)}`
+      const plainDefinition = plainKeywordDefinition(item.definition)
       const entry: KeywordEntry = {
         key: item.key,
         slug,
         term: item.term,
         definition: item.definition,
-        plainDefinition: plainKeywordDefinition(item.definition),
+        plainDefinition,
         aliases: (aliasesByKey.get(item.key) ?? []).sort(),
+        category: classifyKeyword(item.key, item.term, plainDefinition),
       }
       entries.push(entry)
       bySlug.set(slug, entry)
@@ -396,4 +492,104 @@ export function findKeywordConnections(
     passives,
     atlasNodes,
   }
+}
+
+function collectMatchedKeys(
+  lines: readonly string[],
+  index: KeywordIndex,
+  out: Set<string>
+) {
+  for (const line of lines) {
+    if (!line) continue
+    index.pattern.lastIndex = 0
+    for (const match of line.matchAll(index.pattern)) {
+      const key = index.aliases.get(match[0].toLowerCase())
+      if (key) out.add(key)
+    }
+  }
+}
+
+/** Single-pass reverse-index of which keyword keys appear in each loaded game source. */
+export function buildKeywordSourceMembership(
+  index: KeywordIndex,
+  sources: KeywordConnectionSources
+): Partial<Record<KeywordSourceKind, Set<string>>> {
+  const result: Partial<Record<KeywordSourceKind, Set<string>>> = {}
+
+  if (sources.gems) {
+    const set = new Set<string>()
+    for (const gem of Object.values(sources.gems.gems)) {
+      const sourceDesc = index.descriptions[gem.skillId]
+      if (sourceDesc) {
+        for (const key of extractDefinitionKeywordKeys(sourceDesc)) {
+          set.add(key)
+        }
+      } else if (gem.description) {
+        collectMatchedKeys([gem.description], index, set)
+      }
+    }
+    result.gems = set
+  }
+
+  if (sources.items) {
+    const uniques = new Set<string>()
+    const bases = new Set<string>()
+    for (const item of Object.values(sources.items.items)) {
+      if (item.kind === "unique") {
+        collectMatchedKeys(
+          item.modifiers.map((m) => m.text),
+          index,
+          uniques
+        )
+      } else {
+        collectMatchedKeys(item.implicits, index, bases)
+      }
+    }
+    result.uniques = uniques
+    result.bases = bases
+  }
+
+  if (sources.modifiers) {
+    const mods = new Set<string>()
+    for (const mod of Object.values(sources.modifiers.mods)) {
+      collectMatchedKeys([mod.text], index, mods)
+    }
+    result.modifiers = mods
+
+    const augments = new Set<string>()
+    for (const augment of sources.modifiers.augments) {
+      for (const effect of augment.effects) {
+        collectMatchedKeys([...effect.text, ...effect.bonded], index, augments)
+      }
+    }
+    result.augments = augments
+  }
+
+  if (sources.passiveNodes) {
+    const set = new Set<string>()
+    for (const node of sources.passiveNodes) {
+      if (!node.name) continue
+      const lines = [
+        ...(node.stats ?? []),
+        ...(node.options ?? []).flatMap((opt) => opt.stats ?? []),
+      ]
+      collectMatchedKeys(lines, index, set)
+    }
+    result.passives = set
+  }
+
+  if (sources.atlasNodes) {
+    const set = new Set<string>()
+    for (const node of sources.atlasNodes) {
+      if (!node.name) continue
+      const lines = [
+        ...(node.stats ?? []),
+        ...(node.options ?? []).flatMap((opt) => opt.stats ?? []),
+      ]
+      collectMatchedKeys(lines, index, set)
+    }
+    result.atlas = set
+  }
+
+  return result
 }

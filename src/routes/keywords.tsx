@@ -7,6 +7,30 @@ import { z } from "zod"
 
 export const keywordSearch = z.object({
   q: z.string().catch(""),
+  category: z
+    .enum([
+      "",
+      "combat",
+      "ailments",
+      "defences",
+      "items",
+      "endgame",
+      "monsters",
+      "general",
+    ])
+    .catch(""),
+  usedIn: z
+    .enum([
+      "",
+      "gems",
+      "uniques",
+      "passives",
+      "atlas",
+      "bases",
+      "augments",
+      "modifiers",
+    ])
+    .catch(""),
   page: z.coerce.number().int().min(1).max(1000).catch(1),
 })
 
