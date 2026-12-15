@@ -314,6 +314,7 @@ function KeywordDetailPage() {
                   <p className="max-w-prose text-base leading-relaxed whitespace-pre-line text-ink">
                     <GemKeywordText
                       text={entry?.plainDefinition ?? meta.description}
+                      excludeKey={entry?.key ?? meta.key}
                     />
                   </p>
                   {connections && connections.relatedKeywords.length > 0 && (

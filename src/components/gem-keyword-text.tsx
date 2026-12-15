@@ -103,9 +103,12 @@ export function GemKeywordProvider({ children }: { children: ReactNode }) {
 export function GemKeywordText({
   text,
   sourceSkillId,
+  excludeKey,
 }: {
   text: string
   sourceSkillId?: string
+  /** Keyword key to render bold instead of hoverable (e.g. on its own page). */
+  excludeKey?: string
 }) {
   const ctx = useContext(KeywordContext)
   if (!ctx) return text
@@ -122,6 +125,13 @@ export function GemKeywordText({
     const key = source ? sourceLink?.[1] : index.aliases.get(part.toLowerCase())
     const keyword = key ? index.definitions[key] : undefined
     if (!keyword?.definition) return label
+    if (excludeKey && key === excludeKey) {
+      return (
+        <strong key={partIndex} className="font-semibold text-ink">
+          {label}
+        </strong>
+      )
+    }
     const slug = key ? directory.byKey.get(key)?.slug : undefined
     return (
       <GemKeyword key={partIndex} label={label} keyword={keyword} slug={slug} />
