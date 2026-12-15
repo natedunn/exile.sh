@@ -65,7 +65,7 @@ export function MoversSection({
             label: MOVER_PERIOD[period].label,
           }))}
         >
-          <SelectTrigger size="sm" aria-label="Movers period">
+          <SelectTrigger aria-label="Movers period">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="min-w-max">

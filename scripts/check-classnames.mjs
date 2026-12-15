@@ -128,7 +128,6 @@ const helpCursor = [...classLists.keys()].filter((token) =>
 const cursorStyles = [
   ...files,
   path.join(root, "src/styles.css"),
-  path.join(root, "src/tokens.css"),
 ]
   .filter((file) => fs.existsSync(file))
   .filter((file) =>

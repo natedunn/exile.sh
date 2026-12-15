@@ -10,7 +10,7 @@ import {
 } from "./ui/select"
 import { Field, FieldLabel } from "./ui/field"
 
-// Colour-vision palettes for the weapon set pair; keys match tokens.css.
+// Colour-vision palettes for the weapon set pair; keys match the colour tokens in styles.css.
 const PALETTES = [
   { value: "default", label: "Standard colours" },
   { value: "deutan", label: "Deuteranopia (green-weak)" },
@@ -99,7 +99,7 @@ export function TreePalettePicker({
       <SelectTrigger
         id={id}
         optionLabels={PALETTES.map((p) => p.label)}
-        className={cn("max-w-full", className)}
+        className={cn("h-9 max-w-full", className)}
       >
         <SelectValue />
       </SelectTrigger>

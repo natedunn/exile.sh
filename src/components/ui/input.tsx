@@ -12,7 +12,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       data-slot="input"
       className={cn(
         fieldClassName,
-        "h-8 w-full min-w-0 px-2.5 py-1 text-sm touch-safe-text file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-ink",
+        "h-control w-full min-w-0 px-2.5 py-1 text-sm touch-safe-text file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-ink",
         className
       )}
       {...props}

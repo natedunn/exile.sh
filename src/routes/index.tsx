@@ -271,7 +271,7 @@ function HomePage() {
   const preferences = Route.useSearch()
   return (
     <div>
-      <PageHeading className="dither-fade -mx-(--shell-gutter) px-(--shell-gutter) py-10 [--dither-opacity:0.04] max-sm:py-6 [&>img]:absolute">
+      <PageHeading className="py-10 max-sm:py-6 [&>img]:absolute">
         <img
           src="/art/hooded-one-masthead.png"
           alt=""
@@ -283,7 +283,7 @@ function HomePage() {
           className="pointer-events-none absolute top-10 left-(--shell-gutter) h-72 w-80 object-contain opacity-65 select-none [image-rendering:pixelated] max-lg:h-64 max-lg:w-64 max-sm:top-4 max-sm:h-44 max-sm:w-48"
         />
         <PageHeadingCopy className="gap-5 pl-88 max-lg:pl-72 max-sm:pt-48 max-sm:pl-0">
-          <PageTitle>
+          <PageTitle className="text-title max-sm:text-4xl">
             <span className="sr-only">
               exile.sh: A collection of Path of Exile tools.{" "}
             </span>
@@ -347,7 +347,7 @@ function HomePage() {
           <section
             key={tool.to}
             aria-labelledby={`feature-${index}`}
-            className="relative -mx-(--shell-gutter) grid grid-cols-2 items-center gap-16 border-b border-rule-strong px-(--shell-gutter) py-12 max-lg:gap-8 max-md:grid-cols-1 max-sm:py-8"
+            className="relative -mx-(--shell-gutter) grid grid-cols-2 items-center gap-16 border-b border-rule px-(--shell-gutter) py-14 max-lg:gap-8 max-md:grid-cols-1 max-sm:py-8"
           >
             <figure
               aria-hidden="true"

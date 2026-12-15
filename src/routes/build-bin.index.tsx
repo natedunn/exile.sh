@@ -24,6 +24,13 @@ import {
   DialogTrigger,
 } from "../components/ui/dialog"
 import { Input } from "../components/ui/input"
+import {
+  PageArt,
+  PageDescription,
+  PageHeading,
+  PageHeadingCopy,
+  PageTitle,
+} from "../components/ui/page-heading"
 import { Textarea } from "../components/ui/textarea"
 import {
   Field,
@@ -188,30 +195,24 @@ function BuildImport() {
   }
   return !preview ? (
     <>
-      <section className="relative -mx-[var(--shell-gutter)] flex min-h-[310px] items-center justify-between overflow-hidden border-b border-rule-strong px-[var(--shell-gutter)] max-sm:min-h-65">
-        <div>
-          <h1 className="display text-title leading-[1.1] text-ink max-lg:text-5xl max-sm:text-4xl">
-            A build worth sharing.
-          </h1>
-          <p className="mt-6 text-lg leading-[1.8] text-ink-muted max-sm:text-base">
+      <PageHeading>
+        <PageHeadingCopy>
+          <PageTitle>A build worth sharing.</PageTitle>
+          <PageDescription className="text-lg max-sm:text-base">
             Your gear. Your skills. Your next idea.
             <br />
             Turn a Path of Building 2 export into a link anyone can explore.
-          </p>
-        </div>
-        <div
-          className="mr-10 h-60 w-62.5 opacity-65 max-sm:hidden"
-          aria-hidden="true"
-        >
-          <img
-            src="/art/divine-dither.png"
-            alt=""
-            className="size-full object-contain [image-rendering:pixelated]"
-          />
-        </div>
-      </section>
-      <div className="mt-12 mb-22.5 grid grid-cols-[1.25fr_1fr] gap-20 max-lg:gap-8 max-sm:mt-6 max-sm:mb-10 max-sm:grid-cols-1 max-sm:gap-6">
-        <section className="relative min-w-0 border border-rule-strong bg-surface p-8 max-sm:p-5.5">
+          </PageDescription>
+        </PageHeadingCopy>
+        <PageArt
+          src="/art/divine-dither.png"
+          width="352"
+          height="352"
+          className="max-h-48 opacity-50"
+        />
+      </PageHeading>
+      <div className="mt-10 mb-16 grid grid-cols-[1.25fr_1fr] gap-20 max-lg:gap-8 max-sm:mt-6 max-sm:mb-10 max-sm:grid-cols-1 max-sm:gap-6">
+        <section className="relative min-w-0 rounded border border-rule bg-surface p-8 max-sm:p-5.5">
           <h2 className="font-display text-3xl font-medium text-ink">
             Bring your build
           </h2>
@@ -286,7 +287,7 @@ function BuildImport() {
           </form>
         </section>
         <aside className="py-4 max-sm:px-1.5">
-          <h2 className="mb-8 display text-4xl leading-[1.1] text-ink max-sm:[&>br]:hidden">
+          <h2 className="mb-8 display text-3xl leading-[1.1] text-ink max-sm:[&>br]:hidden">
             From your desktop.
             <br />
             To your party.

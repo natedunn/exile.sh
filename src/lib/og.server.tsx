@@ -15,7 +15,7 @@ import type { TreeShare } from "./tree-share"
 
 /* Share cards (1200 × 630) for the site's pages, drawn with satori over the
  * dithered background from scripts/dither-art.mjs. Colours are the sRGB
- * values of the tokens in tokens.css; satori cannot read CSS variables. */
+ * values of the tokens in styles.css; satori cannot read CSS variables. */
 
 const colour = {
   paper: "#0c0a07",

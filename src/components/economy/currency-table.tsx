@@ -116,13 +116,10 @@ export function CurrencyTable({
       sort: key,
       dir: f.sort === key && f.dir === "desc" ? "asc" : "desc",
     })
-  const star = "w-12 px-2 lg:pl-6"
+  const star = "w-12 px-2 lg:pl-3"
   return (
     <div className="flex w-full min-w-0 flex-col self-stretch">
-      {/* Beside the sidebar the panel has no padding of its own: the search
-          sits in a padded strip closed by a rule, and the table below runs
-          from the divider to the frame with only its cells keeping an inset. */}
-      <TableToolbar className="lg:border-b lg:border-rule-strong lg:p-6">
+      <TableToolbar className="pb-5">
         <SearchField
           ref={search}
           value={f.q}
@@ -351,7 +348,7 @@ export function CurrencyTable({
           </EmptyAction>
         </EmptyState>
       )}
-      <Pagination className="lg:px-6">
+      <Pagination>
         <span>
           {total
             ? `${(page - 1) * 25 + 1}–${Math.min(page * 25, total)} of ${total}`

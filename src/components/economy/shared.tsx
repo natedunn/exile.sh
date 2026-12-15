@@ -53,7 +53,7 @@ export function SearchField({
   return (
     <InputGroup
       className={cn(
-        "h-10 min-w-0 flex-1 gap-2 px-3 text-ink-muted max-sm:px-2 [&>[data-slot=input-group-addon]]:p-0",
+        "min-w-0 flex-1 gap-2 px-3 text-ink-muted max-sm:px-2 [&>[data-slot=input-group-addon]]:p-0",
         className
       )}
     >
@@ -61,7 +61,7 @@ export function SearchField({
         <Search size={16} />
       </InputGroupAddon>
       <InputGroupInput
-        className="h-9 min-w-0 px-0 py-0 font-mono text-xs text-ink"
+        className="min-w-0 px-0 py-0 font-mono text-xs text-ink"
         {...props}
       />
       {children}

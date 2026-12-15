@@ -28,7 +28,13 @@ import {
   useModifierPoolLayout,
 } from "../lib/item-display-settings"
 import { useItemModifiers } from "../lib/use-item-registry"
-import { GemSection, GemSectionTitle } from "./gem-section"
+import {
+  Section,
+  SectionDescription,
+  SectionHeader,
+  SectionHeading,
+  SectionTitle,
+} from "./ui/section"
 import { Button } from "./ui/button"
 import { Collapsible, CollapsibleContent } from "./ui/collapsible"
 import { Field, FieldLabel } from "./ui/field"
@@ -287,14 +293,24 @@ export function ItemModifierPool({
     })
 
   return (
-    <GemSection
+    <Section
+      id="modifier-pool"
       aria-labelledby="modifier-pool-title"
-      className="pb-12 [--pool-title:3.75rem]"
+      className="[--pool-title:3.75rem]"
     >
-      <GemSectionTitle id="modifier-pool-title">
-        {unique ? "Corruption & augments" : "Modifier pool"}
-      </GemSectionTitle>
-      <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-4 px-[var(--shell-gutter)]">
+      <SectionHeader>
+        <SectionHeading>
+          <SectionTitle id="modifier-pool-title">
+            {unique ? "Corruption & augments" : "Modifier pool"}
+          </SectionTitle>
+          <SectionDescription>
+            {unique
+              ? "What can still change this unique: corruption outcomes and the augments it accepts."
+              : "Every modifier this base can roll, one table per source."}
+          </SectionDescription>
+        </SectionHeading>
+      </SectionHeader>
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
         <Field className="max-w-sm min-w-0 flex-1 max-sm:basis-full">
           <FieldLabel htmlFor="modifier-search">Search modifiers</FieldLabel>
           <Input
@@ -303,7 +319,6 @@ export function ItemModifierPool({
             value={query}
             placeholder="Life, resistance, attack…"
             onChange={(event) => setQuery(event.target.value)}
-            className="h-10"
           />
         </Field>
         <Field>
@@ -323,7 +338,7 @@ export function ItemModifierPool({
         </Field>
         <Button
           variant="outline"
-          className="h-10"
+          className="h-control"
           disabled={!query && level === null && shown.size === 0}
           onClick={() => {
             setQuery("")
@@ -347,7 +362,7 @@ export function ItemModifierPool({
               ).map(([value, label, Icon]) => (
                 <SegmentedControlItem
                   key={value}
-                  className="h-10 gap-2"
+                  className="gap-2"
                   active={layout === value}
                   aria-pressed={layout === value}
                   onClick={() => setModifierPoolLayout(value)}
@@ -363,7 +378,7 @@ export function ItemModifierPool({
       {filtered.length > 0 && (
         // Chips filter in place rather than jump, so search, item level and
         // layout stay in reach above the tables they narrow.
-        <div className="mt-5 grid gap-2 px-[var(--shell-gutter)]">
+        <div className="mt-5 grid gap-2">
           <span
             id="modifier-sources-label"
             className="mono-label text-label text-ink-muted"
@@ -401,7 +416,7 @@ export function ItemModifierPool({
         </div>
       )}
       {catalogue.isError ? (
-        <Note className="mx-[var(--shell-gutter)] mt-6" role="alert">
+        <Note className="mt-6" role="alert">
           Modifiers could not be loaded.{" "}
           <Button
             variant="link"
@@ -412,10 +427,7 @@ export function ItemModifierPool({
           </Button>
         </Note>
       ) : catalogue.isPending ? (
-        <p
-          className="px-[var(--shell-gutter)] py-6 text-sm text-ink-muted"
-          role="status"
-        >
+        <p className="py-6 text-sm text-ink-muted" role="status">
           Loading modifiers…
         </p>
       ) : (
@@ -423,12 +435,12 @@ export function ItemModifierPool({
           <PoolSection key={section.columns[0].id} {...section} />
         ))
       )}
-      <p className="mt-8 max-w-[70ch] px-[var(--shell-gutter)] text-xs leading-relaxed text-ink-muted">
+      <p className="mt-8 max-w-[70ch] text-xs leading-relaxed text-ink-muted">
         Eligibility comes from the base’s tags. Tiers are ordered by required
         item level; spawn weights are not published, so no probabilities are
         shown. This reference does not validate combinations or crafting steps.
       </p>
-    </GemSection>
+    </Section>
   )
 }
 
@@ -497,13 +509,14 @@ function PoolSection({
     <section
       aria-labelledby={`${sectionId}-title`}
       id={sectionId}
-      className="mt-7"
+      // Tables inset their outer cells by a small gutter of their own.
+      className="mt-10 scroll-mt-6 [--shell-gutter:--spacing(4)]"
     >
       {/* The title and the column headers below it stay pinned while their
           section is on screen, and leave with its last row. */}
       <h3
         id={`${sectionId}-title`}
-        className="sticky top-0 z-3 flex h-(--pool-title) items-end gap-3 border-b border-rule-strong bg-paper px-[var(--shell-gutter)] pb-3 font-display text-2xl leading-tight text-ink [&>span]:mb-0.5"
+        className="sticky top-0 z-3 flex h-(--pool-title) items-end gap-3 border-b border-rule-strong bg-paper pb-3 text-lg leading-tight font-medium text-ink [&>span]:mb-0.5"
       >
         {title}
         {!split && (

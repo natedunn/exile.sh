@@ -1,4 +1,4 @@
-import type { GemReference } from "../../shared/gems"
+import type { GemHeaders, GemReference } from "../../shared/gems"
 import type { ScalingPoint } from "../../shared/gem-scaling"
 import { number } from "./format"
 
@@ -94,4 +94,18 @@ export function formatScalingPoint(point: ScalingPoint | null, unit: string) {
   if (point.low !== undefined && point.high !== undefined)
     return `${number(point.low)}–${number(point.high)}${unit}`
   return `${number(point.value)}${unit}`
+}
+
+/** A spirit gem: a skill that reserves Spirit while active, at any level
+ * (PoB's flat reservation in the gem headers). A support's reservation is
+ * Spirit it adds to another skill, so supports are never spirit gems. */
+export function reservesSpirit(
+  reference: GemReference,
+  headers: GemHeaders | undefined
+) {
+  if (reference.support) return false
+  const levels = headers?.skills[reference.skillId]
+  return Object.values(levels ?? {}).some(
+    (level) => (level.spiritReservationFlat ?? 0) > 0
+  )
 }

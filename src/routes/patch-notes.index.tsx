@@ -5,7 +5,13 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowUpRight, Newspaper } from "lucide-react"
 import { cn } from "cn"
 import { useEffect, useState } from "react"
-import { GemSection, GemSectionTitle } from "../components/gem-section"
+import {
+  Section,
+  SectionCount,
+  SectionHeader,
+  SectionTitle,
+} from "../components/ui/section"
+import { AsideSection, AsideTitle } from "../components/ui/page-layout"
 import { PatchNotesHeading } from "../components/patch-notes-heading"
 import {
   feedCaption,
@@ -14,6 +20,7 @@ import {
   NewsPage,
   NewsStatus,
   PatchAside,
+  PatchCard,
   PatchColumns,
   PatchMain,
   PatchSectionHeader,
@@ -118,24 +125,21 @@ function PatchNotesPage() {
       />
       <PatchColumns>
         <PatchMain>
-          <GemSection aria-labelledby="patch-feed-title">
-            <PatchSectionHeader>
-              <GemSectionTitle id="patch-feed-title">
+          <Section aria-labelledby="patch-feed-title">
+            <SectionHeader>
+              <SectionTitle id="patch-feed-title">
                 Patch notes &amp; hotfixes
-              </GemSectionTitle>
-              {items.length > 0 && (
-                <span className={feedCaption}>
-                  {items.length} {items.length === 1 ? "post" : "posts"}
-                </span>
-              )}
-            </PatchSectionHeader>
+                {items.length > 0 && (
+                  <SectionCount>
+                    {items.length} {items.length === 1 ? "post" : "posts"}
+                  </SectionCount>
+                )}
+              </SectionTitle>
+            </SectionHeader>
             {!items.length ? (
-              <EmptyState
-                role="status"
-                className="mx-[var(--shell-gutter)] mt-4"
-              >
+              <EmptyState role="status" frame="dashed" className="my-0">
                 <Newspaper size={24} aria-hidden="true" />
-                <h3 className="display text-section text-ink">
+                <h3 className="display text-3xl text-ink">
                   {unavailable
                     ? "Patch notes are temporarily unavailable"
                     : "No recent patch notes"}
@@ -146,7 +150,7 @@ function PatchNotesPage() {
                 <ForumLink />
               </EmptyState>
             ) : (
-              <ol className="m-0 mt-4 list-none border-t border-rule p-0">
+              <ol className="m-0 list-none overflow-hidden rounded border border-rule bg-surface p-0">
                 {items.map((item) => (
                   <li key={item.id}>
                     <Link
@@ -176,12 +180,12 @@ function PatchNotesPage() {
                 ))}
               </ol>
             )}
-          </GemSection>
+          </Section>
         </PatchMain>
         <PatchAside>
-          <GemSection aria-labelledby="patch-x-title">
+          <PatchCard aria-labelledby="patch-x-title">
             <PatchSectionHeader>
-              <GemSectionTitle id="patch-x-title">On X</GemSectionTitle>
+              <AsideTitle id="patch-x-title">On X</AsideTitle>
               <a
                 className="inline-flex items-center gap-1 mono-label whitespace-nowrap text-brand hover:text-brand-ink"
                 href="https://x.com/pathofexile"
@@ -190,7 +194,7 @@ function PatchNotesPage() {
               </a>
             </PatchSectionHeader>
             {x.posts.length ? (
-              <ol className="m-0 mt-4 list-none border-t border-rule p-0">
+              <ol className="m-0 mt-4 -mb-5 list-none border-t border-rule p-0">
                 {x.posts.map((post) => (
                   <li key={post.id}>
                     {/* The whole post is the link, lit like a feed row on
@@ -237,20 +241,19 @@ function PatchNotesPage() {
                   : "No recent posts."}
               </p>
             )}
-          </GemSection>
-          <GemSection aria-labelledby="patch-source-title">
-            <GemSectionTitle id="patch-source-title">Source</GemSectionTitle>
+          </PatchCard>
+          <AsideSection aria-labelledby="patch-source-title">
+            <AsideTitle id="patch-source-title">Source</AsideTitle>
             <Note
               className={cn(
-                gutter,
-                "mt-4 [&_a]:border-b [&_a]:border-dotted [&_a]:border-brand-deep [&_a]:text-brand-ink"
+                "[&_a]:border-b [&_a]:border-dotted [&_a]:border-brand-deep [&_a]:text-brand-ink"
               )}
             >
               exile.sh doesn’t write patch notes. Every post is mirrored from
               GGG’s official PoE2 forum, checked hourly, and shown as published.{" "}
               <a href={FORUM_URL}>All PoE2 patch notes.</a>
             </Note>
-          </GemSection>
+          </AsideSection>
         </PatchAside>
       </PatchColumns>
     </NewsPage>

@@ -525,6 +525,12 @@ await writeFile(
   new URL("fade-y.png", OUT),
   await ramp(16, 256, 2, (_x, y) => (1 - y) ** 1.3)
 )
+// The same fade, 120px tall: twice the masthead, under the top of the site
+// column.
+await writeFile(
+  new URL("fade-y-short.png", OUT),
+  await ramp(16, 120, 2, (_x, y) => (1 - y) ** 1.3)
+)
 // Corner fade, 480 × 320: densest at the top-left and thinning to nothing
 // along the diagonal.
 await writeFile(

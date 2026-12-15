@@ -1,25 +1,38 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link, useNavigate } from "@tanstack/react-router"
-import { CircleHelp, Gem } from "lucide-react"
+import { ArrowUpRight, CircleHelp, Gem } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import type { ItemRow } from "../../shared/economy"
 import { currencySlug } from "../../shared/currency-slug"
 import { isEconomyStale } from "../../shared/freshness"
-import { CategoryPicker, CategorySidebar } from "./economy/category-sidebar"
+import {
+  CategoryGroup,
+  CategoryPicker,
+  Freshness,
+} from "./economy/category-sidebar"
 import { CurrencyTable } from "./economy/currency-table"
 import { MoversSection } from "./economy/movers"
 import { EmptyAction } from "./economy/shared"
-import { WorkspaceHeader } from "./economy/workspace-header"
+import { MarketFilters } from "./economy/workspace-header"
+import {
+  PageColumns,
+  PageMain,
+  PageSidebar,
+  SidebarGroup,
+  SidebarNav,
+  sidebarItem,
+} from "./ui/page-layout"
 import { StatusDot } from "./ui/badge"
 import { EmptyState, EmptyStateText, EmptyStateTitle } from "./ui/empty-state"
 import { Note } from "./ui/note"
 import {
+  PageActions,
+  PageArt,
   PageHeading,
   PageHeadingCopy,
   PageMeta,
   PageTitle,
 } from "./ui/page-heading"
-import { Panel } from "./ui/panel"
 import { Skeleton } from "./ui/skeleton"
 import { CATEGORIES, itemInfo } from "../lib/catalog"
 import { useCRPC } from "../lib/convex/crpc"
@@ -164,7 +177,7 @@ export function EconomyPage({
 
   return (
     <>
-      <PageHeading className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)]">
+      <PageHeading>
         <PageHeadingCopy>
           <PageTitle>
             {moversPage ? "Market movers" : "Exchange economy"}
@@ -182,107 +195,133 @@ export function EconomyPage({
             </span>
           </PageMeta>
         </PageHeadingCopy>
-        <img
+        <PageActions className="items-end gap-4 max-sm:w-full">
+          <MarketFilters f={f} patch={patch} delayNotice={delayNotice} />
+        </PageActions>
+        <PageArt
           src="/art/economy-masthead.png"
-          alt=""
-          aria-hidden="true"
           width="190"
           height="100"
-          decoding="async"
           fetchPriority="high"
-          className="pointer-events-none absolute top-0 right-0 z-0 h-full max-h-50 w-auto opacity-85 select-none [image-rendering:pixelated] max-sm:opacity-45"
+          className="opacity-60"
         />
       </PageHeading>
 
       {storageError && (
         <Note
           size="sm"
-          className="my-4 border border-brand-deep bg-notice px-4 py-3 text-brand-ink"
+          className="mt-6 border border-brand-deep bg-notice px-4 py-3 text-brand-ink"
         >
           Your browser could not save favorites. They will last only for this
           session.
         </Note>
       )}
 
-      <WorkspaceHeader
-        f={f}
-        patch={patch}
-        moversPage={moversPage}
-        delayNotice={delayNotice}
-      />
-
-      {query.isError ? (
-        <EmptyState>
-          <CircleHelp />
-          <EmptyStateTitle>
-            The market is temporarily unavailable.
-          </EmptyStateTitle>
-          <EmptyStateText>
-            Your filters and favorites are safe. Try loading the data again.
-          </EmptyStateText>
-          <EmptyAction onClick={() => void query.refetch()}>Retry</EmptyAction>
-        </EmptyState>
-      ) : query.isPending ? (
-        <div
-          className="grid gap-3 py-16 mono-label text-ink-muted"
-          role="status"
-        >
-          <span className="flex items-center gap-2">
-            <StatusDot /> Reading the market…
-          </span>
-          <Skeleton className="h-12" />
-          <Skeleton className="h-12" />
-          <Skeleton className="h-12" />
-        </div>
-      ) : !data ? (
-        <EmptyState>
-          <Gem />
-          <EmptyStateTitle>No exchange data yet.</EmptyStateTitle>
-          <EmptyStateText>
-            No completed exchange hours have been imported for this league yet.
-          </EmptyStateText>
-          <Note>Choose another league or return after collection begins.</Note>
-        </EmptyState>
-      ) : moversPage ? (
-        <MoversSection
-          f={f}
-          patch={patch}
-          status={
-            moverQuery.isError
-              ? "error"
-              : moverQuery.isPending || moverQuery.data?.hour !== data.hour
-                ? "loading"
-                : "ready"
-          }
-          hasComparison={moverQuery.data?.hasComparison ?? false}
-          rising={rising}
-          falling={falling}
-          change={moverChange}
-          value={value}
-          displayQuote={displayQuote}
-          quoteIndex={quoteIndex}
-          retry={() => void moverQuery.refetch()}
-        />
-      ) : (
-        <div className="-mx-[var(--shell-gutter)] max-lg:mx-0 max-lg:grid max-lg:gap-4 max-lg:pt-6">
-          <CategoryPicker f={f} patch={patch} options={categoryOptions} />
-          <Panel
-            surface="none"
-            rule="none"
-            className="grid grid-cols-[calc(224px+var(--shell-gutter))_minmax(0,1fr)] before:pointer-events-none before:absolute before:top-0 before:-bottom-8 before:left-[calc(224px+var(--shell-gutter))] before:z-1 before:border-l before:border-rule-strong before:content-[''] max-lg:block max-lg:before:hidden"
-          >
-            <CategorySidebar
+      <PageColumns layout="sidebar">
+        <PageSidebar className="grid content-start gap-7">
+          <SidebarNav aria-label="Economy views">
+            <SidebarGroup label="Views">
+              <li>
+                <Link
+                  to="/economy/market"
+                  search={f}
+                  aria-current={!moversPage ? "page" : undefined}
+                  className={sidebarItem}
+                >
+                  <Gem aria-hidden="true" />
+                  <span>Currency market</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/economy/movers"
+                  search={f}
+                  aria-current={moversPage ? "page" : undefined}
+                  className={sidebarItem}
+                >
+                  <ArrowUpRight aria-hidden="true" />
+                  <span>Market movers</span>
+                </Link>
+              </li>
+            </SidebarGroup>
+          </SidebarNav>
+          {!moversPage && data && (
+            <SidebarNav
+              aria-label="Currency categories"
+              className="max-lg:hidden"
+            >
+              <CategoryGroup
+                f={f}
+                patch={patch}
+                options={categoryOptions}
+                favoriteCount={
+                  rows.filter((row) => favorites.includes(row.id)).length
+                }
+              />
+            </SidebarNav>
+          )}
+          {data && (
+            <Freshness hour={data.hour} now={now} delayNotice={delayNotice} />
+          )}
+        </PageSidebar>
+        <PageMain>
+          {query.isError ? (
+            <EmptyState>
+              <CircleHelp />
+              <EmptyStateTitle>
+                The market is temporarily unavailable.
+              </EmptyStateTitle>
+              <EmptyStateText>
+                Your filters and favorites are safe. Try loading the data again.
+              </EmptyStateText>
+              <EmptyAction onClick={() => void query.refetch()}>
+                Retry
+              </EmptyAction>
+            </EmptyState>
+          ) : query.isPending ? (
+            <div className="grid gap-3 mono-label text-ink-muted" role="status">
+              <span className="flex items-center gap-2">
+                <StatusDot /> Reading the market…
+              </span>
+              <Skeleton className="h-12" />
+              <Skeleton className="h-12" />
+              <Skeleton className="h-12" />
+            </div>
+          ) : !data ? (
+            <EmptyState>
+              <Gem />
+              <EmptyStateTitle>No exchange data yet.</EmptyStateTitle>
+              <EmptyStateText>
+                No completed exchange hours have been imported for this league
+                yet.
+              </EmptyStateText>
+              <Note>
+                Choose another league or return after collection begins.
+              </Note>
+            </EmptyState>
+          ) : moversPage ? (
+            <MoversSection
               f={f}
               patch={patch}
-              options={categoryOptions}
-              hour={data.hour}
-              now={now}
-              favoriteCount={
-                rows.filter((row) => favorites.includes(row.id)).length
+              status={
+                moverQuery.isError
+                  ? "error"
+                  : moverQuery.isPending || moverQuery.data?.hour !== data.hour
+                    ? "loading"
+                    : "ready"
               }
-              delayNotice={delayNotice}
+              hasComparison={moverQuery.data?.hasComparison ?? false}
+              rising={rising}
+              falling={falling}
+              change={moverChange}
+              value={value}
+              displayQuote={displayQuote}
+              quoteIndex={quoteIndex}
+              retry={() => void moverQuery.refetch()}
             />
-            <div className="min-w-0">
+          ) : (
+            <div className="grid gap-4">
+              <CategoryPicker f={f} patch={patch} options={categoryOptions} />
               <CurrencyTable
                 f={f}
                 patch={patch}
@@ -299,23 +338,20 @@ export function EconomyPage({
                 openItem={openItem}
               />
             </div>
-          </Panel>
-        </div>
-      )}
+          )}
 
-      <Note
-        rule="top"
-        className="-mx-[var(--shell-gutter)] px-[var(--shell-gutter)] [&_a]:text-brand-ink [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-4 [&>svg]:text-brand"
-      >
-        <CircleHelp size={15} />
-        <span>
-          Prices reflect completed exchange trades, not live offers. Thin
-          markets can be volatile.{" "}
-          <Link to="/methodology" search={f}>
-            Read the methodology.
-          </Link>
-        </span>
-      </Note>
+          <Note className="mt-10 border-t border-rule pt-6 [&_a]:text-brand-ink [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-4 [&>svg]:text-brand">
+            <CircleHelp size={15} />
+            <span>
+              Prices reflect completed exchange trades, not live offers. Thin
+              markets can be volatile.{" "}
+              <Link to="/methodology" search={f}>
+                Read the methodology.
+              </Link>
+            </span>
+          </Note>
+        </PageMain>
+      </PageColumns>
     </>
   )
 }

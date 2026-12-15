@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { effectIncreaseParts } from "../src/lib/gem-display"
+import type { GemHeaders, GemReference } from "./gems"
+import { effectIncreaseParts, reservesSpirit } from "../src/lib/gem-display"
 
 function display(baseline: string[], current: string) {
   return effectIncreaseParts(baseline, current)
@@ -52,5 +53,34 @@ describe("effectIncreaseParts", () => {
         "Fires 4 Projectiles"
       )
     ).toBe("Fires 4 Projectiles")
+  })
+})
+
+describe("reservesSpirit", () => {
+  const gem = (skillId: string, support = false) =>
+    ({ skillId, support }) as GemReference
+  const headers = {
+    gems: {},
+    skills: {
+      HeraldOfAshPlayer: { 1: { spiritReservationFlat: 30 } },
+      FireballPlayer: { 1: { cost: { Mana: 10 } } },
+      SupportClarityPlayer: { 1: { spiritReservationFlat: 10 } },
+    },
+  } as unknown as GemHeaders
+
+  it("counts a skill that reserves Spirit at any level", () => {
+    expect(reservesSpirit(gem("HeraldOfAshPlayer"), headers)).toBe(true)
+    expect(reservesSpirit(gem("FireballPlayer"), headers)).toBe(false)
+  })
+
+  it("never counts a support, whose Spirit goes to another skill", () => {
+    expect(reservesSpirit(gem("SupportClarityPlayer", true), headers)).toBe(
+      false
+    )
+  })
+
+  it("is false without headers or a level table", () => {
+    expect(reservesSpirit(gem("HeraldOfAshPlayer"), undefined)).toBe(false)
+    expect(reservesSpirit(gem("Unknown"), headers)).toBe(false)
   })
 })

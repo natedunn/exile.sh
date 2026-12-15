@@ -61,7 +61,9 @@ for filename in ("act_str", "act_dex", "act_int", "sup_str", "sup_dex", "sup_int
         levels = {}
         for level, line in re.findall(r"^\t\t\[(\d+)\] = \{([^\n]*)\},?$", levels_block[1], re.M):
             entry = {}
-            for key in ("levelRequirement", "attackSpeedMultiplier", "baseMultiplier", "critChance", "manaMultiplier"):
+            # spiritReservationFlat: the Spirit a skill reserves while active;
+            # on a support, the Spirit it adds to the skill it supports.
+            for key in ("levelRequirement", "attackSpeedMultiplier", "baseMultiplier", "critChance", "manaMultiplier", "spiritReservationFlat"):
                 value = number(line, key)
                 if value is not None:
                     entry[key] = value

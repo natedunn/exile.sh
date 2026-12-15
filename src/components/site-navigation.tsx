@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react"
 import {
+  Box,
+  ChartLine,
   Gem,
   Menu,
-  Swords,
   Newspaper,
   Network,
-  Diamond,
-  Package,
   Settings,
+  Sword,
   UserRound,
   XIcon,
 } from "lucide-react"
@@ -54,10 +54,10 @@ export function SiteNavigation({ filters }: { filters: Filters }) {
   }, [])
   // Both presentations use the same destinations as the site grows.
   const destinations = [
-    { label: "Economy", to: "/economy", icon: Gem },
-    { label: "Build Bin", to: "/build-bin", icon: Swords },
-    { label: "Gems", to: "/gems", icon: Diamond },
-    { label: "Items", to: "/items", icon: Package },
+    { label: "Economy", to: "/economy", icon: ChartLine },
+    { label: "Build Bin", to: "/build-bin", icon: Box },
+    { label: "Gems", to: "/gems", icon: Gem },
+    { label: "Items", to: "/items", icon: Sword },
     { label: "Trees", to: "/trees", icon: Network },
     { label: "Patch Notes", to: "/patch-notes", icon: Newspaper },
   ] as const

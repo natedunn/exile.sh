@@ -523,7 +523,7 @@ export function BuildView({
             emblem beside a serif title over a mono meta line, the portrait
             dithered into the right of the frame, and the actions anchored
             to its bottom edge. */}
-        <PageHeading className="-mx-[var(--shell-gutter)] min-h-0 px-[var(--shell-gutter)] pb-6 max-lg:flex-wrap">
+        <PageHeading className="max-lg:flex-wrap">
           <div className="relative z-1 flex min-w-0 flex-1 items-center gap-6 max-sm:gap-4">
             {/* The class emblem under a dithered bronze glow. The glow is
                 used at its native 640px so the cells stay crisp; the
@@ -605,7 +605,9 @@ export function BuildView({
         </PageHeading>
         {/* A section strip runs under the masthead and sticks to the top of
             the viewport; the sections stack below at full width. */}
-        <div className="relative -mx-[var(--shell-gutter)] min-w-0">
+        {/* Sections run flush to the content column: the outer insets that
+            once reached a frame collapse to nothing. */}
+        <div className="relative min-w-0 [--shell-gutter:0px]">
           <SectionNav build={build} portrait={portrait} />
           <div className="min-w-0">
             <BuildSection id="equipment">

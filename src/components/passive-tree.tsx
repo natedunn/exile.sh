@@ -2540,6 +2540,7 @@ function PassiveAtlasExplorer({
                       }}
                     >
                       <SelectTrigger
+                        className="h-9"
                         aria-label="Show ascendancy"
                         optionLabels={[
                           "None",
@@ -2697,6 +2698,7 @@ function AscendancyTreeContent({
                 }}
               >
                 <SelectTrigger
+                  className="h-9"
                   aria-label="Ascendancy"
                   optionLabels={choices.map((choice) => choice.label)}
                 >

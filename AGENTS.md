@@ -15,7 +15,7 @@ Convex agent skills for common tasks can be installed by running
 ## UI components and styling
 
 Styling is Tailwind utilities plus the shared components in
-`src/components/ui`. The design tokens in `tokens.css` are the only
+`src/components/ui`. The design tokens in `src/styles.css` (its `@theme` blocks) are the only
 vocabulary: every colour, type size, radius, shadow, tracking and easing is a
 `@theme` entry there, and Tailwind's default palette, type scale and radii are
 cleared. Reach for `bg-surface`, `text-ink-muted`, `text-label`,

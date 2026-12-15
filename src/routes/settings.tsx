@@ -7,7 +7,6 @@ import {
 } from "@tanstack/react-router"
 import { useEffect } from "react"
 import { Bell, Bookmark, MonitorCog, UserRound } from "lucide-react"
-import { cn } from "cn"
 import { useAccount } from "@/lib/use-account"
 import {
   PageHeading,
@@ -15,8 +14,14 @@ import {
   PageMeta,
   PageTitle,
 } from "@/components/ui/page-heading"
-import { SubNavigation } from "@/components/ui/sub-navigation"
-import { navigationItem } from "@/components/ui/navigation-styles"
+import {
+  PageColumns,
+  PageMain,
+  PageSidebar,
+  SidebarGroup,
+  SidebarNav,
+  sidebarItem,
+} from "@/components/ui/page-layout"
 import { Button } from "@/components/ui/button"
 
 export const Route = createFileRoute("/settings")({
@@ -38,19 +43,16 @@ const groups = [
       {
         to: "/settings/profile",
         label: "Profile",
-        hint: "Username, avatar and sign-in",
         icon: UserRound,
       },
       {
         to: "/settings/saved",
         label: "Saved",
-        hint: "Watchlist and bookmarked bins",
         icon: Bookmark,
       },
       {
         to: "/settings/notifications",
         label: "Notifications",
-        hint: "New badges in the menu",
         icon: Bell,
       },
     ],
@@ -61,13 +63,11 @@ const groups = [
       {
         to: "/settings/display",
         label: "Display",
-        hint: "Items and passive trees",
         icon: MonitorCog,
       },
     ],
   },
 ] as const
-type SettingsPage = (typeof groups)[number]["pages"][number]
 
 /* Settings belong to members. Anyone signed out is sent to sign in, and
    comes back to the page they asked for. */
@@ -106,7 +106,7 @@ function SettingsLayout() {
     )
   return (
     <div className="flex flex-1 flex-col">
-      <PageHeading className="-mx-(--shell-gutter) min-h-0 px-(--shell-gutter) pt-12 pb-6 max-sm:pt-8">
+      <PageHeading>
         <PageHeadingCopy>
           <PageTitle>Settings</PageTitle>
           <PageMeta>
@@ -125,65 +125,33 @@ function SettingsLayout() {
           />
         )}
       </PageHeading>
-      {/* Below lg the sidebar folds into a row of links. */}
-      <div className="-mx-(--shell-gutter) overflow-x-auto border-b border-rule-strong px-(--shell-gutter) lg:hidden">
-        <SubNavigation aria-label="Settings">
-          {groups
-            .flatMap<SettingsPage>((group) => group.pages)
-            .map(({ to, label, icon: Icon }) => (
-              <Link
-                key={to}
-                to={to}
-                activeProps={{ "aria-current": "page" }}
-                className={cn(navigationItem, "max-sm:[&>svg]:hidden")}
-              >
-                <Icon aria-hidden="true" />
-                {label}
-              </Link>
-            ))}
-        </SubNavigation>
-      </div>
-      <div className="-mx-(--shell-gutter) grid min-w-0 flex-1 lg:grid-cols-[288px_minmax(0,1fr)]">
-        <aside className="border-r border-rule-strong max-lg:hidden">
-          <nav aria-label="Settings" className="sticky top-0 grid gap-8 py-8">
+      <PageColumns layout="sidebar">
+        <PageSidebar>
+          <SidebarNav aria-label="Settings">
             {groups.map((group) => (
-              <div key={group.label} className="grid gap-2">
-                <p className="px-(--shell-gutter) mono-label text-ink-faint">
-                  {group.label}
-                </p>
-                <ul className="grid">
-                  {group.pages.map(({ to, label, hint, icon: Icon }) => (
-                    <li key={to}>
-                      <Link
-                        to={to}
-                        activeProps={{ "aria-current": "page" }}
-                        className="group/link grid grid-cols-[20px_minmax(0,1fr)] items-start gap-x-3 px-(--shell-gutter) py-3 text-ink-muted no-underline transition-colors duration-120 hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_3px_0_0_var(--color-brand)]"
-                      >
-                        <Icon
-                          size={18}
-                          aria-hidden="true"
-                          className="mt-px group-aria-[current=page]/link:text-brand"
-                        />
-                        <span className="font-mono text-xs tracking-label-tight uppercase">
-                          {label}
-                        </span>
-                        <span className="col-start-2 mt-1 text-xs text-ink-faint">
-                          {hint}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <SidebarGroup key={group.label} label={group.label}>
+                {group.pages.map(({ to, label, icon: Icon }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      activeProps={{ "aria-current": "page" }}
+                      className={sidebarItem}
+                    >
+                      <Icon aria-hidden="true" />
+                      <span>{label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </SidebarGroup>
             ))}
-          </nav>
-        </aside>
-        <div className="min-w-0 px-(--shell-gutter) pt-8 pb-16">
-          <div className="grid max-w-240 gap-10">
+          </SidebarNav>
+        </PageSidebar>
+        <PageMain>
+          <div className="grid max-w-240 gap-12">
             <Outlet />
           </div>
-        </div>
-      </div>
+        </PageMain>
+      </PageColumns>
     </div>
   )
 }

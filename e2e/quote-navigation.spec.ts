@@ -31,7 +31,7 @@ for (const quote of ["Auto", "Chaos", "Exalted"] as const) {
       .click()
     await page.reload()
     await page
-      .getByRole("link", { name: "← Back to the economy", exact: true })
+      .getByRole("link", { name: "Back to the economy", exact: true })
       .click()
     await expect(picker).toContainText(quote)
     await expect(page).toHaveURL(/league=Standard/)

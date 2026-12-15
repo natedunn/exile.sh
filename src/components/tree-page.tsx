@@ -107,6 +107,7 @@ export function TreePage({ type }: { type: TreeType }) {
           }}
         >
           <SelectTrigger
+            className="h-9"
             aria-label="Tree version"
             optionLabels={TREE_VERSIONS.map((item) => item.label)}
           >
