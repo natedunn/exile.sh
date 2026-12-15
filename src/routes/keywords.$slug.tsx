@@ -14,6 +14,7 @@ import {
 } from "../../shared/keywords"
 import type { TreeNodeSource } from "../../shared/keywords"
 import { itemBySlug } from "../../shared/item-registry"
+import affinityData from "../../shared/affinity-modifiers.json"
 import { DEFAULT_TREE_VERSION } from "../../shared/tree-versions"
 import { keywordIndex, loadGemKeywords } from "../lib/gem-keywords"
 import { getKeywordMeta } from "../lib/keyword-meta"
@@ -222,15 +223,37 @@ function KeywordDetailPage() {
     atlasTreeQuery.data,
   ])
 
-  const totalConnections = connections
-    ? connections.gems.length +
-      connections.uniques.length +
-      connections.bases.length +
-      connections.passives.length +
-      connections.atlasNodes.length +
-      connections.modifiers.length +
-      connections.augments.length
-    : 0
+  const isAffinityModifier = (entry?.key ?? meta.key) === "AffinityModifier"
+  const affinityTiers = useMemo(() => {
+    if (!isAffinityModifier) return []
+    const tiers = [
+      { id: "affinity-lesser", tier: "lesser", label: "Lesser Affinities" },
+      {
+        id: "affinity-moderate",
+        tier: "moderate",
+        label: "Moderate Affinities",
+      },
+      { id: "affinity-greater", tier: "greater", label: "Greater Affinities" },
+    ] as const
+    return tiers
+      .map((group) => ({
+        ...group,
+        items: affinityData.modifiers.filter((mod) => mod.tier === group.tier),
+      }))
+      .filter((group) => group.items.length > 0)
+  }, [isAffinityModifier])
+  const affinityCount = isAffinityModifier ? affinityData.modifiers.length : 0
+
+  const totalConnections =
+    (connections
+      ? connections.gems.length +
+        connections.uniques.length +
+        connections.bases.length +
+        connections.passives.length +
+        connections.atlasNodes.length +
+        connections.modifiers.length +
+        connections.augments.length
+      : 0) + affinityCount
 
   const loadingSources =
     gemsQuery.isPending ||
@@ -239,25 +262,32 @@ function KeywordDetailPage() {
     passiveTreeQuery.isPending ||
     atlasTreeQuery.isPending
 
-  const summaryParts = connections
-    ? [
-        connections.gems.length > 0 &&
-          `${connections.gems.length} ${connections.gems.length === 1 ? "gem" : "gems"}`,
-        connections.uniques.length > 0 &&
-          `${connections.uniques.length} ${connections.uniques.length === 1 ? "unique" : "uniques"}`,
-        connections.passives.length > 0 &&
-          `${connections.passives.length} ${connections.passives.length === 1 ? "passive" : "passives"}`,
-        connections.atlasNodes.length > 0 &&
-          `${connections.atlasNodes.length} atlas`,
-        connections.modifiers.length > 0 &&
-          `${connections.modifiers.length} ${connections.modifiers.length === 1 ? "modifier" : "modifiers"}`,
-        connections.augments.length > 0 &&
-          `${connections.augments.length} ${connections.augments.length === 1 ? "augment" : "augments"}`,
-      ].filter((part): part is string => Boolean(part))
-    : []
+  const summaryParts = [
+    ...(affinityCount > 0 ? [`${affinityCount} affinities`] : []),
+    ...(connections
+      ? [
+          connections.gems.length > 0 &&
+            `${connections.gems.length} ${connections.gems.length === 1 ? "gem" : "gems"}`,
+          connections.uniques.length > 0 &&
+            `${connections.uniques.length} ${connections.uniques.length === 1 ? "unique" : "uniques"}`,
+          connections.passives.length > 0 &&
+            `${connections.passives.length} ${connections.passives.length === 1 ? "passive" : "passives"}`,
+          connections.atlasNodes.length > 0 &&
+            `${connections.atlasNodes.length} atlas`,
+          connections.modifiers.length > 0 &&
+            `${connections.modifiers.length} ${connections.modifiers.length === 1 ? "modifier" : "modifiers"}`,
+          connections.augments.length > 0 &&
+            `${connections.augments.length} ${connections.augments.length === 1 ? "augment" : "augments"}`,
+        ].filter((part): part is string => Boolean(part))
+      : []),
+  ]
 
   const contentSections = [
     { id: "keyword-definition", label: "Definition" },
+    ...affinityTiers.map((group) => ({
+      id: group.id,
+      label: `${group.label} (${group.items.length})`,
+    })),
     ...(connections && connections.gems.length > 0
       ? [{ id: "keyword-gems", label: `Gems (${connections.gems.length})` }]
       : []),
@@ -395,6 +425,74 @@ function KeywordDetailPage() {
                     )}
                   </div>
                 </Section>
+
+                {affinityTiers.map((group, groupIndex) => (
+                  <Section
+                    key={group.id}
+                    id={group.id}
+                    aria-labelledby={`${group.id}-title`}
+                  >
+                    <SectionHeader>
+                      <SectionTitle id={`${group.id}-title`}>
+                        {group.label}
+                        <SectionCount>{group.items.length}</SectionCount>
+                      </SectionTitle>
+                    </SectionHeader>
+                    {groupIndex === 0 && (
+                      <Note className="mb-6">
+                        PoE2 {affinityData.patch} Affinity modifiers sourced
+                        from{" "}
+                        <a
+                          href={affinityData.source}
+                          className="text-brand underline"
+                        >
+                          PoE2DB
+                        </a>{" "}
+                        until RePoE exports the Affinities table. Each numbered
+                        bonus activates once you equip that many items with a
+                        matching tag modifier.
+                      </Note>
+                    )}
+                    <ul className={framedGrid}>
+                      {group.items.map((mod) => (
+                        <li
+                          key={mod.name}
+                          className={cn(
+                            framedCell,
+                            "flex min-w-0 flex-col gap-2.5 px-4 py-3.5"
+                          )}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-sm font-medium text-ink">
+                              {mod.name}
+                            </span>
+                            {mod.tag && (
+                              <Badge variant="outline">{mod.tag}</Badge>
+                            )}
+                          </div>
+                          <ol className="space-y-1 text-xs leading-relaxed text-ink-muted">
+                            {mod.bonuses.map((bonus) => (
+                              <li
+                                key={bonus.threshold}
+                                className="flex items-baseline gap-2"
+                              >
+                                <span className="w-4 shrink-0 font-mono text-ink-faint">
+                                  {bonus.threshold}:
+                                </span>
+                                <span className="min-w-0 flex-1 text-ink">
+                                  <GemKeywordText
+                                    text={bonus.text}
+                                    excludeKey="AffinityModifier"
+                                  />
+                                </span>
+                              </li>
+                            ))}
+                          </ol>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                ))}
 
                 {connections && connections.gems.length > 0 && (
                   <Section id="keyword-gems" aria-labelledby="keyword-gems-title">
