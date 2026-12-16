@@ -65,11 +65,14 @@ export function GrantedSkillDetails({
   name,
   line,
   reference,
+  page = reference?.gameId ? reference : undefined,
   catalogue,
 }: {
   name: string
   line: string
   reference?: GemReference
+  /** The published gem to link to; omitted when none exists. */
+  page?: GemReference
   catalogue?: GemCatalogue
 }) {
   const level =
@@ -89,11 +92,11 @@ export function GrantedSkillDetails({
           support: false,
         }}
       />
-      {reference && catalogue && (
+      {page && catalogue && (
         <div className="mt-3 border-t border-rule pt-2.5">
           <Link
             to="/gems/$gem"
-            params={{ gem: gemSlug(catalogue, reference) }}
+            params={{ gem: gemSlug(catalogue, page) }}
             search={{
               ...defaultGemSearch,
               gemLevel: undefined,

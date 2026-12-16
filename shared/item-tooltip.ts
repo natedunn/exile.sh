@@ -68,3 +68,13 @@ export function grantedSkillName(text: string) {
     .trim()
     .match(/^Grants Skill:\s*(?:Level\s+(?:\d+|\([\d-]+\))\s+)?(\S.*)$/i)?.[1]
 }
+
+/** The skill a trigger line names: "Trigger Spark Skill on killing…",
+ * "Trigger Decompose every 1.2 metres travelled". Only a capitalised name
+ * counts, so "Trigger skills refund…" names none. */
+export function triggeredSkillName(text: string) {
+  return text
+    .replace(/\{[^}]*\}/g, "")
+    .trim()
+    .match(/^Trigger ([A-Z][^,]*?) (?:Skill\b|every\b)/)?.[1]
+}

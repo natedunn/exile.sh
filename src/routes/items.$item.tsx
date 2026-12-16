@@ -57,10 +57,11 @@ import {
   PopoverTrigger,
 } from "../components/ui/popover"
 import { ItemModifierPool } from "../components/item-modifier-pool"
+import { GemKeywordProvider } from "../components/gem-keyword-text"
 import {
-  GemKeywordProvider,
-  GemKeywordText,
-} from "../components/gem-keyword-text"
+  ReferenceLine,
+  SkillSourceProvider,
+} from "../components/reference-tooltip"
 import { TooltipPinScope } from "../components/tooltip-pins"
 import { uniqueStatRows } from "../../shared/unique-stats"
 
@@ -179,208 +180,209 @@ function ItemDetailPage() {
   return (
     <TooltipPinScope resetKey={`item:${slug}`} maxPinnedTooltips={1}>
       <div className="flex min-w-0 flex-1 flex-col">
-      <PageHeading>
-        <div className="flex min-w-0 items-center gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
-          {image && (
-            <ReferenceArt src={image} unique={meta.kind === "unique"} />
-          )}
-          <PageHeadingCopy className="max-w-3xl">
-            <PageTitle className={titleTone}>{name}</PageTitle>
-            {item && (
-              <PageMeta>
-                <span>
-                  <strong>{item.itemClass}</strong>
-                </span>
-                <span>
-                  {item.kind === "unique" ? item.baseName : formLabel(item)}
-                </span>
-                {base && <span>Drop level {base.dropLevel}</span>}
-              </PageMeta>
+        <PageHeading>
+          <div className="flex min-w-0 items-center gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+            {image && (
+              <ReferenceArt src={image} unique={meta.kind === "unique"} />
             )}
-          </PageHeadingCopy>
-        </div>
-        <PageActions>
-          <BookmarkButton
-            bookmarked={favorites.includes(slug)}
-            onClick={() => toggleFavorite(slug)}
-          />
-        </PageActions>
-      </PageHeading>
-      {catalogue.isError ? (
-        <Note className="mt-6" role="alert">
-          Item references could not be loaded.{" "}
-          <Button
-            variant="link"
-            size="bare"
-            onClick={() => void catalogue.refetch()}
-          >
-            Try again
-          </Button>
-        </Note>
-      ) : catalogue.isPending ? (
-        <p className="py-8 text-sm text-ink-muted" role="status">
-          Loading item…
-        </p>
-      ) : !item ? (
-        <EmptyState frame="dashed" className="mt-8">
-          Item not found.{" "}
-          <Link
-            to="/items"
-            search={listSearch}
-            className="text-brand underline"
-          >
-            Browse items
-          </Link>
-        </EmptyState>
-      ) : (
-        <PageColumns layout="sidebar">
-          <PageSidebar>
-            <PageBack placement="sidebar" to="/items" search={listSearch}>
-              All items
-            </PageBack>
-            <PageContents
-              items={[
-                ...(item.kind === "unique" ||
-                (base ?? item).implicits.length > 0
-                  ? [
-                      {
-                        id: "item-modifiers",
-                        label:
-                          item.kind === "unique" ? "Modifiers" : "Implicits",
-                      },
-                    ]
-                  : []),
-                { id: "item-stats", label: "Stats" },
-                ...(base
-                  ? [
-                      {
-                        id: "modifier-pool",
-                        label:
-                          item.kind === "unique"
-                            ? "Corruption & augments"
-                            : "Modifier pool",
-                      },
-                    ]
-                  : []),
-              ]}
+            <PageHeadingCopy className="max-w-3xl">
+              <PageTitle className={titleTone}>{name}</PageTitle>
+              {item && (
+                <PageMeta>
+                  <span>
+                    <strong>{item.itemClass}</strong>
+                  </span>
+                  <span>
+                    {item.kind === "unique" ? item.baseName : formLabel(item)}
+                  </span>
+                  {base && <span>Drop level {base.dropLevel}</span>}
+                </PageMeta>
+              )}
+            </PageHeadingCopy>
+          </div>
+          <PageActions>
+            <BookmarkButton
+              bookmarked={favorites.includes(slug)}
+              onClick={() => toggleFavorite(slug)}
             />
-          </PageSidebar>
-          <PageMain>
-            {item.kind === "unique" && item.provisional && (
-              <div className="mb-6">
-                {item.provisional.source === "repoe" ? (
+          </PageActions>
+        </PageHeading>
+        {catalogue.isError ? (
+          <Note className="mt-6" role="alert">
+            Item references could not be loaded.{" "}
+            <Button
+              variant="link"
+              size="bare"
+              onClick={() => void catalogue.refetch()}
+            >
+              Try again
+            </Button>
+          </Note>
+        ) : catalogue.isPending ? (
+          <p className="py-8 text-sm text-ink-muted" role="status">
+            Loading item…
+          </p>
+        ) : !item ? (
+          <EmptyState frame="dashed" className="mt-8">
+            Item not found.{" "}
+            <Link
+              to="/items"
+              search={listSearch}
+              className="text-brand underline"
+            >
+              Browse items
+            </Link>
+          </EmptyState>
+        ) : (
+          <PageColumns layout="sidebar">
+            <PageSidebar>
+              <PageBack placement="sidebar" to="/items" search={listSearch}>
+                All items
+              </PageBack>
+              <PageContents
+                items={[
+                  ...(item.kind === "unique" ||
+                  (base ?? item).implicits.length > 0
+                    ? [
+                        {
+                          id: "item-modifiers",
+                          label:
+                            item.kind === "unique" ? "Modifiers" : "Implicits",
+                        },
+                      ]
+                    : []),
+                  { id: "item-stats", label: "Stats" },
+                  ...(base
+                    ? [
+                        {
+                          id: "modifier-pool",
+                          label:
+                            item.kind === "unique"
+                              ? "Corruption & augments"
+                              : "Modifier pool",
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            </PageSidebar>
+            <PageMain>
+              {item.kind === "unique" && item.provisional && (
+                <div className="mb-6">
+                  {item.provisional.source === "repoe" ? (
+                    <Note>
+                      Early 1.0 unique from game files (RePoE) — modifiers are
+                      randomized or pending discovery while Path of Building and
+                      PoE2DB catch up. Stats will populate automatically once
+                      verified.
+                    </Note>
+                  ) : (
+                    <Note>
+                      Early 1.0 unique data sourced from{" "}
+                      <a
+                        href="https://poe2db.tw/us/Unique_item"
+                        className="text-brand underline"
+                      >
+                        PoE2DB
+                      </a>{" "}
+                      while Path of Building catches up. Roll ranges and
+                      variants will be verified once Path of Building adds this
+                      item.
+                    </Note>
+                  )}
+                </div>
+              )}
+              {item.kind === "base" && item.itemClass === "Coin" && (
+                <div className="mb-6">
                   <Note>
-                    Early 1.0 unique from game files (RePoE) — modifiers are
-                    randomized or pending discovery while Path of Building and
-                    PoE2DB catch up. Stats will populate automatically once
-                    verified.
+                    Prospero&apos;s Coins are unlocked by the Assassin&apos;s{" "}
+                    <strong className="font-medium text-ink">
+                      Prospero&apos;s Blade
+                    </strong>{" "}
+                    ascendancy passive. You can equip up to 2 Prospero&apos;s
+                    Coins.
                   </Note>
-                ) : (
-                  <Note>
-                    Early 1.0 unique data sourced from{" "}
+                </div>
+              )}
+              {item.kind === "unique" ? (
+                <UniqueModifiers
+                  item={item}
+                  variant={search.variant ?? 0}
+                  onVariant={(variant) => patch({ variant })}
+                />
+              ) : (
+                // A base with no implicit shows no implicit section at all.
+                (base ?? item).implicits.length > 0 && (
+                  <BaseImplicits item={base ?? item} />
+                )
+              )}
+              <BaseLedger
+                item={item}
+                base={base}
+                original={original !== base ? original : undefined}
+                modifiers={uniqueTexts}
+                uniques={uniquesOnBase}
+                formSwitch={
+                  base &&
+                  forms.length > 1 && (
+                    <BaseFormSwitch
+                      forms={forms}
+                      selected={base}
+                      onSelect={
+                        item.kind === "unique"
+                          ? (baseForm) => patch({ baseForm })
+                          : undefined
+                      }
+                    />
+                  )
+                }
+              />
+              {base && (
+                <ItemModifierPool
+                  key={base.slug}
+                  base={base}
+                  unique={item.kind === "unique"}
+                />
+              )}
+              <p className="mt-10 border-t border-rule pt-6 text-xs leading-relaxed text-ink-muted">
+                Game data and artwork © Grinding Gear Games. References:{" "}
+                <a
+                  href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
+                  className="text-brand underline"
+                >
+                  Path of Building
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://repoe-fork.github.io/poe2/"
+                  className="text-brand underline"
+                >
+                  RePoE
+                </a>
+                .{" "}
+                <a
+                  href={dataAssetUrl("/items/v1/source.json")}
+                  className="text-brand underline"
+                >
+                  Snapshot sources and coverage
+                </a>
+                .
+                {item.kind === "unique" && item.runeforging && (
+                  <>
+                    {" "}
                     <a
-                      href="https://poe2db.tw/us/Unique_item"
+                      href={item.runeforging.source}
                       className="text-brand underline"
                     >
-                      PoE2DB
+                      Runeforging recipe source
                     </a>{" "}
-                    while Path of Building catches up. Roll ranges and variants
-                    will be verified once Path of Building adds this item.
-                  </Note>
+                    ({item.runeforging.sourceVersion}).
+                  </>
                 )}
-              </div>
-            )}
-            {item.kind === "base" && item.itemClass === "Coin" && (
-              <div className="mb-6">
-                <Note>
-                  Prospero&apos;s Coins are unlocked by the Assassin&apos;s{" "}
-                  <strong className="font-medium text-ink">
-                    Prospero&apos;s Blade
-                  </strong>{" "}
-                  ascendancy passive. You can equip up to 2 Prospero&apos;s
-                  Coins.
-                </Note>
-              </div>
-            )}
-            {item.kind === "unique" ? (
-              <UniqueModifiers
-                item={item}
-                variant={search.variant ?? 0}
-                onVariant={(variant) => patch({ variant })}
-              />
-            ) : (
-              // A base with no implicit shows no implicit section at all.
-              (base ?? item).implicits.length > 0 && (
-                <BaseImplicits item={base ?? item} />
-              )
-            )}
-            <BaseLedger
-              item={item}
-              base={base}
-              original={original !== base ? original : undefined}
-              modifiers={uniqueTexts}
-              uniques={uniquesOnBase}
-              formSwitch={
-                base &&
-                forms.length > 1 && (
-                  <BaseFormSwitch
-                    forms={forms}
-                    selected={base}
-                    onSelect={
-                      item.kind === "unique"
-                        ? (baseForm) => patch({ baseForm })
-                        : undefined
-                    }
-                  />
-                )
-              }
-            />
-            {base && (
-              <ItemModifierPool
-                key={base.slug}
-                base={base}
-                unique={item.kind === "unique"}
-              />
-            )}
-            <p className="mt-10 border-t border-rule pt-6 text-xs leading-relaxed text-ink-muted">
-              Game data and artwork © Grinding Gear Games. References:{" "}
-              <a
-                href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
-                className="text-brand underline"
-              >
-                Path of Building
-              </a>{" "}
-              and{" "}
-              <a
-                href="https://repoe-fork.github.io/poe2/"
-                className="text-brand underline"
-              >
-                RePoE
-              </a>
-              .{" "}
-              <a
-                href={dataAssetUrl("/items/v1/source.json")}
-                className="text-brand underline"
-              >
-                Snapshot sources and coverage
-              </a>
-              .
-              {item.kind === "unique" && item.runeforging && (
-                <>
-                  {" "}
-                  <a
-                    href={item.runeforging.source}
-                    className="text-brand underline"
-                  >
-                    Runeforging recipe source
-                  </a>{" "}
-                  ({item.runeforging.sourceVersion}).
-                </>
-              )}
-            </p>
-          </PageMain>
-        </PageColumns>
-      )}
+              </p>
+            </PageMain>
+          </PageColumns>
+        )}
       </div>
     </TooltipPinScope>
   )
@@ -423,75 +425,77 @@ function UniqueModifiers({
   const explicits = item.complex ? effects : effects.slice(item.implicitCount)
   return (
     <GemKeywordProvider>
-      <Section id="item-modifiers" aria-labelledby="item-modifiers-title">
-        <SectionHeader>
-          <SectionTitle id="item-modifiers-title">Modifiers</SectionTitle>
-        </SectionHeader>
-        {item.variants.length > 1 && !item.complex && (
-          <div className="mb-6 max-w-sm">
-            <ReferenceSelect
-              id="unique-variant"
-              label="Variant"
-              value={String(selected)}
-              options={item.variants.map((option) => ({
-                value: String(option.id),
-                label: option.name,
-              }))}
-              onChange={(value) => onVariant(Number(value))}
-            />
+      <SkillSourceProvider value={item}>
+        <Section id="item-modifiers" aria-labelledby="item-modifiers-title">
+          <SectionHeader>
+            <SectionTitle id="item-modifiers-title">Modifiers</SectionTitle>
+          </SectionHeader>
+          {item.variants.length > 1 && !item.complex && (
+            <div className="mb-6 max-w-sm">
+              <ReferenceSelect
+                id="unique-variant"
+                label="Variant"
+                value={String(selected)}
+                options={item.variants.map((option) => ({
+                  value: String(option.id),
+                  label: option.name,
+                }))}
+                onChange={(value) => onVariant(Number(value))}
+              />
+            </div>
+          )}
+          <div data-testid="unique-modifiers">
+            {implicits.length > 0 && (
+              <ul
+                className={`${modifierList} mb-5 border-b border-rule pb-5 text-ink`}
+              >
+                {implicits.map((mod, index) => (
+                  <li key={`${mod.text}-${index}`}>
+                    <ReferenceLine text={mod.text} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {explicits.length === 0 ? (
+              <p className="text-sm text-ink-muted">
+                {item.provisional?.source === "repoe"
+                  ? "Modifiers are randomized or pending discovery for this Early 1.0 unique."
+                  : "No explicit modifiers. See the item details for sockets."}
+              </p>
+            ) : (
+              <ul className={`${modifierList} text-ink`}>
+                {explicits.map((mod, index) => (
+                  <li
+                    key={`${mod.text}-${index}`}
+                    className="whitespace-pre-line"
+                  >
+                    <ReferenceLine text={mod.text} />
+                    {item.complex && mod.variants.length > 0 && (
+                      <span className="mt-0.5 block mono-label font-normal text-ink-muted">
+                        {mod.variants
+                          .map(
+                            (id) =>
+                              item.variants.find((option) => option.id === id)
+                                ?.name
+                          )
+                          .filter(Boolean)
+                          .join(" / ") || "Conditional variant"}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {item.complex && (
+              <Note className="mt-6">
+                This unique has multiple variable modifier sets. The label under
+                each modifier names its variants; they are alternatives, not one
+                combined item.
+              </Note>
+            )}
           </div>
-        )}
-        <div data-testid="unique-modifiers">
-          {implicits.length > 0 && (
-            <ul
-              className={`${modifierList} mb-5 border-b border-rule pb-5 text-ink`}
-            >
-              {implicits.map((mod, index) => (
-                <li key={`${mod.text}-${index}`}>
-                  <GemKeywordText text={mod.text} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {explicits.length === 0 ? (
-            <p className="text-sm text-ink-muted">
-              {item.provisional?.source === "repoe"
-                ? "Modifiers are randomized or pending discovery for this Early 1.0 unique."
-                : "No explicit modifiers. See the item details for sockets."}
-            </p>
-          ) : (
-            <ul className={`${modifierList} text-ink`}>
-              {explicits.map((mod, index) => (
-                <li
-                  key={`${mod.text}-${index}`}
-                  className="whitespace-pre-line"
-                >
-                  <GemKeywordText text={mod.text} />
-                  {item.complex && mod.variants.length > 0 && (
-                    <span className="mt-0.5 block mono-label font-normal text-ink-muted">
-                      {mod.variants
-                        .map(
-                          (id) =>
-                            item.variants.find((option) => option.id === id)
-                              ?.name
-                        )
-                        .filter(Boolean)
-                        .join(" / ") || "Conditional variant"}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          {item.complex && (
-            <Note className="mt-6">
-              This unique has multiple variable modifier sets. The label under
-              each modifier names its variants; they are alternatives, not one
-              combined item.
-            </Note>
-          )}
-        </div>
-      </Section>
+        </Section>
+      </SkillSourceProvider>
     </GemKeywordProvider>
   )
 }
@@ -499,20 +503,22 @@ function UniqueModifiers({
 function BaseImplicits({ item }: { item: BaseReference }) {
   return (
     <GemKeywordProvider>
-      <Section id="item-modifiers" aria-labelledby="item-implicits-title">
-        <SectionHeader>
-          <SectionTitle id="item-implicits-title">Implicits</SectionTitle>
-        </SectionHeader>
-        <div>
-          <ul className={`${modifierList} text-ink`}>
-            {item.implicits.map((text, index) => (
-              <li key={index} className="whitespace-pre-line">
-                <GemKeywordText text={text} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
+      <SkillSourceProvider value={item}>
+        <Section id="item-modifiers" aria-labelledby="item-implicits-title">
+          <SectionHeader>
+            <SectionTitle id="item-implicits-title">Implicits</SectionTitle>
+          </SectionHeader>
+          <div>
+            <ul className={`${modifierList} text-ink`}>
+              {item.implicits.map((text, index) => (
+                <li key={index} className="whitespace-pre-line">
+                  <ReferenceLine text={text} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      </SkillSourceProvider>
     </GemKeywordProvider>
   )
 }

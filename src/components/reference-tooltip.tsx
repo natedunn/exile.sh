@@ -1,11 +1,14 @@
+import { createContext, useContext } from "react"
 import type { ReactNode } from "react"
 import { Popover, PopoverTrigger } from "./ui/popover"
 import { InspectionTooltipContent } from "./tooltip-pins"
 import { useInspectionTooltip } from "./use-inspection-tooltip"
 import { PassiveNodeImage } from "./passive-node-image"
 import { useGemCatalogue } from "../lib/use-gem-catalogue"
-import { findNamedGem } from "../../shared/gems"
-import { grantedSkillName } from "../../shared/item-tooltip"
+import { findGrantedSkill, grantedSkillPage } from "../../shared/gems"
+import type { SkillSource } from "../../shared/gems"
+import { grantedSkillName, triggeredSkillName } from "../../shared/item-tooltip"
+import { GemKeywordText } from "./gem-keyword-text"
 import {
   allocatedNodeName,
   AnointedNodeDetails,
@@ -53,7 +56,7 @@ export function ReferenceTooltip({
         )
       )}
       <span className="min-w-0">
-        {label.slice(0, label.lastIndexOf(name))}
+        <GemKeywordText text={label.slice(0, label.lastIndexOf(name))} />
         <PopoverTrigger
           {...inspection.triggerProps}
           render={<span />}
@@ -63,7 +66,9 @@ export function ReferenceTooltip({
         >
           {name}
         </PopoverTrigger>
-        {label.slice(label.lastIndexOf(name) + name.length)}
+        <GemKeywordText
+          text={label.slice(label.lastIndexOf(name) + name.length)}
+        />
       </span>
       <InspectionTooltipContent
         data-tooltip-kind={passive ? "passive" : "skill"}
@@ -87,23 +92,37 @@ export function ReferenceTooltip({
   )
 }
 
-/** A "Grants Skill" line whose skill name opens the gem's details. */
+const SkillSourceContext = createContext<SkillSource | undefined>(undefined)
+
+/** Names the item whose lines are shown, so a skill name several skills
+ * share (Lightning Bolt, Parry) resolves to the one that item grants. */
+export const SkillSourceProvider = SkillSourceContext.Provider
+
+/** A line naming a skill: "Grants Skill: …" shows the skill with its art,
+ * "Trigger … Skill on …" underlines the name inline. The name opens the
+ * skill's details and links to its gem page. A trigger line whose skill
+ * does not resolve stays plain text rather than promising details. */
 export function SkillReference({ line }: { line: string }) {
-  const skill = grantedSkillName(line)
+  const granted = grantedSkillName(line)
+  const skill = granted ?? triggeredSkillName(line)
+  const source = useContext(SkillSourceContext)
   const catalogue = useGemCatalogue(Boolean(skill))
-  if (!skill) return <span>{line}</span>
-  const reference = findNamedGem(catalogue.data, skill)
+  if (!skill) return <GemKeywordText text={line} />
+  const reference = findGrantedSkill(catalogue.data, skill, source)
+  if (!granted && !reference) return <GemKeywordText text={line} />
+  const page = grantedSkillPage(catalogue.data, skill, reference, source)
   return (
     <ReferenceTooltip
       label={line}
       name={skill}
-      image={reference?.image}
+      image={granted ? reference?.image : undefined}
       artworkLabel={`${skill} skill`}
     >
       <GrantedSkillDetails
         name={skill}
         line={line}
         reference={reference}
+        page={page}
         catalogue={catalogue.data}
       />
     </ReferenceTooltip>
@@ -135,9 +154,11 @@ export function hasReference(text: string) {
 }
 
 /** A modifier line: its skill or passive reference when it names one,
- * plain text otherwise. Use it wherever such a line is shown. */
+ * keyword-marked text otherwise. Use it wherever an item line is shown, so
+ * a granted skill never reads as a keyword ("Herald" in Herald of Ash). */
 export function ReferenceLine({ text }: { text: string }) {
-  if (grantedSkillName(text)) return <SkillReference line={text} />
+  if (grantedSkillName(text) || triggeredSkillName(text))
+    return <SkillReference line={text} />
   if (allocatedNodeName(text)) return <PassiveReference line={text} />
-  return <span>{text}</span>
+  return <GemKeywordText text={text} />
 }
