@@ -79,7 +79,7 @@ function PageMain({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="page-main"
       className={cn(
-        "min-w-0 group-data-[layout=aside]/columns:lg:col-start-1 group-data-[layout=aside]/columns:lg:row-start-1 group-data-[layout=sidebar]/columns:lg:col-start-2 group-data-[layout=sidebar-aside]/columns:lg:col-start-2 group-data-[layout=sidebar-aside]/columns:lg:row-start-2 group-data-[layout=sidebar-aside]/columns:xl:row-start-1",
+        "min-w-0 group-data-[layout=aside]/columns:lg:col-start-1 group-data-[layout=aside]/columns:lg:row-start-1 group-data-[layout=sidebar]/columns:lg:sticky group-data-[layout=sidebar]/columns:lg:top-8 group-data-[layout=sidebar]/columns:lg:col-start-2 group-data-[layout=sidebar-aside]/columns:lg:col-start-2 group-data-[layout=sidebar-aside]/columns:lg:row-start-2 group-data-[layout=sidebar-aside]/columns:xl:row-start-1",
         className
       )}
       {...props}
