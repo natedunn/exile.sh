@@ -4,6 +4,10 @@ import { useQueries } from "@tanstack/react-query"
 import type { GemCatalogue, GemReference } from "../../shared/gems"
 import { DEFAULT_TREE_VERSION, isTreeVersion } from "../../shared/tree-versions"
 import { PopoverTitle } from "./ui/popover"
+import { Link } from "@tanstack/react-router"
+import { ArrowRight } from "lucide-react"
+import { gemSlug } from "../../shared/gem-slug"
+import { defaultGemSearch } from "../routes/gems"
 import { GemTooltipContent } from "./skill-gems"
 import { PassiveNodeEffects } from "./passive-node-effects"
 import { PassiveNodeImage } from "./passive-node-image"
@@ -73,17 +77,37 @@ export function GrantedSkillDetails({
       .replace(/\{[^}]*\}/g, "")
       .match(/Grants Skill:\s*Level\s+(\d+)\s/i)?.[1] ?? ""
   return (
-    <GemTooltipContent
-      catalogue={catalogue}
-      gem={{
-        name,
-        skillId: reference?.skillId,
-        level,
-        quality: "0",
-        enabled: true,
-        support: false,
-      }}
-    />
+    <>
+      <GemTooltipContent
+        catalogue={catalogue}
+        gem={{
+          name,
+          skillId: reference?.skillId,
+          level,
+          quality: "0",
+          enabled: true,
+          support: false,
+        }}
+      />
+      {reference && catalogue && (
+        <div className="mt-3 border-t border-rule pt-2.5">
+          <Link
+            to="/gems/$gem"
+            params={{ gem: gemSlug(catalogue, reference) }}
+            search={{
+              ...defaultGemSearch,
+              gemLevel: undefined,
+              gemQuality: undefined,
+              advancedQuality: undefined,
+            }}
+            className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&_svg]:size-3.5"
+          >
+            View skill page
+            <ArrowRight />
+          </Link>
+        </div>
+      )}
+    </>
   )
 }
 
