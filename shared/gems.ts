@@ -122,6 +122,97 @@ export function findNamedGem(
   return alternate.length === 1 ? alternate[0] : undefined
 }
 
+/** The item a granted skill comes from, when known. */
+export type SkillSource = { name?: string; itemClass?: string }
+
+const compact = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "")
+
+function namedSkills(lookup: GemLookup, name: string) {
+  const named = (lookup.byName.get(name.toLowerCase()) ?? []).filter(
+    (ref) => !ref.support
+  )
+  if (named.length) return named
+  const skillIds = aliases[name.toLowerCase()] ?? []
+  return lookup.refs.filter(
+    (ref) => skillIds.includes(ref.skillId) && !ref.support
+  )
+}
+
+/* Several skills can share an item-granted name: a unique's own version
+ * (UniqueEarthboundTriggeredSpark), a weapon-specific one (ParrySword), the
+ * gem behind a reservation buff (WarBannerReservation) and its effect
+ * (WarBanner). Narrow by the item first, then by the published gem, then by
+ * the least specialised skill ID; anything still tied stays unresolved. */
+function pickGrantedSkill(
+  candidates: GemReference[],
+  name: string,
+  source?: SkillSource
+) {
+  const only = (refs: GemReference[]) => (refs.length === 1 ? refs[0] : null)
+  if (candidates.length <= 1) return candidates[0]
+  const itemName = source?.name ? compact(source.name) : ""
+  const byItem = itemName
+    ? only(candidates.filter((ref) => compact(ref.skillId).includes(itemName)))
+    : null
+  if (byItem) return byItem
+  const itemClass = source?.itemClass?.toLowerCase() ?? ""
+  const skill = compact(name)
+  const residue = (ref: GemReference) =>
+    compact(ref.skillId.replace(/Player$/, "")).replace(skill, "")
+  const byClass = itemClass
+    ? only(
+        candidates.filter((ref) => {
+          const rest = residue(ref)
+          const twoHand = rest.endsWith("twohand")
+          const kind = twoHand ? rest.slice(0, -"twohand".length) : rest
+          return (
+            kind &&
+            itemClass.includes(kind) &&
+            twoHand === itemClass.startsWith("two hand")
+          )
+        })
+      )
+    : null
+  if (byClass) return byClass
+  const published = candidates.filter((ref) => ref.gameId)
+  if (published.length === 1) return published[0]
+  const pool = (published.length ? published : candidates).filter(
+    (ref) => !/^Unique/.test(ref.skillId)
+  )
+  const shortest = Math.min(...pool.map((ref) => ref.skillId.length))
+  return (
+    only(pool.filter((ref) => ref.skillId.length === shortest)) ?? undefined
+  )
+}
+
+/** The skill an item line such as "Grants Skill: Herald of Ash" names. Unlike
+ * findNamedGem, a shared name is narrowed using the granting item. */
+export function findGrantedSkill(
+  catalogue: GemCatalogue | undefined,
+  name: string,
+  source?: SkillSource
+) {
+  if (!catalogue) return undefined
+  return pickGrantedSkill(namedSkills(gemLookup(catalogue), name), name, source)
+}
+
+/** The gem page for a granted skill: the skill itself when it is a published
+ * gem, otherwise the published gem of the same name (an item's own version
+ * of Withering Presence links to Withering Presence). */
+export function grantedSkillPage(
+  catalogue: GemCatalogue | undefined,
+  name: string,
+  reference: GemReference | undefined,
+  source?: SkillSource
+) {
+  if (!catalogue) return undefined
+  if (reference?.gameId) return reference
+  const published = namedSkills(gemLookup(catalogue), name).filter(
+    (ref) => ref.gameId
+  )
+  return pickGrantedSkill(published, name, source)
+}
+
 export type GemEffectLines = { lines: string[]; partial: boolean }
 export type GemEffects = {
   sets: Record<

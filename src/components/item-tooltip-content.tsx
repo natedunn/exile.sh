@@ -1,4 +1,8 @@
-import { hasReference, ReferenceLine } from "./reference-tooltip"
+import {
+  hasReference,
+  ReferenceLine,
+  SkillSourceProvider,
+} from "./reference-tooltip"
 import { useCopyItem } from "../lib/use-copy-item"
 import { groupItemAugments } from "../../shared/item-tooltip"
 import type { Augment } from "../../shared/item-tooltip"
@@ -8,6 +12,7 @@ import type {
   EquipmentItem,
 } from "../../shared/equipment"
 import { Gem } from "lucide-react"
+import { useMemo } from "react"
 import { Button } from "./ui/button"
 import { Kbd } from "./ui/kbd"
 import { PopoverTitle, PopoverDescription } from "./ui/popover"
@@ -47,6 +52,7 @@ export function ItemTooltipContent({
   const bonded = useBondedModifiers()
   const clipboard = useCopyItem(item.text)
   const augments = groupItemAugments(details)
+  const skillSource = useMemo(() => ({ name: details.name }), [details.name])
   const visible = (lines: ItemLine[]) =>
     lines.filter(
       (line) => bonded.enabled || !/^(?:\{[^}]*\})*Bonded:/i.test(line.text)
@@ -104,7 +110,7 @@ export function ItemTooltipContent({
     )
   }
   return (
-    <>
+    <SkillSourceProvider value={skillSource}>
       <header
         data-slot="equipment-card-header"
         className="border-b border-(--inspection-border) px-5.5 py-3.5 text-left data-[layout=centered]:px-12! data-[layout=centered]:text-center"
@@ -183,10 +189,7 @@ export function ItemTooltipContent({
                 (group) => !group.lines.length || visible(group.lines).length
               )
               .map((group, index) => (
-                <div
-                  className={augmentGroup}
-                  key={index}
-                >
+                <div className={augmentGroup} key={index}>
                   {!group.lines.length && augmentIcons(group.augments)}
                   {renderModifiers(
                     group.lines,
@@ -267,6 +270,6 @@ export function ItemTooltipContent({
           </footer>
         )}
       </div>
-    </>
+    </SkillSourceProvider>
   )
 }
