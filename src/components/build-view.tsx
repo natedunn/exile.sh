@@ -314,7 +314,7 @@ function SectionNav({
         >
           <a
             href="#"
-            className="group/identity relative isolate flex h-full w-max max-w-75 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-l border-rule pl-4 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus max-lg:max-w-55 max-sm:pl-3"
+            className="group/identity relative isolate flex h-full w-max max-w-75 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-x border-rule px-4 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus max-lg:max-w-55 max-sm:px-3"
             title="Back to top"
             aria-label="Go to top"
             onClick={(event) => {
@@ -355,8 +355,10 @@ function SectionNav({
                 Level {build.level} · {build.className}
               </span>
             </span>
+            {/* Native-size dither cells form the rising edge and texture
+                the bronze fill. */}
             <span
-              className="pointer-events-none absolute inset-0 z-1 flex [transform:translateY(100%)] items-center justify-center gap-2 bg-brand text-sm leading-[1.2] font-semibold text-paper transition-transform duration-220 ease-out group-hover/identity:[transform:translateY(0)] group-focus-visible/identity:[transform:translateY(0)] motion-reduce:transition-none max-sm:gap-0 [&>svg]:size-4.5 [&>svg]:shrink-0"
+              className="pointer-events-none absolute inset-0 z-1 flex [transform:translateY(calc(100%+48px))] items-center justify-center gap-2.5 bg-brand text-sm leading-[1.2] font-semibold text-paper transition-transform duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/identity:[transform:translateY(0)] group-focus-visible/identity:[transform:translateY(0)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-12 before:h-12 before:rotate-180 before:bg-brand before:[mask-image:var(--dither-fade-y)] before:[mask-size:auto] before:[mask-position:center] before:[mask-repeat:repeat-x] before:content-[''] after:pointer-events-none after:absolute after:inset-0 after:bg-scrim/20 after:[mask-image:var(--dither-fade-y)] after:[mask-size:auto] after:[mask-position:center] after:[mask-repeat:repeat-x] after:content-[''] motion-reduce:transition-none max-sm:gap-0 [&>*]:relative [&>*]:z-1 [&>svg]:size-4.5 [&>svg]:shrink-0"
               aria-hidden="true"
             >
               <ArrowUp />
