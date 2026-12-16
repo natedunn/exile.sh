@@ -12,6 +12,10 @@ import { CompatibleGems } from "../components/compatible-gems"
 import { EffectList } from "../components/effect-list"
 import { Section, SectionHeader, SectionTitle } from "../components/ui/section"
 import {
+  DescriptionBox,
+  DescriptionBoxText,
+} from "../components/ui/description-box"
+import {
   AsideSection,
   AsideTitle,
   PageAside,
@@ -670,18 +674,17 @@ function GemDetailPage() {
                 </SectionTitle>
               </SectionHeader>
               <TooltipProvider delay={0}>
-                <p
-                  data-slot="gem-description"
-                  className="max-w-3xl font-display text-xl leading-relaxed text-ink-soft"
-                >
-                  <GemKeywordText
-                    sourceSkillId={skillId}
-                    text={
-                      reference.description ||
-                      "Reference details are unavailable for this gem."
-                    }
-                  />
-                </p>
+                <DescriptionBox>
+                  <DescriptionBoxText data-slot="gem-description">
+                    <GemKeywordText
+                      sourceSkillId={skillId}
+                      text={
+                        reference.description ||
+                        "Reference details are unavailable for this gem."
+                      }
+                    />
+                  </DescriptionBoxText>
+                </DescriptionBox>
               </TooltipProvider>
             </Section>
             <Section id="gem-effects" aria-labelledby="gem-effects-title">
