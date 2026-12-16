@@ -157,17 +157,17 @@ export function CurrencyPage({
         </Note>
       )}
 
-      {query.isError ? (
-        <EmptyState className="mt-8">
-          <p>The market is temporarily unavailable.</p>
-          <EmptyAction onClick={() => void query.refetch()}>Retry</EmptyAction>
-        </EmptyState>
-      ) : query.isPending ? (
+      {query.isPending || (query.isFetching && !query.data) ? (
         <div className="grid gap-3 py-12" role="status">
           <span className="sr-only">Reading the market…</span>
           <Skeleton className="h-80" />
           <Skeleton className="h-12" />
         </div>
+      ) : query.isError ? (
+        <EmptyState className="mt-8">
+          <p>The market is temporarily unavailable.</p>
+          <EmptyAction onClick={() => void query.refetch()}>Retry</EmptyAction>
+        </EmptyState>
       ) : !id || !info ? (
         <EmptyState frame="dashed" className="mt-8">
           <p>No currency by that name.</p>
@@ -346,7 +346,28 @@ function PriceHistory({
   const query = useQuery(
     crpc.economy.itemHistory.queryOptions({ league, item: id, quote, days })
   )
-  const points = query.data?.points ?? []
+  // While a new league has ≤ 7 days of history, keep hourly resolution on
+  // 30D/90D instead of collapsing the whole league into a handful of daily dots.
+  const sparseDaily =
+    days > 7 &&
+    !query.isPending &&
+    !query.isError &&
+    query.data.points.length <= 7
+  const hourlyFallback = useQuery({
+    ...crpc.economy.itemHistory.queryOptions({
+      league,
+      item: id,
+      quote,
+      days: 7,
+    }),
+    enabled: sparseDaily,
+  })
+  const useHourly = days <= 7 || (sparseDaily && Boolean(hourlyFallback.data))
+  const points =
+    (useHourly && sparseDaily
+      ? hourlyFallback.data?.points
+      : query.data?.points) ?? []
+  const isDaily = !useHourly
   return (
     <Section id="currency-history" aria-labelledby="currency-history-title">
       <SectionHeader>
@@ -366,22 +387,22 @@ function PriceHistory({
         </SegmentedControl>
       </SectionHeader>
       <div className="-mx-3">
-        {query.isError ? (
+        {query.isPending || (query.isFetching && !query.data) ? (
+          <EmptyState size="chart" role="status">
+            Loading history…
+          </EmptyState>
+        ) : query.isError ? (
           <EmptyState size="chart">
             <p>History could not be loaded.</p>
             <EmptyAction onClick={() => void query.refetch()}>
               Retry
             </EmptyAction>
           </EmptyState>
-        ) : query.isPending ? (
-          <EmptyState size="chart" role="status">
-            Loading history…
-          </EmptyState>
         ) : (
           <Suspense
             fallback={<EmptyState size="chart">Loading chart…</EmptyState>}
           >
-            <MarketChart points={points} quote={quote} daily={days > 7} />
+            <MarketChart points={points} quote={quote} daily={isDaily} />
           </Suspense>
         )}
       </div>
@@ -392,9 +413,9 @@ function PriceHistory({
             className="font-mono text-label leading-[1.8] tracking-[0.02em] text-ink-faint"
           >
             {points.length
-              ? `${points.length} ${days > 7 ? "daily" : "hourly"} observations since ${utc(points[0][0])}`
+              ? `${points.length} ${isDaily ? "daily" : "hourly"} observations since ${utc(points[0][0])}`
               : "History appears as completed hours are collected."}{" "}
-            · Gaps are not interpolated.
+            · Quiet hours hold the last traded price.
           </p>
           <CollapsibleTrigger
             render={

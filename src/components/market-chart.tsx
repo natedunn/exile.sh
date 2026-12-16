@@ -26,19 +26,28 @@ export default function MarketChart({
   const byHour = new Map(points.map((p) => [p[0], p]))
   const first = points.at(0)?.[0],
     last = points.at(-1)?.[0]
+  const step = daily ? HOUR * 24 : HOUR
+  let lastPrice: number | null = null
   const data =
     first !== undefined && last !== undefined
       ? Array.from(
           {
-            length: Math.floor((last - first) / (daily ? HOUR * 24 : HOUR)) + 1,
+            length: Math.floor((last - first) / step) + 1,
           },
           (_, i) => {
-            const t = first + i * (daily ? HOUR * 24 : HOUR),
+            const t = first + i * step,
               p = byHour.get(t)
-            return { time: t, price: p?.[1] ?? null, volume: p?.[2] ?? null }
+            if (p) lastPrice = p[1]
+            return {
+              time: t,
+              price: p ? p[1] : lastPrice,
+              volume: p?.[2] ?? 0,
+            }
           }
         )
       : []
+  const intraday =
+    !daily && first !== undefined && last !== undefined && last - first <= HOUR * 36
   if (data.length === 0)
     return (
       <EmptyState size="chart">No completed trades in this range.</EmptyState>
@@ -48,7 +57,7 @@ export default function MarketChart({
       data-testid="chart-wrap"
       className="relative px-3"
       role="img"
-      aria-label={`${daily ? "Daily" : "Hourly"} price in ${quote}, with traded volume. ${points.length} observations. Missing hours are gaps.`}
+      aria-label={`${daily ? "Daily" : "Hourly"} price in ${quote}, with traded volume. ${points.length} observations. Quiet hours hold the last traded price.`}
     >
       <ResponsiveContainer width="100%" height={320}>
         <ComposedChart
@@ -97,11 +106,17 @@ export default function MarketChart({
           <XAxis
             dataKey="time"
             tickFormatter={(v: number) =>
-              new Date(v * 1000).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-                timeZone: "UTC",
-              })
+              intraday
+                ? new Date(v * 1000).toLocaleTimeString("en-GB", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: "UTC",
+                  })
+                : new Date(v * 1000).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    timeZone: "UTC",
+                  })
             }
             minTickGap={55}
             axisLine={false}
@@ -161,7 +176,7 @@ export default function MarketChart({
             stroke="none"
             fill="url(#price-dither)"
             fillOpacity={0.35}
-            connectNulls={false}
+            connectNulls
             isAnimationActive={false}
             tooltipType="none"
             legendType="none"
@@ -174,7 +189,7 @@ export default function MarketChart({
             stroke="var(--color-brand)"
             strokeWidth={2}
             dot={points.length < 4 ? { r: 3 } : false}
-            connectNulls={false}
+            connectNulls
             isAnimationActive={false}
           />
         </ComposedChart>

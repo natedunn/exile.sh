@@ -26,6 +26,80 @@ const siteTitle = "exile.sh — Tools for Path of Exile 2"
 const siteDescription =
   "A collection of tools for Path of Exile 2. Explore passive trees, share builds, follow patch notes, and track the economy."
 
+function isStaleChunkError(error: unknown) {
+  const message =
+    error instanceof Error ? error.message : String(error ?? "")
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError/i.test(
+    message
+  )
+}
+
+function reloadOnceForStaleChunk() {
+  if (typeof window === "undefined") return false
+  const key = `exile-chunk-reload:${window.location.pathname}`
+  try {
+    if (sessionStorage.getItem(key)) return false
+    sessionStorage.setItem(key, "1")
+  } catch {
+    return false
+  }
+  window.location.reload()
+  return true
+}
+
+function RootErrorBoundary({
+  error,
+  reset,
+}: {
+  error: unknown
+  reset: () => void
+}) {
+  const staleChunk = isStaleChunkError(error)
+  useEffect(() => {
+    if (staleChunk) reloadOnceForStaleChunk()
+  }, [staleChunk])
+  if (staleChunk) {
+    return (
+      <SiteLayout>
+        <div
+          className="flex flex-1 items-center justify-center py-20"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="inline-flex items-center gap-2 mono-label text-ink-muted">
+            <StatusDot />
+            Updating…
+          </span>
+        </div>
+      </SiteLayout>
+    )
+  }
+  return (
+    <SiteLayout>
+      <EmptyState>
+        <h1 className="display text-section text-ink">
+          Something went wrong.
+        </h1>
+        <EmptyStateText>
+          We couldn’t load this page right now. Try again or head back home.
+        </EmptyStateText>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button
+            variant="outline"
+            className={emptyStateAction}
+            onClick={reset}
+          >
+            Try again
+          </Button>
+          <a href="/" className={cn(textLink, emptyStateAction)}>
+            Return home
+          </a>
+        </div>
+      </EmptyState>
+    </SiteLayout>
+  )
+}
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -97,30 +171,7 @@ export const Route = createRootRoute({
       </a>
     </EmptyState>
   ),
-  errorComponent: ({ reset }) => (
-    <SiteLayout>
-      <EmptyState>
-        <h1 className="display text-section text-ink">
-          Something went wrong.
-        </h1>
-        <EmptyStateText>
-          We couldn’t load this page right now. Try again or head back home.
-        </EmptyStateText>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button
-            variant="outline"
-            className={emptyStateAction}
-            onClick={reset}
-          >
-            Try again
-          </Button>
-          <a href="/" className={cn(textLink, emptyStateAction)}>
-            Return home
-          </a>
-        </div>
-      </EmptyState>
-    </SiteLayout>
-  ),
+  errorComponent: RootErrorBoundary,
   shellComponent: RootDocument,
 })
 /* Bordered surface action under an empty state's copy. */
@@ -162,6 +213,14 @@ function RootLayout() {
 function RootDocument({ children }: { children: React.ReactNode }) {
   const isViewer = useIsViewer()
   const viewerDocument = cn(isViewer && "overflow-hidden overscroll-none")
+  useEffect(() => {
+    const onPreloadError = (event: Event) => {
+      if (reloadOnceForStaleChunk()) event.preventDefault()
+    }
+    window.addEventListener("vite:preloadError", onPreloadError)
+    return () =>
+      window.removeEventListener("vite:preloadError", onPreloadError)
+  }, [])
   useEffect(() => {
     if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return
 

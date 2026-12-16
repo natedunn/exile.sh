@@ -265,7 +265,16 @@ export function EconomyPage({
           )}
         </PageSidebar>
         <PageMain>
-          {query.isError ? (
+          {query.isPending || (query.isFetching && !query.data) ? (
+            <div className="grid gap-3 mono-label text-ink-muted" role="status">
+              <span className="flex items-center gap-2">
+                <StatusDot /> Reading the market…
+              </span>
+              <Skeleton className="h-12" />
+              <Skeleton className="h-12" />
+              <Skeleton className="h-12" />
+            </div>
+          ) : query.isError ? (
             <EmptyState>
               <CircleHelp />
               <EmptyStateTitle>
@@ -278,15 +287,6 @@ export function EconomyPage({
                 Retry
               </EmptyAction>
             </EmptyState>
-          ) : query.isPending ? (
-            <div className="grid gap-3 mono-label text-ink-muted" role="status">
-              <span className="flex items-center gap-2">
-                <StatusDot /> Reading the market…
-              </span>
-              <Skeleton className="h-12" />
-              <Skeleton className="h-12" />
-              <Skeleton className="h-12" />
-            </div>
           ) : !data ? (
             <EmptyState>
               <Gem />
