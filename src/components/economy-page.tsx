@@ -340,7 +340,7 @@ export function EconomyPage({
             </div>
           )}
 
-          <Note className="mt-10 border-t border-rule pt-6 [&_a]:text-brand-ink [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-4 [&>svg]:text-brand">
+          <Note className="mt-10 flex items-center gap-2 border-t border-rule pt-6 [&_a]:text-brand-ink [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-4 [&>svg]:shrink-0 [&>svg]:text-brand">
             <CircleHelp size={15} />
             <span>
               Prices reflect completed exchange trades, not live offers. Thin
