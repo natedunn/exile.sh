@@ -426,7 +426,7 @@ function KeywordDetailPage() {
                   </div>
                 </Section>
 
-                {affinityTiers.map((group, groupIndex) => (
+                {affinityTiers.map((group) => (
                   <Section
                     key={group.id}
                     id={group.id}
@@ -438,21 +438,6 @@ function KeywordDetailPage() {
                         <SectionCount>{group.items.length}</SectionCount>
                       </SectionTitle>
                     </SectionHeader>
-                    {groupIndex === 0 && (
-                      <Note className="mb-6">
-                        PoE2 {affinityData.patch} Affinity modifiers sourced
-                        from{" "}
-                        <a
-                          href={affinityData.source}
-                          className="text-brand underline"
-                        >
-                          PoE2DB
-                        </a>{" "}
-                        until RePoE exports the Affinities table. Each numbered
-                        bonus activates once you equip that many items with a
-                        matching tag modifier.
-                      </Note>
-                    )}
                     <ul className={framedGrid}>
                       {group.items.map((mod) => (
                         <li
@@ -834,6 +819,22 @@ function KeywordDetailPage() {
                     No gems, items, modifiers, or passive nodes in the current
                     snapshot directly reference this keyword.
                   </EmptyState>
+                )}
+
+                {isAffinityModifier && (
+                  <p className="mt-10 border-t border-rule pt-6 text-xs leading-relaxed text-ink-muted">
+                    PoE2 {affinityData.patch} Affinity modifiers temporarily
+                    referenced from{" "}
+                    <a
+                      href={affinityData.source}
+                      className="text-brand underline"
+                    >
+                      PoE2DB
+                    </a>{" "}
+                    until RePoE exports the Affinities table. Each numbered
+                    bonus activates once you equip that many items with a
+                    matching tag modifier.
+                  </p>
                 )}
               </PageMain>
             </PageColumns>
