@@ -92,6 +92,9 @@ export function useInspectionTooltip({
   const popoverProps: ComponentProps<typeof Popover> = {
     open,
     onOpenChange: (next, change) => {
+      if (!next && holding.current && change.reason === "trigger-hover") {
+        return
+      }
       if (
         change.reason === "trigger-press" &&
         hoverOnlyRef.current &&

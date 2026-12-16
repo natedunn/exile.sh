@@ -339,7 +339,7 @@ function SkillGemsContent({
 }) {
   const catalogue = useGemCatalogue()
   const queryClient = useQueryClient()
-  const inspection = useInspectionTooltip()
+  const inspection = useInspectionTooltip({ stickyShortcut: true })
   const inspectionRef = useRef(inspection)
   inspectionRef.current = inspection
   const [active, setActive] = useState<ActiveGem>()

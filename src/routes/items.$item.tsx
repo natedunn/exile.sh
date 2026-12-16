@@ -61,6 +61,7 @@ import {
   GemKeywordProvider,
   GemKeywordText,
 } from "../components/gem-keyword-text"
+import { TooltipPinScope } from "../components/tooltip-pins"
 import { uniqueStatRows } from "../../shared/unique-stats"
 
 export const Route = createFileRoute("/items/$item")({
@@ -176,7 +177,8 @@ function ItemDetailPage() {
   const name = item?.name ?? meta.name
   const image = item?.image ?? meta.image
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
+    <TooltipPinScope resetKey={`item:${slug}`} maxPinnedTooltips={1}>
+      <div className="flex min-w-0 flex-1 flex-col">
       <PageHeading>
         <PageBack to="/items" search={listSearch} className="basis-full">
           All items
@@ -379,7 +381,8 @@ function ItemDetailPage() {
           </PageMain>
         </PageColumns>
       )}
-    </div>
+      </div>
+    </TooltipPinScope>
   )
 }
 

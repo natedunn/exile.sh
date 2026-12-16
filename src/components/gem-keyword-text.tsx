@@ -36,7 +36,7 @@ function GemKeyword({
   keyword: Keyword
   slug?: string
 }) {
-  const inspection = useInspectionTooltip({ nested: true })
+  const inspection = useInspectionTooltip({ stickyShortcut: true })
   return (
     <Popover {...inspection.popoverProps}>
       <PopoverTrigger
@@ -52,7 +52,6 @@ function GemKeyword({
       <InspectionTooltipContent
         {...inspection.contentProps}
         data-tooltip-kind="keyword"
-        pinningEnabled={false}
         pinLabel={keyword.term}
         side="top"
         align="start"
