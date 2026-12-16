@@ -51,6 +51,10 @@ import { useWatchlist } from "../../lib/use-saved-list"
 import { StatsList, StatsRow, StatsSection } from "../build/stats-ledger"
 import { Section, SectionHeader, SectionTitle } from "@/components/ui/section"
 import {
+  DescriptionBox,
+  DescriptionBoxText,
+} from "@/components/ui/description-box"
+import {
   AsideSection,
   AsideTitle,
   PageAside,
@@ -185,11 +189,11 @@ export function CurrencyPage({
                       Description
                     </SectionTitle>
                   </SectionHeader>
-                  <div className="border border-rule-strong bg-surface p-5">
-                    <p className="max-w-prose text-base leading-relaxed whitespace-pre-line text-ink">
+                  <DescriptionBox>
+                    <DescriptionBoxText>
                       <GemKeywordText text={plainDescription(info.description)} />
-                    </p>
-                  </div>
+                    </DescriptionBoxText>
+                  </DescriptionBox>
                 </Section>
               </GemKeywordProvider>
             )}

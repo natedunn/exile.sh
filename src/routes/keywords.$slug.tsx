@@ -47,6 +47,10 @@ import {
   SectionHeader,
   SectionTitle,
 } from "../components/ui/section"
+import {
+  DescriptionBox,
+  DescriptionBoxText,
+} from "../components/ui/description-box"
 import { GemResult } from "../components/gem-result"
 import { ItemResult } from "../components/item-result"
 import { TooltipPinScope } from "../components/tooltip-pins"
@@ -396,13 +400,13 @@ function KeywordDetailPage() {
                       Definition
                     </SectionTitle>
                   </SectionHeader>
-                  <div className="border border-rule-strong bg-surface p-5">
-                    <p className="max-w-prose text-base leading-relaxed whitespace-pre-line text-ink">
+                  <DescriptionBox>
+                    <DescriptionBoxText>
                       <GemKeywordText
                         text={entry?.plainDefinition ?? meta.description}
                         excludeKey={entry?.key ?? meta.key}
                       />
-                    </p>
+                    </DescriptionBoxText>
                     {connections && connections.relatedKeywords.length > 0 && (
                       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
                         <span className="mono-label mr-1 text-ink-muted">
@@ -423,7 +427,7 @@ function KeywordDetailPage() {
                         )}
                       </div>
                     )}
-                  </div>
+                  </DescriptionBox>
                 </Section>
 
                 {affinityTiers.map((group) => (
