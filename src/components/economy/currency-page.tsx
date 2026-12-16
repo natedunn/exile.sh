@@ -14,7 +14,6 @@ import { Note } from "@/components/ui/note"
 import {
   PageActions,
   PageBack,
-  PageDescription,
   PageHeading,
   PageHeadingCopy,
   PageMeta,
@@ -56,8 +55,12 @@ import {
   AsideTitle,
   PageAside,
   PageColumns,
+  PageContents,
   PageMain,
+  PageSidebar,
 } from "@/components/ui/page-layout"
+import { GemKeywordProvider, GemKeywordText } from "../gem-keyword-text"
+import { ReferenceArt } from "../reference-art"
 import { headCell } from "./currency-table"
 import { Delta, Icon } from "./icon"
 import { EmptyAction, TableFrame } from "./shared"
@@ -86,15 +89,11 @@ export function CurrencyPage({
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeading>
-        <PageBack
-          to="/economy/market"
-          search={f}
-          className="relative z-1 basis-full"
-        >
-          Currency market
+        <PageBack to="/economy/market" search={f} className="basis-full">
+          Economy
         </PageBack>
-        <div className="relative z-1 flex min-w-0 items-center gap-6 max-sm:gap-4">
-          {id && <Icon id={id} size="large" className="max-sm:hidden" />}
+        <div className="flex min-w-0 items-end gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+          {info?.icon && <ReferenceArt src={info.icon} />}
           <PageHeadingCopy>
             <PageTitle>{info?.name ?? "Currency"}</PageTitle>
             <PageMeta>
@@ -106,28 +105,8 @@ export function CurrencyPage({
               <span>{f.league}</span>
               {data && <span>Updated {utc(data.hour)}</span>}
             </PageMeta>
-            {info?.description && (
-              <PageDescription className="font-display text-lg text-ink-soft">
-                {plainDescription(info.description)}
-              </PageDescription>
-            )}
           </PageHeadingCopy>
         </div>
-        {info?.icon && (
-          // The item's own art, dithered into the masthead the way gem
-          // pages carry theirs.
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 -z-1 w-1/2 overflow-hidden [mask-image:var(--dither-glow-masthead)] [mask-size:100%_100%] [mask-repeat:no-repeat] opacity-60 max-sm:w-2/3 max-sm:opacity-30"
-          >
-            <img
-              src={info.icon}
-              alt=""
-              className="absolute top-1/2 left-[68%] aspect-square h-[140%] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(closest-side,black_45%,transparent)] brightness-125 contrast-125 grayscale saturate-200 sepia [image-rendering:pixelated]"
-            />
-            <div className="absolute inset-0 dot-screen text-brand/15" />
-          </div>
-        )}
         {id && row && (
           <PageActions>
             <Button
@@ -180,8 +159,40 @@ export function CurrencyPage({
           </Link>
         </EmptyState>
       ) : (
-        <PageColumns layout="aside">
+        <PageColumns layout="sidebar-aside">
+          <PageSidebar>
+            <PageContents
+              items={[
+                ...(info.description
+                  ? [{ id: "currency-description", label: "Description" }]
+                  : []),
+                { id: "currency-history", label: "Price history" },
+                ...(data
+                  ? [{ id: "currency-pairs", label: "Trades against" }]
+                  : []),
+              ]}
+            />
+          </PageSidebar>
           <PageMain data-testid="detail-view">
+            {info.description && (
+              <GemKeywordProvider>
+                <Section
+                  id="currency-description"
+                  aria-labelledby="currency-description-title"
+                >
+                  <SectionHeader>
+                    <SectionTitle id="currency-description-title">
+                      Description
+                    </SectionTitle>
+                  </SectionHeader>
+                  <div className="border border-rule-strong bg-surface p-5">
+                    <p className="max-w-prose text-base leading-relaxed whitespace-pre-line text-ink">
+                      <GemKeywordText text={plainDescription(info.description)} />
+                    </p>
+                  </div>
+                </Section>
+              </GemKeywordProvider>
+            )}
             <PriceHistory
               id={id}
               league={f.league}
