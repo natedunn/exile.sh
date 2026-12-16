@@ -11,6 +11,30 @@ REVISION = pob_revision("ce566eac45ea8a86477f513c7ee65a1ebe60014e")
 SOURCE = f"https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{REVISION}/src/TreeData/"
 root.mkdir(exist_ok=True)
 accounting = Accounting(root.parents[2], 'build-tree-assets')
+
+
+def choice_options(key, n, nodes):
+    """Choices for a "choose one" passive whose own stats are empty.
+
+    PoB 1.0+ nests them under `options` on an `isMultipleChoiceVariant` node;
+    older tree.json files list them as `isMultipleChoiceOption` nodes linked to
+    the parent in either direction. Each becomes "Name\\nstat\\nstat", the shape the tooltip and the
+    Atlas/Genesis generators already use. A dict `options` is something else
+    (Lich ascendancy overrides) and is ignored."""
+    if n.get("stats"):
+        return None
+    if n.get("isMultipleChoiceVariant") and isinstance(n.get("options"), list):
+        choices = n["options"]
+    elif n.get("isMultipleChoice"):
+        linked = {str(c["id"]) for c in n.get("connections", [])}
+        choices = [o for k, o in nodes.items() if o.get("isMultipleChoiceOption")
+                   and (str(k) in linked or any(str(c["id"]) == key for c in o.get("connections", [])))]
+        choices.sort(key=lambda o: o.get("stringId", ""))
+    else:
+        return None
+    return ["\n".join([c.get("name", "Option"), *c.get("stats", [])]) for c in choices] or None
+
+
 for version in tree_versions(["0_1", "0_2", "0_3", "0_4", "0_5", "1_0"]):
     target = root / (version + ".json")
     if target.exists():
@@ -34,6 +58,11 @@ for version in tree_versions(["0_1", "0_2", "0_3", "0_4", "0_5", "1_0"]):
         angles[key] = angle
         radius = data["constants"]["orbitRadii"][orbit]
         result[key] = {"id": key, "x": round(g["x"] + math.sin(angle) * radius, 3), "y": round(g["y"] - math.cos(angle) * radius, 3), "name": n.get("name", "Passive"), "stats": n.get("stats", []), "notable": bool(n.get("isNotable") or n.get("isKeystone")), "keystone": bool(n.get("isKeystone")), "ascendancy": n.get("ascendancyName", ""), "start": bool(n.get("classesStart")), "icon": n.get("icon", "")}
+        options = choice_options(key, n, data["nodes"])
+        if options:
+            result[key]["options"] = options
+        if n.get("isAscendancyStart"):
+            result[key]["ascendancyStart"] = True
     edges, seen = [], set()
     for key, n in data["nodes"].items():
         if key not in result:

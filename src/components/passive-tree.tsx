@@ -1,5 +1,6 @@
 import { fetchDataAsset, dataReleaseKey } from "../../shared/data-assets"
 import { PassiveNodeImage } from "./passive-node-image"
+import { GemKeywordProvider } from "./gem-keyword-text"
 import {
   PassiveLines as Lines,
   PassiveNodeEffects,
@@ -1842,11 +1843,13 @@ function TreeMapRenderer({
               {affectedJewels.some((jewel) => jewel.timeless) && (
                 <p>Base passive — conquered effects are not calculated.</p>
               )}
-              {socketJewel ? (
-                <Lines items={socketJewel.lines.slice(3)} />
-              ) : (
-                <PassiveNodeEffects node={node} />
-              )}
+              <GemKeywordProvider>
+                {socketJewel ? (
+                  <Lines items={socketJewel.lines.slice(3)} interactive />
+                ) : (
+                  <PassiveNodeEffects node={node} interactive />
+                )}
+              </GemKeywordProvider>
               {socketJewel?.warning && <p>{socketJewel.warning}</p>}
               {grantingJewels.map((jewel) => (
                 <p key={jewel.item.id}>Granted by {jewel.item.name}</p>

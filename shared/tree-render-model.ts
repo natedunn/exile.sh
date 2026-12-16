@@ -15,6 +15,8 @@ export type TreeNode = {
   keystone: boolean
   ascendancy: string
   start: boolean
+  /** The ascendancy's root node, which grants nothing itself. */
+  ascendancyStart?: boolean
   icon: string
 }
 export type TreeData = {
