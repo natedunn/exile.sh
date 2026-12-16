@@ -29,7 +29,7 @@ function Wordmark() {
   return (
     <Link
       data-testid="wordmark"
-      className="flex items-center font-display text-3xl leading-none font-semibold tracking-[-0.03em] text-ink max-sm:text-2xl"
+      className="flex items-center font-display text-3xl leading-none font-semibold tracking-[-0.03em] text-ink lg:pr-(--shell-gutter) max-sm:text-2xl"
       to="/"
       search={f}
     >
@@ -44,7 +44,7 @@ function Masthead({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-6 px-(--shell-gutter) max-lg:gap-4 max-sm:gap-2 max-sm:py-1",
+        "flex items-center px-(--shell-gutter) max-lg:gap-4 max-sm:gap-2 max-sm:py-1",
         className
       )}
     >
