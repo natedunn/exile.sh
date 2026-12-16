@@ -493,10 +493,7 @@ function GemDetailPage() {
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeading>
-        <PageBack to="/gems" search={listSearch} className="basis-full">
-          All gems
-        </PageBack>
-        <div className="flex min-w-0 items-end gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+        <div className="flex min-w-0 items-center gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
           {reference.image && (
             <ReferenceArt key={reference.image} src={reference.image} />
           )}
@@ -543,6 +540,9 @@ function GemDetailPage() {
         <GemKeywordProvider>
           <PageColumns layout="sidebar-aside">
           <PageSidebar>
+            <PageBack placement="sidebar" to="/gems" search={listSearch}>
+              All gems
+            </PageBack>
             <PageContents items={contents} />
           </PageSidebar>
           <PageAside sticky>

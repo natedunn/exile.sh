@@ -14,10 +14,10 @@ export function ReferenceArt({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none flex size-36 shrink-0 max-sm:size-24"
+      className="pointer-events-none flex size-28 shrink-0 max-sm:size-20"
     >
       <div
-        className="item-slot p-2.5 max-sm:p-2 [&>img]:size-full"
+        className="item-slot p-2 max-sm:p-1.5 [&>img]:size-full"
         data-rarity={unique ? "UNIQUE" : undefined}
       >
         <img

@@ -85,17 +85,25 @@ function PageActions({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/* The parent listing, above the title. */
+/* The parent listing, in the sidebar above PageContents or in a heading. */
 function PageBack({
   className,
+  placement = "heading",
   children,
   ...props
-}: Omit<LinkComponentProps, "children"> & { children?: React.ReactNode }) {
+}: Omit<LinkComponentProps, "children"> & {
+  placement?: "heading" | "sidebar"
+  children?: React.ReactNode
+}) {
+  const inSidebar = placement === "sidebar"
   return (
     <Link
       data-slot="page-back"
       className={cn(
-        "inline-flex items-center gap-1.5 justify-self-start text-sm text-ink-muted transition-colors duration-120 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&>svg]:size-3.5",
+        "items-center gap-1.5 text-sm text-ink-muted transition-colors duration-120 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&>svg]:size-3.5",
+        inSidebar
+          ? "mb-6 flex w-full border-b border-rule pb-4 max-lg:mb-0 max-lg:border-b-0 max-lg:pb-0"
+          : "inline-flex justify-self-start",
         className
       )}
       {...props}
