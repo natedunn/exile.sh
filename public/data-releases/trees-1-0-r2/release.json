@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "trees-1-0-r2",
+  "targetPatch": "1.0.0",
+  "features": [
+    "trees"
+  ],
+  "candidateFingerprint": "8c104b983fb2a992fbaf0d6b1ae07d83ff27b7905dde3e4a3db6a002d398d7e0",
+  "reviewFingerprint": "2505850a223a04d46ecba615173fd3123e79ccc879349e4880e2009e96d878b7",
+  "recordPath": "data/releases/trees-1-0-r2.json",
+  "recordSha256": "7d44890059c6dba14fe7bdc9af9865cc525ba6798f26ffeabb140db0d83cb733"
+}
