@@ -64,6 +64,7 @@ import {
   PageSidebar,
 } from "@/components/ui/page-layout"
 import { GemKeywordProvider, GemKeywordText } from "../gem-keyword-text"
+import { TooltipPinScope } from "../tooltip-pins"
 import { ReferenceArt } from "../reference-art"
 import { headCell } from "./currency-table"
 import { Delta, Icon } from "./icon"
@@ -179,23 +180,30 @@ export function CurrencyPage({
           </PageSidebar>
           <PageMain data-testid="detail-view">
             {info.description && (
-              <GemKeywordProvider>
-                <Section
-                  id="currency-description"
-                  aria-labelledby="currency-description-title"
-                >
-                  <SectionHeader>
-                    <SectionTitle id="currency-description-title">
-                      Description
-                    </SectionTitle>
-                  </SectionHeader>
-                  <DescriptionBox>
-                    <DescriptionBoxText>
-                      <GemKeywordText text={plainDescription(info.description)} />
-                    </DescriptionBoxText>
-                  </DescriptionBox>
-                </Section>
-              </GemKeywordProvider>
+              <TooltipPinScope
+                resetKey={`currency:${id}`}
+                maxPinnedTooltips={1}
+              >
+                <GemKeywordProvider>
+                  <Section
+                    id="currency-description"
+                    aria-labelledby="currency-description-title"
+                  >
+                    <SectionHeader>
+                      <SectionTitle id="currency-description-title">
+                        Description
+                      </SectionTitle>
+                    </SectionHeader>
+                    <DescriptionBox>
+                      <DescriptionBoxText>
+                        <GemKeywordText
+                          text={plainDescription(info.description)}
+                        />
+                      </DescriptionBoxText>
+                    </DescriptionBox>
+                  </Section>
+                </GemKeywordProvider>
+              </TooltipPinScope>
             )}
             <PriceHistory
               id={id}

@@ -28,6 +28,7 @@ import {
   GemKeywordProvider,
   GemKeywordText,
 } from "../components/gem-keyword-text"
+import { TooltipPinScope } from "../components/tooltip-pins"
 import {
   effectIncreaseParts,
   effectRangeLine,
@@ -535,8 +536,12 @@ function GemDetailPage() {
           </Button>
         </PageActions>
       </PageHeading>
-      <GemKeywordProvider>
-        <PageColumns layout="sidebar-aside">
+      <TooltipPinScope
+        resetKey={`gem:${reference.skillId}`}
+        maxPinnedTooltips={1}
+      >
+        <GemKeywordProvider>
+          <PageColumns layout="sidebar-aside">
           <PageSidebar>
             <PageContents items={contents} />
           </PageSidebar>
@@ -833,7 +838,8 @@ function GemDetailPage() {
             />
           </PageMain>
         </PageColumns>
-      </GemKeywordProvider>
+        </GemKeywordProvider>
+      </TooltipPinScope>
     </div>
   )
 }

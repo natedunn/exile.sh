@@ -35,7 +35,7 @@ export function GemResult({
   onBookmarkedChange: () => void
   className?: string
 }) {
-  const inspection = useInspectionTooltip()
+  const inspection = useInspectionTooltip({ stickyShortcut: true })
   const [hoverAnchor, setHoverAnchor] = useState<{
     getBoundingClientRect: () => DOMRect
   }>()
