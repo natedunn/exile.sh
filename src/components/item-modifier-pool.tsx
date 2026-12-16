@@ -88,6 +88,13 @@ const modSources = [
     "suffix",
     "text-item-desecrated",
   ],
+  [
+    "conquerors-suffix",
+    "Conquerors suffixes",
+    "conquerors",
+    "suffix",
+    "text-brand-ink",
+  ],
 ] as const
 
 type Meta = "full" | "lord" | "none"

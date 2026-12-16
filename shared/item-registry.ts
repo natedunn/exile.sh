@@ -56,6 +56,7 @@ export type ModifierReference = {
     | "normal"
     | "essence"
     | "desecrated"
+    | "conquerors"
     | "corruption"
     | "instilling"
     /** Orb of Sacrifice: an upgraded corruption implicit. */
@@ -117,7 +118,8 @@ export function modifierMatchesBase(
 ) {
   if (
     mod.domain !== base.domain &&
-    !(mod.domain === "desecrated" && ["item", "misc"].includes(base.domain))
+    !(mod.domain === "desecrated" && ["item", "misc"].includes(base.domain)) &&
+    !(mod.domain === "conquerors" && base.domain === "item")
   )
     return false
   return (

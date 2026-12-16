@@ -383,5 +383,13 @@ describe("item registry", () => {
     expect(coinMods.filter((m) => m.affix === "suffix").length).toBeGreaterThan(
       100
     )
+    const conquerorsMods = Object.values(modifiers.mods).filter(
+      (mod) => mod.source === "conquerors"
+    )
+    expect(conquerorsMods.length).toBeGreaterThan(50)
+    const ring = firstBase("Ring")
+    expect(
+      conquerorsMods.some((mod) => modifierMatchesBase(mod, ring))
+    ).toBe(true)
   })
 })
