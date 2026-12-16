@@ -207,10 +207,11 @@ export function CurrencyPage({
             />
             <AsideSection aria-labelledby="currency-view-title">
               <AsideTitle id="currency-view-title">View</AsideTitle>
-              <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 [&_[data-slot=select-trigger]]:w-full">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 [&_[data-slot=select-trigger]]:w-full">
                 <LeagueSelect
                   league={f.league}
                   onLeague={(league) => patch({ league })}
+                  className="min-w-0"
                 />
                 <DisplayCurrencySelect
                   quote={f.quote}

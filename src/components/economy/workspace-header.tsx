@@ -82,8 +82,12 @@ export function LeagueSelect({
         }}
         items={LEAGUES.map((value) => ({ label: value, value }))}
       >
-        <SelectTrigger aria-labelledby="league-label" className="max-sm:w-full">
-          <SelectValue />
+        <SelectTrigger
+          aria-labelledby="league-label"
+          title={league}
+          className="min-w-0 max-sm:w-full"
+        >
+          <SelectValue className="block min-w-0 truncate" />
         </SelectTrigger>
         <SelectContent className="min-w-max">
           {LEAGUES.map((value) => (
