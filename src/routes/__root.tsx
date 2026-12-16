@@ -1,5 +1,6 @@
 import { textLink } from "../components/ui/link-styles"
 import { Button } from "../components/ui/button"
+import { StatusDot } from "../components/ui/badge"
 import { EmptyState, EmptyStateText } from "../components/ui/empty-state"
 import { cn } from "cn"
 import {
@@ -73,12 +74,26 @@ export const Route = createRootRoute({
   component: RootLayout,
   // Missing pages render inside the layout's outlet; the error boundary
   // replaces the layout, so it brings its own.
+  pendingComponent: () => (
+    <div
+      className="flex flex-1 items-center justify-center py-20"
+      role="status"
+      aria-live="polite"
+    >
+      <span className="inline-flex items-center gap-2 mono-label text-ink-muted">
+        <StatusDot />
+        Loading…
+      </span>
+    </div>
+  ),
   notFoundComponent: () => (
     <EmptyState>
-      <h1 className="display text-section text-ink">Lost in Wraeclast.</h1>
-      <EmptyStateText>This page does not exist.</EmptyStateText>
-      <a href="/economy" className={cn(textLink, emptyStateAction)}>
-        Return to the economy
+      <h1 className="display text-section text-ink">Page not found.</h1>
+      <EmptyStateText>
+        This page doesn’t exist or may have moved.
+      </EmptyStateText>
+      <a href="/" className={cn(textLink, emptyStateAction)}>
+        Return home
       </a>
     </EmptyState>
   ),
@@ -86,12 +101,23 @@ export const Route = createRootRoute({
     <SiteLayout>
       <EmptyState>
         <h1 className="display text-section text-ink">
-          The market is out of reach.
+          Something went wrong.
         </h1>
-        <EmptyStateText>Something went wrong loading this page.</EmptyStateText>
-        <Button variant="outline" className={emptyStateAction} onClick={reset}>
-          Try again
-        </Button>
+        <EmptyStateText>
+          We couldn’t load this page right now. Try again or head back home.
+        </EmptyStateText>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button
+            variant="outline"
+            className={emptyStateAction}
+            onClick={reset}
+          >
+            Try again
+          </Button>
+          <a href="/" className={cn(textLink, emptyStateAction)}>
+            Return home
+          </a>
+        </div>
       </EmptyState>
     </SiteLayout>
   ),

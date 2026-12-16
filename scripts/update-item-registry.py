@@ -135,11 +135,11 @@ for key, value in raw_mods.items():
     if value['generation_type'] not in ['prefix', 'suffix', 'corrupted', 'instilled'] and not sacrifice:
         accounting.add('mod', key, 'excluded', 'Unsupported generation type', generationType=value['generation_type'], domain=value['domain'])
         continue
-    if value['domain'] not in ['item', 'flask', 'misc', 'jewel', 'abyss_jewel', 'desecrated', 'assassin_coin']:
+    if value['domain'] not in ['item', 'flask', 'misc', 'jewel', 'abyss_jewel', 'desecrated', 'assassin_coin', 'conquerors']:
         accounting.add('mod', key, 'excluded', 'Unsupported domain', domain=value['domain'])
         continue
-    assassin_coin = value['domain'] == 'assassin_coin'
-    if (key not in mod_ids and not sacrifice and not assassin_coin) or not value.get('text') or 'UNUSED' in key.upper():
+    repoe_only_domain = value['domain'] in ['assassin_coin', 'conquerors']
+    if (key not in mod_ids and not sacrifice and not repoe_only_domain) or not value.get('text') or 'UNUSED' in key.upper():
         accounting.add('mod', key, 'excluded', 'Missing PoB ID, untranslated text or UNUSED identity', inPob=key in mod_ids, hasText=bool(value.get('text')), unused='UNUSED' in key.upper())
         continue
     accounting.add('mod', key, 'imported')
@@ -163,9 +163,10 @@ for key, value in raw_mods.items():
         'addsTags': value['adds_tags'], 'domain': value['domain'],
         'eligibility': eligibility,
         'source': 'sacrifice' if sacrifice else 'essence' if is_essence_only else (
-            'desecrated' if value['domain'] == 'desecrated' or key in veiled_ids else (
-                'corruption' if value['generation_type'] == 'corrupted' else (
-                    'instilling' if value['generation_type'] == 'instilled' else 'normal'))),
+            'conquerors' if value['domain'] == 'conquerors' else (
+                'desecrated' if value['domain'] == 'desecrated' or key in veiled_ids else (
+                    'corruption' if value['generation_type'] == 'corrupted' else (
+                        'instilling' if value['generation_type'] == 'instilled' else 'normal')))),
     }
 
 # Essences name their modifier per item class. Display modifiers stand in for
