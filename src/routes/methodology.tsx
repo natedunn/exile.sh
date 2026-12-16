@@ -72,9 +72,6 @@ function Methodology() {
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeading>
-        <PageBack to="/economy" search={search} className="basis-full">
-          Back to the economy
-        </PageBack>
         <PageHeadingCopy>
           <PageTitle>Data &amp; methodology</PageTitle>
           <PageMeta>
@@ -92,6 +89,9 @@ function Methodology() {
       </PageHeading>
       <PageColumns layout="sidebar">
         <PageSidebar>
+          <PageBack placement="sidebar" to="/economy" search={search}>
+            Back to the economy
+          </PageBack>
           <PageContents items={contents} />
         </PageSidebar>
         <PageMain>

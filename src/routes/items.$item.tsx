@@ -180,10 +180,7 @@ function ItemDetailPage() {
     <TooltipPinScope resetKey={`item:${slug}`} maxPinnedTooltips={1}>
       <div className="flex min-w-0 flex-1 flex-col">
       <PageHeading>
-        <PageBack to="/items" search={listSearch} className="basis-full">
-          All items
-        </PageBack>
-        <div className="flex min-w-0 items-end gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+        <div className="flex min-w-0 items-center gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
           {image && (
             <ReferenceArt src={image} unique={meta.kind === "unique"} />
           )}
@@ -238,6 +235,9 @@ function ItemDetailPage() {
       ) : (
         <PageColumns layout="sidebar">
           <PageSidebar>
+            <PageBack placement="sidebar" to="/items" search={listSearch}>
+              All items
+            </PageBack>
             <PageContents
               items={[
                 ...(item.kind === "unique" ||

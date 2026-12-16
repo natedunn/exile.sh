@@ -90,14 +90,16 @@ export function CurrencyPage({
   const info = id ? itemInfo(id) : undefined
   const row = id ? rows.find((r) => r.id === id) : undefined
   const data = query.data
+  // Read the clock after hydration so server and client markup agree.
+  const [now, setNow] = useState(0)
+  useEffect(() => setNow(Date.now()), [])
+  const stale =
+    data?.hour !== undefined && now > 0 && isEconomyStale(data.hour, now)
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeading>
-        <PageBack to="/economy/market" search={f} className="basis-full">
-          Economy
-        </PageBack>
-        <div className="flex min-w-0 items-end gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
+        <div className="flex min-w-0 items-center gap-6 max-sm:basis-full max-sm:flex-col max-sm:items-start">
           {info?.icon && <ReferenceArt src={info.icon} />}
           <PageHeadingCopy>
             <PageTitle>{info?.name ?? "Currency"}</PageTitle>
@@ -108,7 +110,14 @@ export function CurrencyPage({
                 </span>
               )}
               <span>{f.league}</span>
-              {data && <span>Updated {utc(data.hour)}</span>}
+              {data && (
+                <span
+                  className={cn(stale && "text-brand")}
+                  title={stale ? "Updates are delayed." : undefined}
+                >
+                  Updated {utc(data.hour)}
+                </span>
+              )}
             </PageMeta>
           </PageHeadingCopy>
         </div>
@@ -165,7 +174,10 @@ export function CurrencyPage({
         </EmptyState>
       ) : (
         <PageColumns layout="sidebar-aside">
-          <PageSidebar>
+          <PageSidebar className="max-lg:order-first">
+            <PageBack placement="sidebar" to="/economy/market" search={f}>
+              Economy
+            </PageBack>
             <PageContents
               items={[
                 ...(info.description
@@ -178,7 +190,7 @@ export function CurrencyPage({
               ]}
             />
           </PageSidebar>
-          <PageMain data-testid="detail-view">
+          <PageMain data-testid="detail-view" className="max-lg:order-3">
             {info.description && (
               <TooltipPinScope
                 resetKey={`currency:${id}`}
@@ -220,13 +232,12 @@ export function CurrencyPage({
               />
             )}
           </PageMain>
-          <PageAside className="max-lg:order-first">
+          <PageAside className="max-lg:order-2">
             <MarketFigures
               row={row}
               price={row ? value(row) : null}
               quote={displayQuote(id)}
               qi={quoteIndex(id)}
-              hour={data?.hour}
             />
             <AsideSection aria-labelledby="currency-view-title">
               <AsideTitle id="currency-view-title">View</AsideTitle>
@@ -284,25 +295,19 @@ function MarketFigures({
   price,
   quote,
   qi,
-  hour,
 }: {
   row: ItemRow | undefined
   price: number | null
   quote: Quote
   qi: number
-  hour: number | undefined
 }) {
-  // Read the clock after hydration so server and client markup agree.
-  const [now, setNow] = useState(0)
-  useEffect(() => setNow(Date.now()), [])
-  const stale = hour !== undefined && now > 0 && isEconomyStale(hour, now)
   return (
     <AsideSection aria-labelledby="currency-market-title">
       <AsideTitle id="currency-market-title">Market</AsideTitle>
       <div data-testid="detail-stats">
         {row ? (
           <>
-            <p className="flex items-center gap-3">
+            <p className="mb-4 flex items-center gap-3">
               <strong className="figure text-4xl leading-none font-medium text-ink max-sm:text-3xl">
                 {price === null ? "—" : number(price)}
               </strong>
@@ -310,9 +315,6 @@ function MarketFigures({
                 <Icon id={ANCHORS[quote]} size="sm" />
                 {quote}
               </span>
-            </p>
-            <p className="mt-2 mb-4 text-xs text-ink-muted">
-              Executed average, last completed hour
             </p>
             <StatsSection>
               <StatsList>
@@ -325,19 +327,6 @@ function MarketFigures({
                 <StatsRow label="Traded this hour">
                   <span className="figure">{compact(row.volume)} units</span>
                 </StatsRow>
-                <StatsRow label="Priced">
-                  {row.direct ? "Against Exalted" : "Through an anchor"}
-                </StatsRow>
-                {hour !== undefined && (
-                  <StatsRow label="Observed">
-                    <span
-                      className={cn("figure", stale && "text-brand")}
-                      title={stale ? "Updates are delayed." : undefined}
-                    >
-                      {utc(hour)}
-                    </span>
-                  </StatsRow>
-                )}
               </StatsList>
             </StatsSection>
           </>

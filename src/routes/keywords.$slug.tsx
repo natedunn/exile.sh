@@ -350,13 +350,6 @@ function KeywordDetailPage() {
       <TooltipPinScope resetKey={`keyword:${slug}`}>
         <div className="flex min-w-0 flex-1 flex-col">
           <PageHeading>
-            <PageBack
-              to="/keywords"
-              search={defaultKeywordSearch}
-              className="basis-full"
-            >
-              All keywords
-            </PageBack>
             <PageHeadingCopy className="max-w-3xl">
               <PageTitle>{entry?.term ?? meta.term}</PageTitle>
               <PageMeta>
@@ -388,6 +381,13 @@ function KeywordDetailPage() {
           ) : (
             <PageColumns layout="sidebar">
               <PageSidebar>
+                <PageBack
+                  placement="sidebar"
+                  to="/keywords"
+                  search={defaultKeywordSearch}
+                >
+                  All keywords
+                </PageBack>
                 <PageContents items={contentSections} />
               </PageSidebar>
               <PageMain>
