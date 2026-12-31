@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { convexTest } from "convex-test"
 import { expect, test } from "vitest"
+import type { FunctionArgs } from "convex/server"
 import schema from "./functions/schema"
 import { api, internal } from "./functions/_generated/api"
 import { MOVER_PERIOD, MOVER_PERIODS } from "../shared/movers"
@@ -8,6 +9,17 @@ import type { Point } from "../shared/economy"
 import { ANCHORS, DAY, HOUR } from "../shared/economy"
 const modules = import.meta.glob("./functions/**/*.ts")
 const price = { id: ANCHORS.Divine, price: 200, volume: 50, direct: true }
+
+// Mirrors the ingestion action: one mutation per league, then the ledger.
+async function publish(
+  t: ReturnType<typeof convexTest>,
+  hour: number,
+  leagues: Omit<FunctionArgs<typeof internal.store.publishLeague>, "hour">[]
+) {
+  for (const league of leagues)
+    await t.mutation(internal.store.publishLeague, { hour, ...league })
+  await t.mutation(internal.store.complete, { hour })
+}
 
 test("partial hours stay private; a replay cannot duplicate history or regress the current snapshot", async () => {
   const t = convexTest(schema, modules)
@@ -22,18 +34,12 @@ test("partial hours stay private; a replay cannot duplicate history or regress t
   })
   expect(await t.query(api.economy.overview, { league: "Standard" })).toBeNull()
   await expect(
-    t.mutation(internal.store.publish, {
-      hour,
-      leagues: [{ league: "Standard", prices: [price], pairs: [] }],
-    })
+    publish(t, hour, [{ league: "Standard", prices: [price], pairs: [] }])
   ).rejects.toThrow("Incomplete")
   const chunk = { hour, chunk: 0, league: "Standard", prices: [price] }
   await t.mutation(internal.store.writeChunk, chunk)
   await t.mutation(internal.store.writeChunk, chunk)
-  await t.mutation(internal.store.publish, {
-    hour,
-    leagues: [{ league: "Standard", prices: [price], pairs: [] }],
-  })
+  await publish(t, hour, [{ league: "Standard", prices: [price], pairs: [] }])
   const history = await t.query(api.economy.itemHistory, {
     league: "Standard",
     item: price.id,
@@ -57,10 +63,9 @@ test("partial hours stay private; a replay cannot duplicate history or regress t
     days: 1,
   })
   expect(during.points).toHaveLength(1)
-  await t.mutation(internal.store.publish, {
-    hour: hour - HOUR,
-    leagues: [{ league: "Standard", prices: [price], pairs: [] }],
-  })
+  await publish(t, hour - HOUR, [
+    { league: "Standard", prices: [price], pairs: [] },
+  ])
   expect(
     (await t.query(api.economy.overview, { league: "Standard" }))?.hour
   ).toBe(hour)

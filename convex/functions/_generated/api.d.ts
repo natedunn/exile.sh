@@ -576,29 +576,28 @@ export declare const internal: {
       any
     >;
     cleanup: FunctionReference<"mutation", "internal", {}, any>;
+    complete: FunctionReference<"mutation", "internal", { hour: number }, any>;
     imported: FunctionReference<"query", "internal", { hour: number }, any>;
-    publish: FunctionReference<
+    publishLeague: FunctionReference<
       "mutation",
       "internal",
       {
         hour: number;
-        leagues: Array<{
-          league: string;
-          pairs: Array<{
-            a: string;
-            b: string;
-            id: string;
-            sa: number;
-            sb: number;
-            va: number;
-            vb: number;
-          }>;
-          prices: Array<{
-            direct: boolean;
-            id: string;
-            price: number;
-            volume: number;
-          }>;
+        league: string;
+        pairs: Array<{
+          a: string;
+          b: string;
+          id: string;
+          sa: number;
+          sb: number;
+          va: number;
+          vb: number;
+        }>;
+        prices: Array<{
+          direct: boolean;
+          id: string;
+          price: number;
+          volume: number;
         }>;
       },
       any

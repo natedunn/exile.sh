@@ -17,6 +17,7 @@ import {
 } from "../../shared/economy"
 import type { Id } from "./_generated/dataModel"
 import type { ItemRow, Point } from "../../shared/economy"
+import type { MutationCtx } from "./generated/server"
 
 const price = z.object({
   id: z.string(),
@@ -212,93 +213,136 @@ export const writeLeagueChunk = privateMutation
     }
   })
 
-export const publishLeagueSnapshot = privateMutation
-  .input(
-    z.object({
-      hour: z.number().int(),
-      league: z.string(),
-      prices: z.array(price),
-      pairs: z.array(pair),
-    })
-  )
-  .mutation(async ({ ctx, input }) => {
-    const latest = await ctx.orm.query.snapshots.findFirst({
-      where: { league: input.league },
-      orderBy: { hour: "desc" },
-    })
-    if (latest && latest.hour > input.hour) return { updated: false }
-    const records = await ctx.orm.query.history.findMany({
-      where: {
-        league: input.league,
-        day: { gte: Math.floor((input.hour - 8 * DAY) / DAY) * DAY },
-      },
-      limit: 8000,
-    })
-    if (records.length === 8000)
-      throw new Error(
-        "History safety bound reached; partition publication before continuing"
-      )
-    const byItem = new Map<string, Point[]>()
-    for (const r of records)
-      byItem.set(r.item, [
-        ...(byItem.get(r.item) ?? []),
-        ...r.points.filter((p) => p[0] <= input.hour),
-      ])
-    const rows: ItemRow[] = input.prices.map((p) => {
-      const series = QUOTES.map((quote) =>
-        quotePoints(
-          byItem.get(p.id) ?? [],
-          byItem.get(ANCHORS[quote]) ?? [],
-          quote
-        )
-      )
-      return {
-        ...p,
-        changes: series.map((ps) => change(ps, input.hour, DAY)),
-        changes7: series.map((ps) => change(ps, input.hour, 7 * DAY)),
-        eligible: series.map(
-          (ps, i) =>
-            p.id !== ANCHORS[QUOTES[i]] &&
-            change(ps, input.hour, DAY) !== null &&
-            eligibleMover(byItem.get(p.id) ?? [], input.hour)
-        ),
-        trends: series.map((ps) =>
-          Array.from({ length: 8 }, (_, i) => {
-            const end = input.hour - (7 - i) * 6 * HOUR
-            return weightedPrice(
-              ps.filter((v) => v[0] <= end && v[0] > end - 6 * HOUR)
-            )
-          })
-        ),
-      }
-    })
-    const priorPairs = await ctx.orm.query.pairSnapshots.findMany({
-      where: { league: input.league },
-      limit: 100,
-    })
-    for (const row of priorPairs)
-      await ctx.orm.delete(pairSnapshots).where(eq(pairSnapshots.id, row.id))
-    for (let i = 0; i < input.pairs.length; i += 250)
-      await ctx.orm.insert(pairSnapshots).values({
-        league: input.league,
-        hour: input.hour,
-        chunk: i / 250,
-        pairs: input.pairs.slice(i, i + 250),
-      })
-    const data = {
-      league: input.league,
-      hour: input.hour,
-      prices: rows,
-      pairs: [],
-      method: METHOD,
+type Price = z.infer<typeof price>
+type Pair = z.infer<typeof pair>
+
+/* Rebuilds one league's current snapshot from its 8-day history. Each league
+ * runs in its own mutation: all leagues together exceed the 1s mutation budget. */
+async function writeSnapshot(
+  ctx: MutationCtx,
+  hour: number,
+  league: string,
+  prices: Price[],
+  pairs: Pair[]
+) {
+  const latest = await ctx.orm.query.snapshots.findFirst({
+    where: { league },
+    orderBy: { hour: "desc" },
+  })
+  if (latest && latest.hour > hour) return { updated: false }
+  const records = await ctx.orm.query.history.findMany({
+    where: {
+      league,
+      day: { gte: Math.floor((hour - 8 * DAY) / DAY) * DAY },
+    },
+    limit: 8000,
+  })
+  if (records.length === 8000)
+    throw new Error(
+      "History safety bound reached; partition publication before continuing"
+    )
+  const byItem = new Map<string, Point[]>()
+  for (const r of records) {
+    let points = byItem.get(r.item)
+    if (!points) byItem.set(r.item, (points = []))
+    for (const p of r.points) if (p[0] <= hour) points.push(p)
+  }
+  const rows: ItemRow[] = prices.map((p) => {
+    const own = byItem.get(p.id) ?? []
+    const mover = eligibleMover(own, hour)
+    const series = QUOTES.map((quote) =>
+      quotePoints(own, byItem.get(ANCHORS[quote]) ?? [], quote)
+    )
+    return {
+      ...p,
+      changes: series.map((ps) => change(ps, hour, DAY)),
+      changes7: series.map((ps) => change(ps, hour, 7 * DAY)),
+      eligible: series.map(
+        (ps, i) =>
+          p.id !== ANCHORS[QUOTES[i]] && mover && change(ps, hour, DAY) !== null
+      ),
+      trends: series.map((ps) =>
+        Array.from({ length: 8 }, (_, i) => {
+          const end = hour - (7 - i) * 6 * HOUR
+          return weightedPrice(
+            ps.filter((v) => v[0] <= end && v[0] > end - 6 * HOUR)
+          )
+        })
+      ),
     }
-    if (latest)
+  })
+  const priorPairs = await ctx.orm.query.pairSnapshots.findMany({
+    where: { league },
+    limit: 100,
+  })
+  for (const row of priorPairs)
+    await ctx.orm.delete(pairSnapshots).where(eq(pairSnapshots.id, row.id))
+  for (let i = 0; i < pairs.length; i += 250)
+    await ctx.orm.insert(pairSnapshots).values({
+      league,
+      hour,
+      chunk: i / 250,
+      pairs: pairs.slice(i, i + 250),
+    })
+  const data = { league, hour, prices: rows, pairs: [], method: METHOD }
+  if (latest)
+    await ctx.orm.update(snapshots).set(data).where(eq(snapshots.id, latest.id))
+  else await ctx.orm.insert(snapshots).values(data)
+  return { updated: true }
+}
+
+const snapshotInput = z.object({
+  hour: z.number().int(),
+  league: z.string(),
+  prices: z.array(price),
+  pairs: z.array(pair),
+})
+
+export const publishLeagueSnapshot = privateMutation
+  .input(snapshotInput)
+  .mutation(
+    async ({ ctx, input }) =>
+      await writeSnapshot(
+        ctx,
+        input.hour,
+        input.league,
+        input.prices,
+        input.pairs
+      )
+  )
+
+async function publishable(ctx: MutationCtx, hour: number) {
+  const run = await ctx.orm.query.imports.findFirst({ where: { hour } })
+  if (!run || run.status === "complete") return null
+  if (run.completedChunks.length !== run.expectedChunks)
+    throw new Error("Incomplete hour cannot be published")
+  return run
+}
+
+/* Publishes one league of a fully written hour. The ingestion action calls it
+ * once per league, then `complete` closes the hour in the ledger. */
+export const publishLeague = privateMutation
+  .input(snapshotInput)
+  .mutation(async ({ ctx, input }) => {
+    if (!(await publishable(ctx, input.hour))) return { updated: false }
+    return await writeSnapshot(
+      ctx,
+      input.hour,
+      input.league,
+      input.prices,
+      input.pairs
+    )
+  })
+
+export const complete = privateMutation
+  .input(z.object({ hour: z.number().int() }))
+  .mutation(async ({ ctx, input }) => {
+    const run = await publishable(ctx, input.hour)
+    if (run)
       await ctx.orm
-        .update(snapshots)
-        .set(data)
-        .where(eq(snapshots.id, latest.id))
-    else await ctx.orm.insert(snapshots).values(data)
-    return { updated: true }
+        .update(imports)
+        .set({ status: "complete" })
+        .where(eq(imports.id, run.id))
   })
 
 export const recent = privateQuery
@@ -312,111 +356,6 @@ export const recent = privateQuery
       limit: 8000,
     })
   })
-export const publish = privateMutation
-  .input(
-    z.object({
-      hour: z.number(),
-      leagues: z.array(
-        z.object({
-          league: z.string(),
-          prices: z.array(price),
-          pairs: z.array(pair),
-        })
-      ),
-    })
-  )
-  .mutation(async ({ ctx, input }) => {
-    const run = await ctx.orm.query.imports.findFirst({
-      where: { hour: input.hour },
-    })
-    if (!run || run.status === "complete") return
-    if (run.completedChunks.length !== run.expectedChunks)
-      throw new Error("Incomplete hour cannot be published")
-    for (const league of input.leagues) {
-      const latest = await ctx.orm.query.snapshots.findFirst({
-        where: { league: league.league },
-        orderBy: { hour: "desc" },
-      })
-      if (latest && latest.hour > input.hour) continue
-      const records = await ctx.orm.query.history.findMany({
-        where: {
-          league: league.league,
-          day: { gte: Math.floor((input.hour - 8 * DAY) / DAY) * DAY },
-        },
-        limit: 8000,
-      })
-      if (records.length === 8000)
-        throw new Error(
-          "History safety bound reached; partition publication before continuing"
-        )
-      const byItem = new Map<string, Point[]>()
-      for (const r of records)
-        byItem.set(r.item, [
-          ...(byItem.get(r.item) ?? []),
-          ...r.points.filter((p) => p[0] <= input.hour),
-        ])
-      const rows: ItemRow[] = league.prices.map((p) => {
-        const series = QUOTES.map((quote) =>
-          quotePoints(
-            byItem.get(p.id) ?? [],
-            byItem.get(ANCHORS[quote]) ?? [],
-            quote
-          )
-        )
-        return {
-          ...p,
-          changes: series.map((ps) => change(ps, input.hour, DAY)),
-          changes7: series.map((ps) => change(ps, input.hour, 7 * DAY)),
-          eligible: series.map(
-            (ps, i) =>
-              p.id !== ANCHORS[QUOTES[i]] &&
-              change(ps, input.hour, DAY) !== null &&
-              eligibleMover(byItem.get(p.id) ?? [], input.hour)
-          ),
-          trends: series.map((ps) =>
-            Array.from({ length: 8 }, (_, i) => {
-              const end = input.hour - (7 - i) * 6 * HOUR
-              return weightedPrice(
-                ps.filter((v) => v[0] <= end && v[0] > end - 6 * HOUR)
-              )
-            })
-          ),
-        }
-      })
-      const priorPairs = await ctx.orm.query.pairSnapshots.findMany({
-        where: { league: league.league },
-        limit: 100,
-      })
-      for (const row of priorPairs)
-        await ctx.orm.delete(pairSnapshots).where(eq(pairSnapshots.id, row.id))
-      for (let i = 0; i < league.pairs.length; i += 250)
-        await ctx.orm.insert(pairSnapshots).values({
-          league: league.league,
-          hour: input.hour,
-          chunk: i / 250,
-          pairs: league.pairs.slice(i, i + 250),
-        })
-      const data = {
-        league: league.league,
-        hour: input.hour,
-        prices: rows,
-        pairs: [],
-        method: METHOD,
-      }
-      // One current snapshot per league, atomically published with the completion ledger.
-      if (latest)
-        await ctx.orm
-          .update(snapshots)
-          .set(data)
-          .where(eq(snapshots.id, latest.id))
-      else await ctx.orm.insert(snapshots).values(data)
-    }
-    await ctx.orm
-      .update(imports)
-      .set({ status: "complete" })
-      .where(eq(imports.id, run.id))
-  })
-
 // Small hourly batches bound retention work, even after a long pause.
 export const cleanup = privateMutation.mutation(async ({ ctx }) => {
   const today = Math.floor(Date.now() / 1000 / DAY) * DAY
