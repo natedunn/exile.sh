@@ -26,8 +26,10 @@ vi.mock("./functions/generated/store.runtime", () => ({
       ctx.runMutation(internal.store.begin, args),
     writeChunk: (args: FunctionArgs<typeof internal.store.writeChunk>) =>
       ctx.runMutation(internal.store.writeChunk, args),
-    publish: (args: FunctionArgs<typeof internal.store.publish>) =>
-      ctx.runMutation(internal.store.publish, args),
+    publishLeague: (args: FunctionArgs<typeof internal.store.publishLeague>) =>
+      ctx.runMutation(internal.store.publishLeague, args),
+    complete: (args: { hour: number }) =>
+      ctx.runMutation(internal.store.complete, args),
     writeLeagueChunk: (
       args: FunctionArgs<typeof internal.store.writeLeagueChunk>
     ) => ctx.runMutation(internal.store.writeLeagueChunk, args),

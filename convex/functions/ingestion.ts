@@ -187,7 +187,9 @@ export const ingest = privateAction
         })
         for (const [chunk, batch] of chunks.entries())
           await store.writeChunk({ hour, chunk, ...batch })
-        await store.publish({ hour, leagues })
+        for (const league of leagues)
+          await store.publishLeague({ hour, ...league })
+        await store.complete({ hour })
       }
       next = hour + HOUR
       await store.release({
